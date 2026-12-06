@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-page-lang="en" data-base=".">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -10,50 +10,166 @@
     <title>Resona — Free Offline Binaural Beats, Isochronic Tones &amp; Colored Noise for Windows</title>
     <meta
       name="description"
-      content="Minimalist, 100% offline binaural beats, isochronic tones, and colored noise synthesizer for Windows. Built in Rust (~3 MB), zero ads, zero subscriptions, free forever core."
+      content="Minimalist, 100% offline binaural beats, isochronic tones, and colored noise synthesizer for Windows. Built in Rust (~2.9 MB), zero ads, zero subscriptions, free forever core."
     />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
     <meta
       name="keywords"
-      content="binaural beats windows, isochronic tones app, offline brown noise windows, pink noise focus app, brain.fm offline alternative, rust audio synthesizer"
+      content="binaural beats windows, isochronic tones app, offline brown noise windows, pink noise focus app, brain.fm offline alternative, endel windows alternative, rust audio synthesizer"
     />
     <link rel="canonical" href="https://resona.alanvgi.dev/" />
+    <link rel="alternate" hreflang="en" href="https://resona.alanvgi.dev/" />
+    <link rel="alternate" hreflang="es" href="https://resona.alanvgi.dev/es/" />
+    <link rel="alternate" hreflang="x-default" href="https://resona.alanvgi.dev/" />
     <meta property="og:type" content="website" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:locale:alternate" content="es_ES" />
     <meta property="og:url" content="https://resona.alanvgi.dev/" />
     <meta property="og:title" content="Resona — Free Offline Binaural Beats, Isochronic Tones & Colored Noise" />
     <meta
       property="og:description"
-      content="Real-time Rust audio synthesis for focus, studying, and calm relaxation on Windows. ~3 MB, 100% offline, zero ads, no subscriptions."
+      content="Real-time Rust audio synthesis for focus, studying, and calm relaxation on Windows. ~2.9 MB, 100% offline, zero ads, no subscriptions."
     />
     <meta property="og:image" content="https://resona.alanvgi.dev/assets/og-image.png" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Resona — Offline Binaural Beats & Isochronic Tones for Windows" />
     <meta
       name="twitter:description"
-      content="Synthesized live in Rust (~3 MB). Free forever core with binaural, isochronic, and colored noise—zero ads, zero subscriptions."
+      content="Synthesized live in Rust (~2.9 MB). Free forever core with binaural, isochronic, and colored noise—zero ads, zero subscriptions."
     />
     <meta name="twitter:image" content="https://resona.alanvgi.dev/assets/og-image.png" />
+    <link rel="icon" href="favicon.ico" sizes="any" />
     <link rel="icon" type="image/svg+xml" href="assets/icon.svg" />
+    <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
     <link rel="stylesheet" href="styles.css" />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
-        "@type": "SoftwareApplication",
-        "name": "Resona",
-        "url": "https://resona.alanvgi.dev/",
-        "applicationCategory": "MultimediaApplication",
-        "operatingSystem": "Windows 10, Windows 11",
-        "softwareVersion": "1.2.0",
-        "description": "Minimalist 100% offline binaural beats, isochronic tones, and colored noise audio synthesizer built in Rust for Windows.",
-        "offers": {
-          "@type": "Offer",
-          "price": "0",
-          "priceCurrency": "USD"
-        },
-        "downloadUrl": "https://apps.microsoft.com/detail/9PF4B525NNM7",
-        "publisher": {
-          "@type": "Organization",
-          "name": "Demi Urgus"
-        }
+        "@graph": [
+          {
+            "@type": "SoftwareApplication",
+            "@id": "https://resona.alanvgi.dev/#app",
+            "name": "Resona",
+            "alternateName": "Resona by Demi Urgus",
+            "url": "https://resona.alanvgi.dev/",
+            "applicationCategory": "MultimediaApplication",
+            "applicationSubCategory": "Audio Synthesizer / Focus & Ambient Noise",
+            "operatingSystem": "Windows 10, Windows 11",
+            "softwareRequirements": "Windows 10 or Windows 11 (x64)",
+            "softwareVersion": "1.2.0",
+            "fileSize": "2.9MB",
+            "inLanguage": ["en", "es"],
+            "isAccessibleForFree": true,
+            "description": "Minimalist 100% offline binaural beats, isochronic tones, and colored noise audio synthesizer built in Rust and Tauri v2 for Windows. Real-time 48 kHz WASAPI synthesis with zero ads, zero accounts, and no monthly subscriptions.",
+            "featureList": [
+              "Real-time 48 kHz Rust DSP synthesis over native Windows WASAPI Shared-Mode Push",
+              "Live switching between Binaural Beats (headphones) and Isochronic Tones (speakers or single earbud)",
+              "All 5 brainwave bands (Delta, Theta, Alpha, Beta, Gamma) plus custom 0.5-60 Hz in Pro",
+              "White, Pink, and Brown noise in Free; Blue and Violet noise in Pro",
+              "Unlimited session durations, sleep timer, and System Tray playback",
+              "100% offline operation with zero accounts, zero ads, and zero telemetry",
+              "Optional one-time Resona Pro upgrade for multi-cycle routines, 30s-120s transition ramps, and local JSON backup"
+            ],
+            "screenshot": [
+              "https://resona.alanvgi.dev/assets/en-controls.png",
+              "https://resona.alanvgi.dev/assets/en-main.png",
+              "https://resona.alanvgi.dev/assets/en-routines.png",
+              "https://resona.alanvgi.dev/assets/en-settings.png"
+            ],
+            "offers": [
+              {
+                "@type": "Offer",
+                "name": "Resona Free",
+                "price": "0",
+                "priceCurrency": "USD",
+                "availability": "https://schema.org/InStock",
+                "url": "https://apps.microsoft.com/detail/9PF4B525NNM7"
+              },
+              {
+                "@type": "Offer",
+                "name": "Resona Pro (Optional One-Time Upgrade)",
+                "price": "4.99",
+                "priceCurrency": "USD",
+                "availability": "https://schema.org/InStock",
+                "url": "https://apps.microsoft.com/detail/9PF4B525NNM7"
+              }
+            ],
+            "downloadUrl": "https://apps.microsoft.com/detail/9PF4B525NNM7",
+            "installUrl": "https://apps.microsoft.com/detail/9PF4B525NNM7",
+            "sameAs": [
+              "https://apps.microsoft.com/detail/9PF4B525NNM7",
+              "https://alternativeto.net/software/resona-by-demi-urgus/"
+            ],
+            "publisher": {
+              "@type": "Organization",
+              "name": "Demi Urgus",
+              "url": "https://resona.alanvgi.dev/",
+              "email": "mailto:demi.urgus.dev@gmail.com"
+            }
+          },
+          {
+            "@type": "FAQPage",
+            "@id": "https://resona.alanvgi.dev/#faq",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "Do I need headphones to use Resona?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Only for Binaural Beats (which send slightly different frequencies to each ear). Isochronic Tones and all Colored Noise layers work directly on laptop speakers, desktop monitors, or a single earbud—and you can switch modes live while playing."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What is the difference between binaural beats and isochronic tones?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Binaural beats play two slightly different pure tones (for example 200 Hz left and 210 Hz right) so headphones are required to perceive the 10 Hz beat. Isochronic tones modulate a single tone into smooth rhythmic pulses, so they work clearly on speakers or one earbud without headphones."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How does Resona compare to Brain.fm, Endel, or myNoise?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Brain.fm and Endel are cloud streaming services with monthly subscriptions. Resona is a ~2.9 MB native Windows synthesizer that generates binaural beats, isochronic tones, and colored noise 100% offline in Rust—free forever for core daily use, with an optional $4.99 one-time Pro unlock and zero accounts or ads."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Is Resona Pro a subscription?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "No. Resona Pro is a single one-time purchase handled securely by the Microsoft Store. There are no recurring monthly or yearly charges, and your license stays cached locally on Windows for 100% offline use."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Does Resona require an internet connection or account?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Never during use. Once installed from the Microsoft Store, Resona works 100% offline with zero accounts, zero cloud sync, and zero telemetry."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How do I install Resona on Windows 10 or Windows 11?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Install Resona directly from the Microsoft Store (product ID 9PF4B525NNM7) or run 'winget install 9PF4B525NNM7' in Windows Terminal or PowerShell. The signed MSIX package is ~2.9 MB and installs cleanly without admin bloat."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Is Resona a medical device?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "No. Resona is an acoustic focus, study, and relaxation sound synthesizer, not a medical or therapeutic device. Keep volume at a comfortable level and avoid relaxation waves while driving or operating machinery."
+                }
+              }
+            ]
+          }
+        ]
       }
     </script>
   </head>
@@ -361,6 +477,69 @@
         </div>
       </section>
 
+      <!-- Comparison -->
+      <section id="compare">
+        <div class="container">
+          <div class="section-head">
+            <p class="section-kicker" data-i18n="cmpKicker">HOW IT COMPARES</p>
+            <h2 data-i18n="cmpTitle">Resona vs. subscription focus apps &amp; browser tabs</h2>
+            <p class="section-desc" data-i18n="cmpDesc">
+              Built as a lightweight, offline Windows alternative when you want clean acoustic focus
+              without monthly subscriptions, ads, or browser memory overhead.
+            </p>
+          </div>
+
+          <div class="compare-wrap">
+            <table class="compare-table">
+              <thead>
+                <tr>
+                  <th scope="col" data-i18n="cmpColFeature">Capability</th>
+                  <th scope="col" class="col-resona" data-i18n="cmpColResona">Resona (Windows)</th>
+                  <th scope="col" data-i18n="cmpColSub">Subscription Apps (Brain.fm, Endel)</th>
+                  <th scope="col" data-i18n="cmpColWeb">YouTube / Browser Noise Tabs</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row" data-i18n="cmpRow1Label">Pricing model</th>
+                  <td class="col-resona" data-i18n="cmpRow1Resona">Free forever core · Optional $4.99 one-time Pro</td>
+                  <td data-i18n="cmpRow1Sub">Monthly / yearly recurring subscription</td>
+                  <td data-i18n="cmpRow1Web">Free with ads or streaming subscription</td>
+                </tr>
+                <tr>
+                  <th scope="row" data-i18n="cmpRow2Label">Works 100% offline</th>
+                  <td class="col-resona" data-i18n="cmpRow2Resona">Yes — zero internet, zero accounts</td>
+                  <td data-i18n="cmpRow2Sub">Requires account &amp; internet (limited cache)</td>
+                  <td data-i18n="cmpRow2Web">No — stops when offline</td>
+                </tr>
+                <tr>
+                  <th scope="row" data-i18n="cmpRow3Label">Audio engine</th>
+                  <td class="col-resona" data-i18n="cmpRow3Resona">Real-time 48 kHz Rust DSP + native WASAPI</td>
+                  <td data-i18n="cmpRow3Sub">Cloud-streamed tracks / generative audio</td>
+                  <td data-i18n="cmpRow3Web">Compressed looped audio / video stream</td>
+                </tr>
+                <tr>
+                  <th scope="row" data-i18n="cmpRow4Label">Speakers &amp; headphones</th>
+                  <td class="col-resona" data-i18n="cmpRow4Resona">Live Binaural + Isochronic + 5 noise colors</td>
+                  <td data-i18n="cmpRow4Sub">Preset mixes, no manual Hz or ramp control</td>
+                  <td data-i18n="cmpRow4Web">Fixed recordings, ad interruptions</td>
+                </tr>
+                <tr>
+                  <th scope="row" data-i18n="cmpRow5Label">App footprint</th>
+                  <td class="col-resona" data-i18n="cmpRow5Resona">~2.9 MB native MSIX + System Tray</td>
+                  <td data-i18n="cmpRow5Sub">Web wrapper or heavy desktop app</td>
+                  <td data-i18n="cmpRow5Web">Open browser tab consuming RAM &amp; CPU</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="compare-note" data-i18n="cmpNote">
+            Also a modern Windows alternative to Gnaural, SBaGen, and Blanket, with live Isochronic
+            tones and native Bluetooth-friendly WASAPI output.
+          </p>
+        </div>
+      </section>
+
       <!-- Engineering Banner -->
       <section>
         <div class="container">
@@ -400,6 +579,24 @@
               </p>
             </details>
             <details class="faq-item">
+              <summary data-i18n="faq5Q">What is the difference between binaural beats and isochronic tones?</summary>
+              <p data-i18n="faq5A">
+                Binaural beats play two slightly different pure tones (for example 200 Hz left and
+                210 Hz right) so headphones are required to perceive the 10 Hz beat. Isochronic
+                tones modulate a single tone into smooth rhythmic pulses, so they work clearly on
+                speakers or one earbud without headphones.
+              </p>
+            </details>
+            <details class="faq-item">
+              <summary data-i18n="faq6Q">How does Resona compare to Brain.fm, Endel, or myNoise?</summary>
+              <p data-i18n="faq6A">
+                Brain.fm and Endel are cloud streaming services with monthly subscriptions. Resona
+                is a ~2.9 MB native Windows synthesizer that generates binaural beats, isochronic
+                tones, and colored noise 100% offline in Rust—free forever for core daily use, with
+                an optional $4.99 one-time Pro unlock and zero accounts or ads.
+              </p>
+            </details>
+            <details class="faq-item">
               <summary data-i18n="faq2Q">Is Resona Pro a subscription?</summary>
               <p data-i18n="faq2A">
                 No. Resona Pro is a single one-time purchase handled securely by the Microsoft
@@ -412,6 +609,14 @@
               <p data-i18n="faq3A">
                 Never during use. Once installed from the Microsoft Store, Resona works 100%
                 offline with zero accounts, zero cloud sync, and zero telemetry.
+              </p>
+            </details>
+            <details class="faq-item">
+              <summary data-i18n="faq7Q">How do I install Resona on Windows 10 or Windows 11?</summary>
+              <p data-i18n="faq7A">
+                Install Resona directly from the Microsoft Store (product ID 9PF4B525NNM7) or run
+                "winget install 9PF4B525NNM7" in Windows Terminal or PowerShell. The signed MSIX
+                package is ~2.9 MB and installs cleanly without background updaters.
               </p>
             </details>
             <details class="faq-item">

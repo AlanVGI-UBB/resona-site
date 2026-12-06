@@ -1,0 +1,762 @@
+<!doctype html>
+<html lang="es" data-page-lang="es" data-base="..">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Resona — Ondas Binaurales, Tonos Isocrónicos y Ruido de Color Gratis Offline para Windows</title>
+    <meta
+      name="description"
+      content="Sintetizador minimalista y 100 % offline de ondas binaurales, tonos isocrónicos y ruido de color para Windows. Creado en Rust (~2.9 MB), sin anuncios, sin cuentas y sin suscripciones."
+    />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta
+      name="keywords"
+      content="ondas binaurales windows, tonos isocrónicos app, ruido marrón offline windows, ruido rosa estudiar, alternativa brain.fm gratis offline, sintetizador audio rust"
+    />
+    <link rel="canonical" href="https://resona.alanvgi.dev/es/" />
+    <link rel="alternate" hreflang="en" href="https://resona.alanvgi.dev/" />
+    <link rel="alternate" hreflang="es" href="https://resona.alanvgi.dev/es/" />
+    <link rel="alternate" hreflang="x-default" href="https://resona.alanvgi.dev/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_ES" />
+    <meta property="og:locale:alternate" content="en_US" />
+    <meta property="og:url" content="https://resona.alanvgi.dev/es/" />
+    <meta
+      property="og:title"
+      content="Resona — Ondas Binaurales, Tonos Isocrónicos y Ruido de Color Offline"
+    />
+    <meta
+      property="og:description"
+      content="Síntesis de audio en tiempo real en Rust para concentración, estudio y relajación en Windows. ~2.9 MB, 100 % offline, sin anuncios ni suscripciones."
+    />
+    <meta property="og:image" content="https://resona.alanvgi.dev/assets/og-image.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:title"
+      content="Resona — Ondas Binaurales y Tonos Isocrónicos Offline para Windows"
+    />
+    <meta
+      name="twitter:description"
+      content="Sintetizado en vivo en Rust (~2.9 MB). Núcleo gratis para siempre con binaural, isocrónico y ruido de color, sin anuncios ni suscripciones."
+    />
+    <meta name="twitter:image" content="https://resona.alanvgi.dev/assets/og-image.png" />
+    <link rel="icon" href="../favicon.ico" sizes="any" />
+    <link rel="icon" type="image/svg+xml" href="../assets/icon.svg" />
+    <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png" />
+    <link rel="stylesheet" href="../styles.css" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "SoftwareApplication",
+            "@id": "https://resona.alanvgi.dev/es/#app",
+            "name": "Resona",
+            "alternateName": "Resona by Demi Urgus",
+            "url": "https://resona.alanvgi.dev/es/",
+            "applicationCategory": "MultimediaApplication",
+            "applicationSubCategory": "Sintetizador de audio para concentración y estudio",
+            "operatingSystem": "Windows 10, Windows 11",
+            "softwareRequirements": "Windows 10 o Windows 11 (x64)",
+            "softwareVersion": "1.2.0",
+            "fileSize": "2.9MB",
+            "inLanguage": ["es", "en"],
+            "isAccessibleForFree": true,
+            "description": "Sintetizador minimalista 100 % offline de ondas binaurales, tonos isocrónicos y ruido de color creado en Rust y Tauri v2 para Windows. Síntesis real a 48 kHz sobre WASAPI nativo, sin anuncios, sin cuentas y sin suscripciones.",
+            "featureList": [
+              "Síntesis DSP en Rust a 48 kHz en tiempo real sobre Windows WASAPI nativo",
+              "Cambio en vivo entre Ondas Binaurales (auriculares) y Tonos Isocrónicos (parlantes o un solo audífono)",
+              "Las 5 bandas cerebrales (Delta, Theta, Alpha, Beta, Gamma) más frecuencia personalizada 0.5-60 Hz en Pro",
+              "Ruido Blanco, Rosa y Marrón gratis; Azul y Violeta en Pro",
+              "Duración sin límite, temporizador de apagado y bandeja del sistema",
+              "Funcionamiento 100 % offline sin cuentas, sin publicidad y sin telemetría",
+              "Mejora opcional de pago único Resona Pro para rutinas multi-ciclo, rampas graduales de 30-120 s y respaldo JSON local"
+            ],
+            "screenshot": [
+              "https://resona.alanvgi.dev/assets/es-controls.png",
+              "https://resona.alanvgi.dev/assets/es-main.png",
+              "https://resona.alanvgi.dev/assets/es-routines.png",
+              "https://resona.alanvgi.dev/assets/es-settings.png"
+            ],
+            "offers": [
+              {
+                "@type": "Offer",
+                "name": "Resona Gratis",
+                "price": "0",
+                "priceCurrency": "USD",
+                "availability": "https://schema.org/InStock",
+                "url": "https://apps.microsoft.com/detail/9PF4B525NNM7"
+              },
+              {
+                "@type": "Offer",
+                "name": "Resona Pro (Pago único opcional)",
+                "price": "4.99",
+                "priceCurrency": "USD",
+                "availability": "https://schema.org/InStock",
+                "url": "https://apps.microsoft.com/detail/9PF4B525NNM7"
+              }
+            ],
+            "downloadUrl": "https://apps.microsoft.com/detail/9PF4B525NNM7",
+            "installUrl": "https://apps.microsoft.com/detail/9PF4B525NNM7",
+            "sameAs": [
+              "https://apps.microsoft.com/detail/9PF4B525NNM7",
+              "https://alternativeto.net/software/resona-by-demi-urgus/"
+            ],
+            "publisher": {
+              "@type": "Organization",
+              "name": "Demi Urgus",
+              "url": "https://resona.alanvgi.dev/",
+              "email": "mailto:demi.urgus.dev@gmail.com"
+            }
+          },
+          {
+            "@type": "FAQPage",
+            "@id": "https://resona.alanvgi.dev/es/#faq",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "¿Necesito auriculares para usar Resona?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Solo para ondas Binaurales (que envían frecuencias distintas a cada oído). Los tonos Isocrónicos y todos los ruidos de color funcionan directo en parlantes o con un solo audífono, y puedes cambiar de modo en vivo."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "¿Cuál es la diferencia entre ondas binaurales y tonos isocrónicos?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Las ondas binaurales envían dos tonos ligeramente distintos (por ejemplo 200 Hz en el oído izquierdo y 210 Hz en el derecho), por lo que requieren auriculares estéreo para percibir el pulso de 10 Hz. Los tonos isocrónicos modulan un solo tono en pulsos rítmicos suaves, así que funcionan perfecto en parlantes o un solo audífono."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "¿En qué se diferencia Resona de Brain.fm, Endel o myNoise?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Brain.fm y Endel son servicios de streaming con suscripción mensual. Resona es un sintetizador nativo de ~2.9 MB para Windows que genera ondas binaurales, tonos isocrónicos y ruido de color 100 % offline en Rust: gratis para siempre en su núcleo diario y con una mejora opcional Pro de pago único ($4.99), sin cuentas ni anuncios."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "¿Resona Pro es una suscripción?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "No. Resona Pro es un único pago gestionado por Microsoft Store, sin cobros mensuales ni anuales. Windows guarda la licencia en caché local para que siga funcionando 100 % offline."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "¿Requiere internet o crear una cuenta?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Nunca durante el uso. Una vez instalada desde Microsoft Store, Resona funciona 100 % sin conexión, sin cuentas y sin telemetría."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "¿Cómo instalo Resona en Windows 10 o Windows 11?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Puedes instalar Resona gratis desde Microsoft Store (ID 9PF4B525NNM7) o ejecutando 'winget install 9PF4B525NNM7' en Windows Terminal o PowerShell. El paquete MSIX firmado pesa ~2.9 MB y se instala limpio sin procesos en segundo plano."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "¿Resona es un dispositivo médico?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "No. Resona es una herramienta acústica de concentración, estudio y relajación, no un dispositivo médico. Mantén un volumen cómodo y evita ondas relajantes al conducir."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="#top" aria-label="Resona">
+          <img class="brand-icon" src="../assets/icon.svg" alt="" />
+          <img class="brand-wordmark" src="../assets/wordmark.svg" alt="Resona" />
+        </a>
+        <nav class="nav-links" aria-label="Navegación principal">
+          <a href="#preview" data-i18n="navPreview">Escúchalo en vivo</a>
+          <a href="#screens" data-i18n="navScreens">Interfaz</a>
+          <a href="#pricing" data-i18n="navPricing">Gratis vs Pro</a>
+          <a href="../engineering.html?lang=es" data-i18n="navEngineering">Ingeniería</a>
+          <a href="#faq" data-i18n="navFaq">Preguntas</a>
+        </nav>
+        <div class="header-actions">
+          <div class="lang-toggle" role="group" aria-label="Idioma">
+            <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+            <button type="button" class="lang-btn" data-lang="es" aria-pressed="true">ES</button>
+          </div>
+          <a
+            class="btn btn-primary btn-sm"
+            href="https://apps.microsoft.com/detail/9PF4B525NNM7"
+            target="_blank"
+            rel="noopener"
+            data-i18n="navCta"
+            >Descargar gratis</a
+          >
+        </div>
+      </div>
+    </header>
+
+    <main id="top">
+      <section class="hero">
+        <div class="container">
+          <div class="eyebrow">
+            <span class="eyebrow-dot" aria-hidden="true"></span>
+            <span data-i18n="heroBadge">Windows 10 y 11 · 2.9 MB · 100 % Offline</span>
+          </div>
+          <h1 data-i18n="heroTitle">
+            Ondas binaurales, tonos isocrónicos y ruido de color. Sintetizados en vivo.
+          </h1>
+          <p class="hero-sub" data-i18n="heroSub">
+            Un sintetizador minimalista de audio en Rust para concentración y estudio en Windows.
+            Sin MP3 en bucle, sin anuncios de YouTube, sin cuentas ni suscripciones: gratis para
+            siempre.
+          </p>
+          <div class="hero-ctas">
+            <a
+              class="btn btn-primary"
+              href="https://apps.microsoft.com/detail/9PF4B525NNM7"
+              target="_blank"
+              rel="noopener"
+              data-i18n="heroPrimaryCta"
+              >Descargar gratis en Microsoft Store</a
+            >
+            <a class="btn btn-secondary" href="#preview" data-i18n="heroSecondaryCta"
+              >Probar audio en vivo aquí</a
+            >
+          </div>
+          <div class="hero-meta">
+            <span data-i18n="metaFree">Núcleo gratis para siempre</span>
+            <span>·</span>
+            <span data-i18n="metaOffline">Sin anuncios ni rastreo</span>
+            <span>·</span>
+            <button
+              type="button"
+              id="copy-winget"
+              class="winget-btn"
+              title="Copiar comando winget"
+            >
+              <span>winget install 9PF4B525NNM7</span>
+              <span id="winget-state" data-i18n="copy">Copiar</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Vista previa en vivo -->
+      <section id="preview">
+        <div class="container">
+          <div class="section-head">
+            <p class="section-kicker" data-i18n="previewKicker">SÍNTESIS EN VIVO EN EL NAVEGADOR</p>
+            <h2 data-i18n="previewTitle">Escucha Resona antes de instalar</h2>
+            <p class="section-desc" data-i18n="previewDesc">
+              Haz clic en cualquier preset para sintetizar audio limpio en tiempo real (sin archivos
+              MP3). Usa auriculares para Binaural, o parlantes para Isocrónico y Ruido Marrón.
+            </p>
+          </div>
+
+          <div class="synth-card">
+            <div class="synth-top">
+              <div class="synth-title-wrap">
+                <span id="live-dot" class="live-dot" aria-hidden="true"></span>
+                <span id="synth-status" class="synth-status" data-i18n="synthIdle"
+                  >Pausado · Elige un preset para escuchar</span
+                >
+              </div>
+              <div style="display: flex; align-items: center; gap: 12px">
+                <label class="synth-volume">
+                  <span data-i18n="volumeLabel">Volumen</span>
+                  <input id="synth-vol" type="range" min="0" max="1" step="0.01" value="0.45" />
+                </label>
+                <button
+                  type="button"
+                  id="synth-stop"
+                  class="btn btn-secondary btn-sm"
+                  disabled
+                  data-i18n="stopBtn"
+                >
+                  Detener
+                </button>
+              </div>
+            </div>
+
+            <div class="synth-canvas-wrap">
+              <canvas id="synth-canvas" width="1000" height="112"></canvas>
+            </div>
+
+            <div class="synth-presets" role="group" aria-label="Presets de audio">
+              <button type="button" class="preset-btn" data-preset="beta-iso" aria-pressed="false">
+                <span class="preset-name" data-i18n="preset1Name">BETA · Isocrónico (15 Hz)</span>
+                <span class="preset-note" data-i18n="preset1Note"
+                  >Pulso rítmico suave · funciona en parlantes</span
+                >
+              </button>
+              <button type="button" class="preset-btn" data-preset="alpha-bin" aria-pressed="false">
+                <span class="preset-name" data-i18n="preset2Name">ALPHA · Binaural (10 Hz)</span>
+                <span class="preset-note" data-i18n="preset2Note"
+                  >200 Hz I / 210 Hz D · usar auriculares</span
+                >
+              </button>
+              <button type="button" class="preset-btn" data-preset="brown" aria-pressed="false">
+                <span class="preset-name" data-i18n="preset3Name">Ruido Marrón</span>
+                <span class="preset-note" data-i18n="preset3Note"
+                  >Fondo grave y cálido sintetizado en vivo</span
+                >
+              </button>
+              <button type="button" class="preset-btn" data-preset="focus-mix" aria-pressed="false">
+                <span class="preset-name" data-i18n="preset4Name">Mezcla Foco · Beta + Rosa</span>
+                <span class="preset-note" data-i18n="preset4Note"
+                  >Beta Isocrónico sobre ruido rosa suave</span
+                >
+              </button>
+            </div>
+
+            <div class="synth-foot">
+              <span data-i18n="synthFoot"
+                >Esta demo corre en Web Audio API. La app nativa de Windows sintetiza en un motor
+                Rust + WASAPI dedicado sin consumo de navegador.</span
+              >
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Capturas -->
+      <section id="screens">
+        <div class="container">
+          <div class="section-head">
+            <p class="section-kicker" data-i18n="screensKicker">INTERFAZ</p>
+            <h2 data-i18n="screensTitle">Calma monocromática que no estorba</h2>
+            <p class="section-desc" data-i18n="screensDesc">
+              Inicia tu sesión con un clic, colapsa los controles al enfocarte o minimiza limpio a
+              la bandeja del sistema de Windows.
+            </p>
+          </div>
+
+          <div class="tabs" role="tablist" aria-label="Capturas de pantalla de la app">
+            <button
+              type="button"
+              class="tab-btn"
+              role="tab"
+              data-shot="controls"
+              aria-selected="true"
+              data-i18n="tabControls"
+            >
+              Controles de ciclo
+            </button>
+            <button
+              type="button"
+              class="tab-btn"
+              role="tab"
+              data-shot="main"
+              aria-selected="false"
+              data-i18n="tabMain"
+            >
+              Secuenciador
+            </button>
+            <button
+              type="button"
+              class="tab-btn"
+              role="tab"
+              data-shot="routines"
+              aria-selected="false"
+              data-i18n="tabRoutines"
+            >
+              Rutinas
+            </button>
+            <button
+              type="button"
+              class="tab-btn"
+              role="tab"
+              data-shot="settings"
+              aria-selected="false"
+              data-i18n="tabSettings"
+            >
+              Ajustes y apagado
+            </button>
+          </div>
+
+          <div class="shot-frame">
+            <div class="shot-chrome">
+              <span>Resona · Windows 11</span>
+              <span>100% Offline · Rust DSP</span>
+            </div>
+            <img
+              id="showcase-img"
+              src="../assets/es-controls.png"
+              alt="Interfaz de Resona en Windows mostrando modo Beta Isocrónico y controles de ruido en tiempo real"
+              width="1920"
+              height="1080"
+            />
+          </div>
+        </div>
+      </section>
+
+      <!-- Por qué Resona -->
+      <section>
+        <div class="container">
+          <div class="section-head">
+            <p class="section-kicker" data-i18n="whyKicker">POR QUÉ RESONA</p>
+            <h2 data-i18n="whyTitle">Diseñada para concentración sin interrupciones</h2>
+          </div>
+
+          <div class="grid-3">
+            <article class="card">
+              <span class="card-tag">01 · REAL-TIME RUST DSP</span>
+              <h3 data-i18n="pillar1Title">Transiciones sin clics, nunca MP3 en bucle</h3>
+              <p data-i18n="pillar1Body">
+                Cada tono y capa de ruido se genera muestra a muestra en Rust con rampas f64 de
+                frecuencia y volumen: cero saltos bruscos ni chasquidos.
+              </p>
+            </article>
+            <article class="card">
+              <span class="card-tag">02 · HEADPHONES &amp; SPEAKERS</span>
+              <h3 data-i18n="pillar2Title">Binaural + Isocrónico, optimizado para Bluetooth</h3>
+              <p data-i18n="pillar2Body">
+                Cambia en vivo entre Binaural (auriculares estéreo) e Isocrónico (parlantes o un
+                solo audífono). Salida WASAPI Push nativa sin cortes en Bluetooth.
+              </p>
+            </article>
+            <article class="card">
+              <span class="card-tag">03 · PRIVACY FIRST</span>
+              <h3 data-i18n="pillar3Title">MSIX de 2.9 MB, 100 % offline para siempre</h3>
+              <p data-i18n="pillar3Body">
+                Sin inicio de sesión, sin telemetría, sin anuncios y sin los 300 MB de Electron. Tus
+                rutinas y estadísticas viven únicamente en tu PC.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Precios -->
+      <section id="pricing">
+        <div class="container">
+          <div class="section-head">
+            <p class="section-kicker" data-i18n="pricingKicker">PRECIO TRANSPARENTE</p>
+            <h2 data-i18n="pricingTitle">
+              Gratis para siempre en el uso diario. Pro opcional de pago único.
+            </h2>
+            <p class="section-desc" data-i18n="pricingDesc">
+              Sin suscripciones mensuales, sin pruebas por días y sin límite de tiempo por sesión.
+              Usa el núcleo gratis para siempre o desbloquea Pro una sola vez.
+            </p>
+          </div>
+
+          <div class="grid-2">
+            <div class="plan-card">
+              <div class="plan-head">
+                <h3 class="plan-name" data-i18n="freePlanName">Resona Gratis</h3>
+                <span class="plan-price" data-i18n="freePlanPrice">$0 · Para siempre</span>
+              </div>
+              <p class="plan-sub" data-i18n="freePlanSub">
+                Calidad de audio completa en tiempo real, sin anuncios y sin tope de duración.
+              </p>
+              <ul class="check-list">
+                <li>
+                  <span class="check-mark">✓</span
+                  ><span data-i18n="freeItem1"
+                    >Motor completo Rust DSP a 48 kHz + Windows WASAPI nativo</span
+                  >
+                </li>
+                <li>
+                  <span class="check-mark">✓</span
+                  ><span data-i18n="freeItem2"
+                    >Modos Binaural e Isocrónico con cambio en vivo</span
+                  >
+                </li>
+                <li>
+                  <span class="check-mark">✓</span
+                  ><span data-i18n="freeItem3"
+                    >Las 5 bandas cerebrales (Delta, Theta, Alpha, Beta, Gamma)</span
+                  >
+                </li>
+                <li>
+                  <span class="check-mark">✓</span
+                  ><span data-i18n="freeItem4"
+                    >Ruido Blanco, Rosa y Marrón con volumen independiente</span
+                  >
+                </li>
+                <li>
+                  <span class="check-mark">✓</span
+                  ><span data-i18n="freeItem5"
+                    >Duración sin límite (∞), temporizador de apagado y bandeja del sistema</span
+                  >
+                </li>
+                <li>
+                  <span class="check-mark">✓</span
+                  ><span data-i18n="freeItem6"
+                    >4 rutinas base (incl. demo Pomodoro) + sesiones de 1 ciclo editables</span
+                  >
+                </li>
+              </ul>
+              <a
+                class="btn btn-secondary"
+                href="https://apps.microsoft.com/detail/9PF4B525NNM7"
+                target="_blank"
+                rel="noopener"
+                data-i18n="freeCta"
+                >Descargar gratis en Microsoft Store</a
+              >
+            </div>
+
+            <div class="plan-card pro">
+              <div class="plan-head">
+                <h3 class="plan-name">Resona Pro</h3>
+                <span class="plan-price" data-i18n="proPlanPrice">$4.99 · Pago único</span>
+              </div>
+              <p class="plan-sub" data-i18n="proPlanSub">
+                Precio introductorio de lanzamiento (sin cobros recurrentes). Se desbloquea directo
+                dentro de la app vía Microsoft Store.
+              </p>
+              <ul class="check-list">
+                <li>
+                  <span class="check-mark">✓</span
+                  ><span data-i18n="proItem1"
+                    >Todo lo incluido en Gratis, 100 % offline tras la compra</span
+                  >
+                </li>
+                <li>
+                  <span class="check-mark">✓</span
+                  ><span data-i18n="proItem2"
+                    >Rutinas personalizadas ilimitadas y secuenciador multi-ciclo (añadir, editar,
+                    reordenar)</span
+                  >
+                </li>
+                <li>
+                  <span class="check-mark">✓</span
+                  ><span data-i18n="proItem3"
+                    >Rampas graduales entre ciclos (deslizamiento de 30 s, 1 min o 2 min)</span
+                  >
+                </li>
+                <li>
+                  <span class="check-mark">✓</span
+                  ><span data-i18n="proItem4"
+                    >Pulso personalizado (0.5–60 Hz) con detección automática de banda cerebral</span
+                  >
+                </li>
+                <li>
+                  <span class="check-mark">✓</span
+                  ><span data-i18n="proItem5"
+                    >Notas musicales (432 Hz, C4, A4…) y portadora manual + ruido Azul y
+                    Violeta</span
+                  >
+                </li>
+                <li>
+                  <span class="check-mark">✓</span
+                  ><span data-i18n="proItem6"
+                    >Respaldo/importación JSON local e historial de foco (Hoy / 7 días / Racha)</span
+                  >
+                </li>
+              </ul>
+              <a
+                class="btn btn-primary"
+                href="https://apps.microsoft.com/detail/9PF4B525NNM7"
+                target="_blank"
+                rel="noopener"
+                data-i18n="proCta"
+                >Instalar gratis y mejorar dentro de la app</a
+              >
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Comparativa -->
+      <section id="compare">
+        <div class="container">
+          <div class="section-head">
+            <p class="section-kicker" data-i18n="cmpKicker">COMPARATIVA</p>
+            <h2 data-i18n="cmpTitle">Resona frente a apps con suscripción y pestañas web</h2>
+            <p class="section-desc" data-i18n="cmpDesc">
+              Pensada como alternativa ligera y 100 % offline en Windows cuando buscas sonido limpio
+              para concentrarte sin cuotas mensuales, anuncios ni pestañas pesadas.
+            </p>
+          </div>
+
+          <div class="compare-wrap">
+            <table class="compare-table">
+              <thead>
+                <tr>
+                  <th scope="col" data-i18n="cmpColFeature">Característica</th>
+                  <th scope="col" class="col-resona" data-i18n="cmpColResona">Resona (Windows)</th>
+                  <th scope="col" data-i18n="cmpColSub">Apps de suscripción (Brain.fm, Endel)</th>
+                  <th scope="col" data-i18n="cmpColWeb">YouTube / Pestañas de ruido web</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row" data-i18n="cmpRow1Label">Modelo de precio</th>
+                  <td class="col-resona" data-i18n="cmpRow1Resona">
+                    Núcleo gratis para siempre · Pro opcional $4.99 único
+                  </td>
+                  <td data-i18n="cmpRow1Sub">Suscripción mensual o anual recurrente</td>
+                  <td data-i18n="cmpRow1Web">Gratis con anuncios o suscripción de streaming</td>
+                </tr>
+                <tr>
+                  <th scope="row" data-i18n="cmpRow2Label">Funciona 100 % offline</th>
+                  <td class="col-resona" data-i18n="cmpRow2Resona">
+                    Sí — sin internet y sin crear cuenta
+                  </td>
+                  <td data-i18n="cmpRow2Sub">Exige cuenta e internet (caché limitada)</td>
+                  <td data-i18n="cmpRow2Web">No — se detiene sin conexión</td>
+                </tr>
+                <tr>
+                  <th scope="row" data-i18n="cmpRow3Label">Motor de audio</th>
+                  <td class="col-resona" data-i18n="cmpRow3Resona">
+                    Rust DSP 48 kHz en vivo + WASAPI nativo
+                  </td>
+                  <td data-i18n="cmpRow3Sub">Pistas en streaming / audio generativo en nube</td>
+                  <td data-i18n="cmpRow3Web">Audio/video comprimido en bucle</td>
+                </tr>
+                <tr>
+                  <th scope="row" data-i18n="cmpRow4Label">Parlantes y auriculares</th>
+                  <td class="col-resona" data-i18n="cmpRow4Resona">
+                    Binaural + Isocrónico en vivo + 5 colores de ruido
+                  </td>
+                  <td data-i18n="cmpRow4Sub">
+                    Mezclas cerradas sin control manual de Hz o rampas
+                  </td>
+                  <td data-i18n="cmpRow4Web">Grabaciones fijas con cortes de publicidad</td>
+                </tr>
+                <tr>
+                  <th scope="row" data-i18n="cmpRow5Label">Peso y consumo</th>
+                  <td class="col-resona" data-i18n="cmpRow5Resona">
+                    MSIX nativo de ~2.9 MB + bandeja del sistema
+                  </td>
+                  <td data-i18n="cmpRow5Sub">App web empaquetada o cliente pesado</td>
+                  <td data-i18n="cmpRow5Web">Pestaña del navegador consumiendo RAM y CPU</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="compare-note" data-i18n="cmpNote">
+            También funciona como alternativa moderna en Windows a Gnaural, SBaGen y Blanket, con
+            tonos isocrónicos en vivo y salida WASAPI preparada para Bluetooth.
+          </p>
+        </div>
+      </section>
+
+      <!-- Banner técnico -->
+      <section>
+        <div class="container">
+          <div class="eng-banner">
+            <div>
+              <p class="section-kicker" style="margin-bottom: 6px" data-i18n="engKicker">
+                BAJO EL CAPÓ
+              </p>
+              <h3 data-i18n="engTitle">
+                ¿Cómo logra una app Rust de 2.9 MB audio sin chasquidos en Bluetooth?
+              </h3>
+              <p data-i18n="engDesc">
+                Lee las notas técnicas completas: por qué reemplacé cpal por WASAPI Push nativo, el
+                bug de subbandas SBC en Bluetooth, precisión f64 en rampas de 2 min e IAP
+                StoreContext en Tauri v2.
+              </p>
+            </div>
+            <a class="btn btn-secondary" href="../engineering.html?lang=es" data-i18n="engBtn"
+              >Leer notas técnicas</a
+            >
+          </div>
+        </div>
+      </section>
+
+      <!-- Preguntas frecuentes -->
+      <section id="faq">
+        <div class="container container-narrow">
+          <div class="section-head">
+            <p class="section-kicker">FAQ</p>
+            <h2 data-i18n="faqTitle">Preguntas frecuentes</h2>
+          </div>
+          <div class="faq-list">
+            <details class="faq-item">
+              <summary data-i18n="faq1Q">¿Necesito auriculares para usar Resona?</summary>
+              <p data-i18n="faq1A">
+                Solo para ondas Binaurales (que envían frecuencias distintas a cada oído). Los tonos
+                Isocrónicos y todos los ruidos de color funcionan directo en parlantes o con un solo
+                audífono, y puedes cambiar de modo en vivo.
+              </p>
+            </details>
+            <details class="faq-item">
+              <summary data-i18n="faq5Q">
+                ¿Cuál es la diferencia entre ondas binaurales y tonos isocrónicos?
+              </summary>
+              <p data-i18n="faq5A">
+                Las ondas binaurales envían dos tonos ligeramente distintos (por ejemplo 200 Hz en
+                el oído izquierdo y 210 Hz en el derecho), por lo que requieren auriculares estéreo
+                para percibir el pulso de 10 Hz. Los tonos isocrónicos modulan un solo tono en
+                pulsos rítmicos suaves, así que funcionan perfecto en parlantes o un solo audífono.
+              </p>
+            </details>
+            <details class="faq-item">
+              <summary data-i18n="faq6Q">
+                ¿En qué se diferencia Resona de Brain.fm, Endel o myNoise?
+              </summary>
+              <p data-i18n="faq6A">
+                Brain.fm y Endel son servicios de streaming con suscripción mensual. Resona es un
+                sintetizador nativo de ~2.9 MB para Windows que genera ondas binaurales, tonos
+                isocrónicos y ruido de color 100 % offline en Rust: gratis para siempre en su núcleo
+                diario y con una mejora opcional Pro de pago único ($4.99), sin cuentas ni anuncios.
+              </p>
+            </details>
+            <details class="faq-item">
+              <summary data-i18n="faq2Q">¿Resona Pro es una suscripción?</summary>
+              <p data-i18n="faq2A">
+                No. Resona Pro es un único pago gestionado por Microsoft Store, sin cobros mensuales
+                ni anuales. Windows guarda la licencia en caché local para que siga funcionando
+                100 % offline.
+              </p>
+            </details>
+            <details class="faq-item">
+              <summary data-i18n="faq3Q">¿Requiere internet o crear una cuenta?</summary>
+              <p data-i18n="faq3A">
+                Nunca durante el uso. Una vez instalada desde Microsoft Store, Resona funciona 100 %
+                sin conexión, sin cuentas y sin telemetría.
+              </p>
+            </details>
+            <details class="faq-item">
+              <summary data-i18n="faq7Q">¿Cómo instalo Resona en Windows 10 o Windows 11?</summary>
+              <p data-i18n="faq7A">
+                Puedes instalar Resona gratis desde Microsoft Store (ID 9PF4B525NNM7) o ejecutando
+                "winget install 9PF4B525NNM7" en Windows Terminal o PowerShell. El paquete MSIX
+                firmado pesa ~2.9 MB y se instala limpio sin procesos en segundo plano.
+              </p>
+            </details>
+            <details class="faq-item">
+              <summary data-i18n="faq4Q">¿Resona es un dispositivo médico?</summary>
+              <p data-i18n="faq4A">
+                No. Resona es una herramienta acústica de concentración, estudio y relajación, no un
+                dispositivo médico. Mantén un volumen cómodo y evita ondas relajantes al conducir.
+              </p>
+            </details>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <span>© 2026 Demi Urgus · Resona</span>
+        <div class="footer-links">
+          <a href="../engineering.html?lang=es" data-i18n="navEngineering">Ingeniería</a>
+          <a href="../privacy.html?lang=es" data-i18n="footerPrivacy">Política de privacidad</a>
+          <a href="https://apps.microsoft.com/detail/9PF4B525NNM7" target="_blank" rel="noopener"
+            >Microsoft Store</a
+          >
+          <a href="mailto:demi.urgus.dev@gmail.com">demi.urgus.dev@gmail.com</a>
+        </div>
+      </div>
+    </footer>
+
+    <script src="../app.js"></script>
+  </body>
+</html>

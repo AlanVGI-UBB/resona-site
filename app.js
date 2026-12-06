@@ -78,6 +78,36 @@
       proItem5: 'Musical presets (432 Hz, C4, A4…) & custom carrier Hz + Blue & Violet noise',
       proItem6: 'Local JSON routine backup/import & focus history (Today / 7 days / Streak)',
       proCta: 'Install Free & Upgrade Inside App',
+      cmpKicker: 'HOW IT COMPARES',
+      cmpTitle: 'Resona vs. subscription focus apps & browser tabs',
+      cmpDesc:
+        'Built as a lightweight, offline Windows alternative when you want clean acoustic focus without monthly subscriptions, ads, or browser memory overhead.',
+      cmpColFeature: 'Capability',
+      cmpColResona: 'Resona (Windows)',
+      cmpColSub: 'Subscription Apps (Brain.fm, Endel)',
+      cmpColWeb: 'YouTube / Browser Noise Tabs',
+      cmpRow1Label: 'Pricing model',
+      cmpRow1Resona: 'Free forever core · Optional $4.99 one-time Pro',
+      cmpRow1Sub: 'Monthly / yearly recurring subscription',
+      cmpRow1Web: 'Free with ads or streaming subscription',
+      cmpRow2Label: 'Works 100% offline',
+      cmpRow2Resona: 'Yes — zero internet, zero accounts',
+      cmpRow2Sub: 'Requires account & internet (limited cache)',
+      cmpRow2Web: 'No — stops when offline',
+      cmpRow3Label: 'Audio engine',
+      cmpRow3Resona: 'Real-time 48 kHz Rust DSP + native WASAPI',
+      cmpRow3Sub: 'Cloud-streamed tracks / generative audio',
+      cmpRow3Web: 'Compressed looped audio / video stream',
+      cmpRow4Label: 'Speakers & headphones',
+      cmpRow4Resona: 'Live Binaural + Isochronic + 5 noise colors',
+      cmpRow4Sub: 'Preset mixes, no manual Hz or ramp control',
+      cmpRow4Web: 'Fixed recordings, ad interruptions',
+      cmpRow5Label: 'App footprint',
+      cmpRow5Resona: '~2.9 MB native MSIX + System Tray',
+      cmpRow5Sub: 'Web wrapper or heavy desktop app',
+      cmpRow5Web: 'Open browser tab consuming RAM & CPU',
+      cmpNote:
+        'Also a modern Windows alternative to Gnaural, SBaGen, and Blanket, with live Isochronic tones and native Bluetooth-friendly WASAPI output.',
       engKicker: 'UNDER THE HOOD',
       engTitle: 'Curious how a 2.9 MB Rust audio app avoids Bluetooth crackles?',
       engDesc:
@@ -87,12 +117,21 @@
       faq1Q: 'Do I need headphones to use Resona?',
       faq1A:
         'Only for Binaural Beats (which send slightly different frequencies to each ear). Isochronic Tones and all Colored Noise layers work directly on laptop speakers, desktop monitors, or a single earbud—and you can switch modes live while playing.',
+      faq5Q: 'What is the difference between binaural beats and isochronic tones?',
+      faq5A:
+        'Binaural beats play two slightly different pure tones (for example 200 Hz left and 210 Hz right) so headphones are required to perceive the 10 Hz beat. Isochronic tones modulate a single tone into smooth rhythmic pulses, so they work clearly on speakers or one earbud without headphones.',
+      faq6Q: 'How does Resona compare to Brain.fm, Endel, or myNoise?',
+      faq6A:
+        'Brain.fm and Endel are cloud streaming services with monthly subscriptions. Resona is a ~2.9 MB native Windows synthesizer that generates binaural beats, isochronic tones, and colored noise 100% offline in Rust—free forever for core daily use, with an optional $4.99 one-time Pro unlock and zero accounts or ads.',
       faq2Q: 'Is Resona Pro a subscription?',
       faq2A:
         'No. Resona Pro is a single one-time purchase handled securely by the Microsoft Store. There are no recurring monthly or yearly charges, and your license stays cached locally on Windows for 100% offline use.',
       faq3Q: 'Does Resona require an internet connection or account?',
       faq3A:
         'Never during use. Once installed from the Microsoft Store, Resona works 100% offline with zero accounts, zero cloud sync, and zero telemetry.',
+      faq7Q: 'How do I install Resona on Windows 10 or Windows 11?',
+      faq7A:
+        'Install Resona directly from the Microsoft Store (product ID 9PF4B525NNM7) or run "winget install 9PF4B525NNM7" in Windows Terminal or PowerShell. The signed MSIX package is ~2.9 MB and installs cleanly without background updaters.',
       faq4Q: 'Is Resona a medical device?',
       faq4A:
         'No. Resona is an acoustic focus, study, and relaxation sound synthesizer, not a medical or therapeutic device. Keep volume at a comfortable level and avoid relaxation waves while driving or operating machinery.',
@@ -176,6 +215,36 @@
       proItem5: 'Notas musicales (432 Hz, C4, A4…) y portadora manual + ruido Azul y Violeta',
       proItem6: 'Respaldo/importación JSON local e historial de foco (Hoy / 7 días / Racha)',
       proCta: 'Instalar gratis y mejorar dentro de la app',
+      cmpKicker: 'COMPARATIVA',
+      cmpTitle: 'Resona frente a apps con suscripción y pestañas web',
+      cmpDesc:
+        'Pensada como alternativa ligera y 100 % offline en Windows cuando buscas sonido limpio para concentrarte sin cuotas mensuales, anuncios ni pestañas pesadas.',
+      cmpColFeature: 'Característica',
+      cmpColResona: 'Resona (Windows)',
+      cmpColSub: 'Apps de suscripción (Brain.fm, Endel)',
+      cmpColWeb: 'YouTube / Pestañas de ruido web',
+      cmpRow1Label: 'Modelo de precio',
+      cmpRow1Resona: 'Núcleo gratis para siempre · Pro opcional $4.99 único',
+      cmpRow1Sub: 'Suscripción mensual o anual recurrente',
+      cmpRow1Web: 'Gratis con anuncios o suscripción de streaming',
+      cmpRow2Label: 'Funciona 100 % offline',
+      cmpRow2Resona: 'Sí — sin internet y sin crear cuenta',
+      cmpRow2Sub: 'Exige cuenta e internet (caché limitada)',
+      cmpRow2Web: 'No — se detiene sin conexión',
+      cmpRow3Label: 'Motor de audio',
+      cmpRow3Resona: 'Rust DSP 48 kHz en vivo + WASAPI nativo',
+      cmpRow3Sub: 'Pistas en streaming / audio generativo en nube',
+      cmpRow3Web: 'Audio/video comprimido en bucle',
+      cmpRow4Label: 'Parlantes y auriculares',
+      cmpRow4Resona: 'Binaural + Isocrónico en vivo + 5 colores de ruido',
+      cmpRow4Sub: 'Mezclas cerradas sin control manual de Hz o rampas',
+      cmpRow4Web: 'Grabaciones fijas con cortes de publicidad',
+      cmpRow5Label: 'Peso y consumo',
+      cmpRow5Resona: 'MSIX nativo de ~2.9 MB + bandeja del sistema',
+      cmpRow5Sub: 'App web empaquetada o cliente pesado',
+      cmpRow5Web: 'Pestaña del navegador consumiendo RAM y CPU',
+      cmpNote:
+        'También funciona como alternativa moderna en Windows a Gnaural, SBaGen y Blanket, con tonos isocrónicos en vivo y salida WASAPI preparada para Bluetooth.',
       engKicker: 'BAJO EL CAPÓ',
       engTitle: '¿Cómo logra una app Rust de 2.9 MB audio sin chasquidos en Bluetooth?',
       engDesc:
@@ -185,12 +254,21 @@
       faq1Q: '¿Necesito auriculares para usar Resona?',
       faq1A:
         'Solo para ondas Binaurales (que envían frecuencias distintas a cada oído). Los tonos Isocrónicos y todos los ruidos de color funcionan directo en parlantes o con un solo audífono, y puedes cambiar de modo en vivo.',
+      faq5Q: '¿Cuál es la diferencia entre ondas binaurales y tonos isocrónicos?',
+      faq5A:
+        'Las ondas binaurales envían dos tonos ligeramente distintos (por ejemplo 200 Hz en el oído izquierdo y 210 Hz en el derecho), por lo que requieren auriculares estéreo para percibir el pulso de 10 Hz. Los tonos isocrónicos modulan un solo tono en pulsos rítmicos suaves, así que funcionan perfecto en parlantes o un solo audífono.',
+      faq6Q: '¿En qué se diferencia Resona de Brain.fm, Endel o myNoise?',
+      faq6A:
+        'Brain.fm y Endel son servicios de streaming con suscripción mensual. Resona es un sintetizador nativo de ~2.9 MB para Windows que genera ondas binaurales, tonos isocrónicos y ruido de color 100 % offline en Rust: gratis para siempre en su núcleo diario y con una mejora opcional Pro de pago único ($4.99), sin cuentas ni anuncios.',
       faq2Q: '¿Resona Pro es una suscripción?',
       faq2A:
         'No. Resona Pro es un único pago gestionado por Microsoft Store, sin cobros mensuales ni anuales. Windows guarda la licencia en caché local para que siga funcionando 100 % offline.',
       faq3Q: '¿Requiere internet o crear una cuenta?',
       faq3A:
         'Nunca durante el uso. Una vez instalada desde Microsoft Store, Resona funciona 100 % sin conexión, sin cuentas y sin telemetría.',
+      faq7Q: '¿Cómo instalo Resona en Windows 10 o Windows 11?',
+      faq7A:
+        'Puedes instalar Resona gratis desde Microsoft Store (ID 9PF4B525NNM7) o ejecutando "winget install 9PF4B525NNM7" en Windows Terminal o PowerShell. El paquete MSIX firmado pesa ~2.9 MB y se instala limpio sin procesos en segundo plano.',
       faq4Q: '¿Resona es un dispositivo médico?',
       faq4A:
         'No. Resona es una herramienta acústica de concentración, estudio y relajación, no un dispositivo médico. Mantén un volumen cómodo y evita ondas relajantes al conducir.',
@@ -198,7 +276,9 @@
     },
   };
 
-  let lang = 'en';
+  const pageLang = document.documentElement.dataset.pageLang === 'es' ? 'es' : 'en';
+  const basePath = document.documentElement.dataset.base || '.';
+  let lang = pageLang;
   let activeShot = 'controls';
   let activePreset = null;
 
@@ -212,6 +292,8 @@
   })();
   if (urlLang === 'es' || urlLang === 'en') {
     lang = urlLang;
+  } else if (pageLang === 'es') {
+    lang = 'es';
   } else if (savedLang === 'es' || savedLang === 'en') {
     lang = savedLang;
   } else if (navigator.language?.toLowerCase().startsWith('es')) {
@@ -241,11 +323,11 @@
         el.textContent = val;
       }
     });
-    document.querySelectorAll('a[href^="engineering.html"]').forEach((a) => {
-      a.setAttribute('href', `engineering.html?lang=${lang}`);
+    document.querySelectorAll('a[href*="engineering.html"]').forEach((a) => {
+      a.setAttribute('href', `${basePath}/engineering.html?lang=${lang}`);
     });
-    document.querySelectorAll('a[href^="privacy.html"]').forEach((a) => {
-      a.setAttribute('href', `privacy.html?lang=${lang}`);
+    document.querySelectorAll('a[href*="privacy.html"]').forEach((a) => {
+      a.setAttribute('href', `${basePath}/privacy.html?lang=${lang}`);
     });
     document.querySelectorAll('.lang-btn').forEach((btn) => {
       btn.setAttribute('aria-pressed', String(btn.dataset.lang === lang));
@@ -257,7 +339,7 @@
   function updateShot() {
     const img = document.getElementById('showcase-img');
     if (img) {
-      img.src = `assets/${lang}-${activeShot}.png`;
+      img.src = `${basePath}/assets/${lang}-${activeShot}.png`;
     }
     document.querySelectorAll('.tab-btn').forEach((btn) => {
       btn.setAttribute('aria-selected', String(btn.dataset.shot === activeShot));
