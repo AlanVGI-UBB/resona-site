@@ -122,32 +122,40 @@ img {
   gap: 10px;
 }
 
-.lang-toggle {
+.lang-picker {
   display: inline-flex;
   align-items: center;
+  gap: 6px;
+  padding: 4px 8px;
+  border-radius: 8px;
   border: 1px solid var(--border);
   background: var(--surface);
-  border-radius: 9px;
-  padding: 2px;
-  font-family: var(--mono);
-  font-size: 11.5px;
+  color: var(--text-muted);
+  font-size: 12.5px;
+  transition: border-color 0.15s, color 0.15s;
 }
 
-.lang-btn {
+.lang-picker:hover {
+  border-color: var(--border-strong);
+  color: var(--text);
+}
+
+.lang-select {
+  appearance: none;
+  -webkit-appearance: none;
   border: 0;
   background: transparent;
-  color: var(--text-muted);
-  padding: 5px 9px;
-  border-radius: 7px;
-  cursor: pointer;
+  color: inherit;
   font-family: inherit;
   font-size: inherit;
-  transition: background 0.15s, color 0.15s;
+  cursor: pointer;
+  padding-right: 4px;
+  outline: none;
 }
 
-.lang-btn[aria-pressed='true'] {
-  background: var(--surface-2);
-  color: var(--text);
+.lang-select option {
+  background: #141418;
+  color: #fafafa;
 }
 
 /* Buttons */
@@ -1200,6 +1208,7 @@ details.faq-item p {
 .footer-links {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: 18px;
 }
 

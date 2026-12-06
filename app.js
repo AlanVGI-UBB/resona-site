@@ -349,9 +349,10 @@
     document.querySelectorAll('a[href*="privacy.html"]').forEach((a) => {
       a.setAttribute('href', `${basePath}/privacy.html?lang=${lang}`);
     });
-    document.querySelectorAll('.lang-btn').forEach((btn) => {
-      btn.setAttribute('aria-pressed', String(btn.dataset.lang === lang));
-    });
+    const langSelect = document.getElementById('lang-select');
+    if (langSelect) {
+      langSelect.value = lang;
+    }
     updateShot();
     updateSynthStatus();
   }
@@ -852,8 +853,8 @@
   requestAnimationFrame(drawFrame);
 
   // --- Event Listeners ---
-  document.querySelectorAll('.lang-btn').forEach((btn) => {
-    btn.addEventListener('click', () => applyLang(btn.dataset.lang));
+  document.getElementById('lang-select')?.addEventListener('change', (e) => {
+    applyLang(e.target.value);
   });
 
   document.querySelectorAll('.tab-btn').forEach((btn) => {
