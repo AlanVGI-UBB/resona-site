@@ -36,6 +36,22 @@ body {
   overflow-x: hidden;
 }
 
+.water-ripple-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  pointer-events: none;
+  z-index: 0;
+}
+
+main,
+.site-footer {
+  position: relative;
+  z-index: 1;
+}
+
 a {
   color: inherit;
   text-decoration: none;
@@ -242,9 +258,9 @@ img {
   position: absolute;
   inset: 0;
   background: radial-gradient(
-    360px circle at var(--mx) var(--my),
-    rgba(255, 255, 255, 0.035),
-    transparent 65%
+    440px circle at var(--mx) var(--my),
+    rgba(255, 255, 255, 0.06),
+    transparent 68%
   );
   opacity: var(--spot);
   transition: opacity 0.45s ease;

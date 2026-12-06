@@ -697,25 +697,7 @@
     rotY: 0,
     targetRotX: 0,
     targetRotY: 0,
-    lastDropX: -999,
-    lastDropY: -999,
-    lastDropAt: 0,
   };
-
-  // Water-surface expanding concentric ripples
-  const ripples = [];
-  function spawnRipple(x, y, strength = 1) {
-    if (ripples.length >= 18) ripples.shift();
-    ripples.push({
-      x,
-      y,
-      r: 6,
-      maxR: 135 + strength * 65,
-      speed: 1.55 + strength * 0.55,
-      alpha: 0.22 * strength,
-      dual: strength > 1.05,
-    });
-  }
 
   if (heroSection && finePointer && !reducedMotion) {
     heroSection.addEventListener('pointermove', (e) => {
@@ -727,15 +709,6 @@
       ptr.ty = ny;
       ptr.targetPresence = 1;
       ptr.pulse = Math.min(1.6, ptr.pulse + Math.min(dist * 0.012, 0.35));
-
-      const nowMs = performance.now();
-      const dropDist = Math.hypot(nx - ptr.lastDropX, ny - ptr.lastDropY);
-      if (dropDist >= 42 && nowMs - ptr.lastDropAt >= 95) {
-        spawnRipple(nx, ny, Math.min(1.25, 0.75 + dropDist * 0.004));
-        ptr.lastDropX = nx;
-        ptr.lastDropY = ny;
-        ptr.lastDropAt = nowMs;
-      }
 
       heroSection.style.setProperty('--mx', `${nx.toFixed(1)}px`);
       heroSection.style.setProperty('--my', `${ny.toFixed(1)}px`);
@@ -751,11 +724,6 @@
         heroWindow.style.setProperty('--wy', `${(e.clientY - wRect.top).toFixed(1)}px`);
         heroWindow.style.setProperty('--wglint', '1');
       }
-    });
-
-    heroSection.addEventListener('pointerdown', (e) => {
-      const rect = heroSection.getBoundingClientRect();
-      spawnRipple(e.clientX - rect.left, e.clientY - rect.top, 1.45);
     });
 
     heroSection.addEventListener('pointerleave', () => {
@@ -872,51 +840,6 @@
 
       heroCtx.stroke();
       heroCtx.restore();
-    }
-
-    // Draw expanding water-surface concentric ripples around pointer trail
-    for (let i = ripples.length - 1; i >= 0; i--) {
-      const rp = ripples[i];
-      const prog = rp.r / rp.maxR;
-      if (prog >= 1) {
-        ripples.splice(i, 1);
-        continue;
-      }
-      // Natural viscous expansion (faster right after drop, decelerates smoothly as ring widens)
-      rp.r += rp.speed * (1.15 - prog * 0.65);
-
-      const fade = Math.sin(Math.min(1, prog * 5) * (Math.PI * 0.5)) * Math.pow(1 - prog, 1.55);
-      const a1 = rp.alpha * fade;
-
-      if (a1 > 0.003) {
-        heroCtx.save();
-        // Primary water crest ring
-        heroCtx.strokeStyle = `rgba(244, 244, 248, ${a1.toFixed(4)})`;
-        heroCtx.lineWidth = Math.max(0.65, 1.35 * (1 - prog * 0.5));
-        heroCtx.beginPath();
-        heroCtx.arc(rp.x, rp.y, rp.r, 0, Math.PI * 2);
-        heroCtx.stroke();
-
-        // Secondary inner harmonic ring (gives real water-ripple depth)
-        const r2 = rp.r * 0.68;
-        if (r2 > 5) {
-          heroCtx.strokeStyle = `rgba(228, 228, 236, ${(a1 * 0.48).toFixed(4)})`;
-          heroCtx.lineWidth = 0.85;
-          heroCtx.beginPath();
-          heroCtx.arc(rp.x, rp.y, r2, 0, Math.PI * 2);
-          heroCtx.stroke();
-        }
-
-        // Extra tertiary subtle ring on clicks or fast sweeps
-        if (rp.dual && rp.r * 0.42 > 4) {
-          heroCtx.strokeStyle = `rgba(212, 212, 224, ${(a1 * 0.28).toFixed(4)})`;
-          heroCtx.lineWidth = 0.7;
-          heroCtx.beginPath();
-          heroCtx.arc(rp.x, rp.y, rp.r * 0.42, 0, Math.PI * 2);
-          heroCtx.stroke();
-        }
-        heroCtx.restore();
-      }
     }
   }
 
