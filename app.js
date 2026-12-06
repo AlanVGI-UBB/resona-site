@@ -584,49 +584,272 @@
   const ctx2d = canvas?.getContext('2d');
   const timeData = new Uint8Array(1024);
   let idlePhase = 0;
+  const reducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches ?? false;
+  const finePointer = window.matchMedia?.('(hover: hover) and (pointer: fine)')?.matches ?? false;
 
-  function drawWave() {
-    if (canvas && ctx2d) {
-      const w = canvas.width;
-      const h = canvas.height;
-      const mid = h / 2;
-      ctx2d.clearRect(0, 0, w, h);
+  // --- Interactive Hero Harmonic Wave Field + Subtle 3D Window Tilt ---
+  const heroSection = document.getElementById('hero-section');
+  const heroCanvas = document.getElementById('hero-wave-canvas');
+  const heroCtx = heroCanvas?.getContext('2d');
+  const heroWindow = heroSection?.querySelector('.hero-window');
 
-      // Subtle center hairline
-      ctx2d.strokeStyle = 'rgba(63, 63, 70, 0.45)';
-      ctx2d.lineWidth = 1;
-      ctx2d.beginPath();
-      ctx2d.moveTo(0, mid);
-      ctx2d.lineTo(w, mid);
-      ctx2d.stroke();
-
-      ctx2d.beginPath();
-      if (analyser && activePreset) {
-        analyser.getByteTimeDomainData(timeData);
-        ctx2d.strokeStyle = '#fafafa';
-        ctx2d.lineWidth = 2;
-        const step = w / timeData.length;
-        for (let i = 0; i < timeData.length; i++) {
-          const v = (timeData[i] - 128) / 128;
-          const y = mid + v * (h * 0.72);
-          if (i === 0) ctx2d.moveTo(0, y);
-          else ctx2d.lineTo(i * step, y);
+  let heroVisible = true;
+  let synthVisible = true;
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.target === heroSection) heroVisible = entry.isIntersecting;
+          if (entry.target === canvas) synthVisible = entry.isIntersecting;
         }
-      } else {
-        idlePhase += 0.018;
-        ctx2d.strokeStyle = 'rgba(161, 161, 170, 0.45)';
-        ctx2d.lineWidth = 1.6;
-        for (let x = 0; x <= w; x += 4) {
-          const y = mid + Math.sin((x / w) * Math.PI * 6 + idlePhase) * 14;
-          if (x === 0) ctx2d.moveTo(x, y);
-          else ctx2d.lineTo(x, y);
-        }
-      }
-      ctx2d.stroke();
-    }
-    requestAnimationFrame(drawWave);
+      },
+      { threshold: 0.01 },
+    );
+    if (heroSection) io.observe(heroSection);
+    if (canvas) io.observe(canvas);
   }
-  requestAnimationFrame(drawWave);
+
+  let heroW = 0;
+  let heroH = 0;
+  let heroDpr = 1;
+  let heroGradCache = null;
+
+  function resizeHeroCanvas() {
+    if (!heroCanvas || !heroSection || !heroCtx) return;
+    const rect = heroSection.getBoundingClientRect();
+    heroW = Math.max(1, Math.round(rect.width));
+    heroH = Math.max(1, Math.round(rect.height));
+    heroDpr = Math.min(window.devicePixelRatio || 1, 2);
+    heroCanvas.width = Math.round(heroW * heroDpr);
+    heroCanvas.height = Math.round(heroH * heroDpr);
+    heroCtx.setTransform(heroDpr, 0, 0, heroDpr, 0, 0);
+    heroGradCache = null;
+  }
+
+  const heroWaves = [
+    { yFrac: 0.27, freq: 0.0029, speed: 0.34, amp: 24, alpha: 0.09, width: 0.9, react: 0.75, idx: 0 },
+    { yFrac: 0.43, freq: 0.0036, speed: 0.54, amp: 28, alpha: 0.14, width: 1.05, react: 0.7, idx: 1 },
+    { yFrac: 0.49, freq: 0.0047, speed: -0.46, amp: 24, alpha: 0.19, width: 1.2, react: 0.9, idx: 2 },
+    { yFrac: 0.52, freq: 0.0054, speed: 0.72, amp: 32, alpha: 0.26, width: 1.45, react: 1.0, idx: 3 },
+    { yFrac: 0.55, freq: 0.0063, speed: -0.6, amp: 20, alpha: 0.2, width: 1.15, react: 0.9, idx: 4 },
+    { yFrac: 0.61, freq: 0.0074, speed: 0.44, amp: 16, alpha: 0.13, width: 0.95, react: 0.7, idx: 5 },
+    { yFrac: 0.72, freq: 0.0031, speed: -0.36, amp: 22, alpha: 0.09, width: 0.9, react: 0.75, idx: 6 },
+  ];
+
+  const ptr = {
+    tx: 0,
+    ty: 0,
+    x: 0,
+    y: 0,
+    presence: 0,
+    targetPresence: 0,
+    pulse: 0,
+    rotX: 0,
+    rotY: 0,
+    targetRotX: 0,
+    targetRotY: 0,
+  };
+
+  if (heroSection && finePointer && !reducedMotion) {
+    heroSection.addEventListener('pointermove', (e) => {
+      const rect = heroSection.getBoundingClientRect();
+      const nx = e.clientX - rect.left;
+      const ny = e.clientY - rect.top;
+      const dist = Math.hypot(nx - ptr.tx, ny - ptr.ty);
+      ptr.tx = nx;
+      ptr.ty = ny;
+      ptr.targetPresence = 1;
+      ptr.pulse = Math.min(1.6, ptr.pulse + Math.min(dist * 0.012, 0.35));
+
+      heroSection.style.setProperty('--mx', `${nx.toFixed(1)}px`);
+      heroSection.style.setProperty('--my', `${ny.toFixed(1)}px`);
+      heroSection.style.setProperty('--spot', '1');
+
+      if (heroWindow) {
+        const wRect = heroWindow.getBoundingClientRect();
+        const relX = (e.clientX - (rect.left + rect.width * 0.5)) / (rect.width * 0.5);
+        const relY = (e.clientY - (rect.top + rect.height * 0.5)) / (rect.height * 0.5);
+        ptr.targetRotY = Math.max(-1, Math.min(1, relX)) * 2.4;
+        ptr.targetRotX = -Math.max(-1, Math.min(1, relY)) * 2.0;
+        heroWindow.style.setProperty('--wx', `${(e.clientX - wRect.left).toFixed(1)}px`);
+        heroWindow.style.setProperty('--wy', `${(e.clientY - wRect.top).toFixed(1)}px`);
+        heroWindow.style.setProperty('--wglint', '1');
+      }
+    });
+
+    heroSection.addEventListener('pointerleave', () => {
+      ptr.targetPresence = 0;
+      ptr.targetRotX = 0;
+      ptr.targetRotY = 0;
+      heroSection.style.setProperty('--spot', '0');
+      if (heroWindow) heroWindow.style.setProperty('--wglint', '0');
+    });
+  }
+
+  resizeHeroCanvas();
+  ptr.x = ptr.tx = heroW * 0.62;
+  ptr.y = ptr.ty = heroH * 0.48;
+  window.addEventListener('resize', resizeHeroCanvas, { passive: true });
+  if ('ResizeObserver' in window && heroSection) {
+    new ResizeObserver(() => resizeHeroCanvas()).observe(heroSection);
+  }
+
+  let heroTime = 0;
+  let audioEnergy = 0;
+
+  function renderHeroField(hasLiveAudio) {
+    if (!heroCtx || heroW <= 0 || heroH <= 0) return;
+    heroCtx.clearRect(0, 0, heroW, heroH);
+
+    // Smooth pointer physics & subtle 3D window tilt
+    ptr.x += (ptr.tx - ptr.x) * 0.08;
+    ptr.y += (ptr.ty - ptr.y) * 0.08;
+    ptr.presence += (ptr.targetPresence - ptr.presence) * 0.06;
+    ptr.pulse *= 0.93;
+
+    if (heroWindow && finePointer && !reducedMotion) {
+      ptr.rotX += (ptr.targetRotX - ptr.rotX) * 0.075;
+      ptr.rotY += (ptr.targetRotY - ptr.rotY) * 0.075;
+      if (Math.abs(ptr.rotX) > 0.005 || Math.abs(ptr.rotY) > 0.005) {
+        heroWindow.style.transform = `rotateX(${ptr.rotX.toFixed(3)}deg) rotateY(${ptr.rotY.toFixed(3)}deg) translateZ(0)`;
+      } else {
+        heroWindow.style.transform = '';
+      }
+    }
+
+    // Compute smooth RMS audio energy when Web Audio preview is active
+    let targetAudio = 0;
+    if (hasLiveAudio) {
+      let sumSq = 0;
+      for (let i = 0; i < timeData.length; i += 4) {
+        const v = (timeData[i] - 128) / 128;
+        sumSq += v * v;
+      }
+      targetAudio = Math.min(1, Math.sqrt(sumSq / (timeData.length / 4)) * 3.4);
+    }
+    const envRate = targetAudio > audioEnergy ? 0.2 : 0.07;
+    audioEnergy += (targetAudio - audioEnergy) * envRate;
+
+    if (!heroGradCache) {
+      const g = heroCtx.createLinearGradient(0, 0, heroW, 0);
+      g.addColorStop(0, 'rgba(255,255,255,0)');
+      g.addColorStop(0.14, 'rgba(255,255,255,0.85)');
+      g.addColorStop(0.5, 'rgba(255,255,255,1)');
+      g.addColorStop(0.86, 'rgba(255,255,255,0.85)');
+      g.addColorStop(1, 'rgba(255,255,255,0)');
+      heroGradCache = g;
+    }
+
+    const step = heroW > 900 ? 10 : 12;
+    const radius = 230;
+    const inv2R2 = 1 / (2 * radius * radius);
+
+    for (let wIdx = 0; wIdx < heroWaves.length; wIdx++) {
+      const wv = heroWaves[wIdx];
+      const baseY = heroH * wv.yFrac;
+      const amp = wv.amp * (1 + audioEnergy * 1.15);
+      const alpha = Math.min(0.55, wv.alpha + audioEnergy * 0.16 + ptr.presence * 0.045);
+
+      heroCtx.save();
+      heroCtx.globalAlpha = alpha;
+      heroCtx.strokeStyle = heroGradCache;
+      heroCtx.lineWidth = wv.width;
+      heroCtx.beginPath();
+
+      for (let x = 0; x <= heroW; x += step) {
+        const phase = x * wv.freq + heroTime * wv.speed + wv.idx * 1.1;
+        // Two-carrier interference envelope (evokes binaural beating)
+        const beatMod = 0.72 + 0.28 * Math.sin(x * 0.0018 - heroTime * 0.45 + wv.idx);
+        let y = baseY + Math.sin(phase) * amp * beatMod;
+
+        // Subtle live waveform shimmer when audio preview is playing
+        if (hasLiveAudio && audioEnergy > 0.01) {
+          const sampleIdx = Math.floor((x / heroW) * (timeData.length - 1));
+          const sampleVal = (timeData[sampleIdx] - 128) / 128;
+          y += sampleVal * 34 * wv.react * audioEnergy;
+        }
+
+        // Elastic mouse acoustic resonance field
+        if (ptr.presence > 0.005) {
+          const dx = x - ptr.x;
+          const gauss = Math.exp(-(dx * dx) * inv2R2);
+          if (gauss > 0.004) {
+            const pull = (ptr.y - baseY) * 0.22 * gauss * ptr.presence * wv.react;
+            const ripple =
+              Math.sin(dx * 0.024 - heroTime * 3.8 + wv.idx * 0.9) *
+              (7 + ptr.pulse * 13) *
+              gauss *
+              ptr.presence *
+              wv.react;
+            y += pull + ripple;
+          }
+        }
+
+        if (x === 0) heroCtx.moveTo(x, y);
+        else heroCtx.lineTo(x, y);
+      }
+
+      heroCtx.stroke();
+      heroCtx.restore();
+    }
+  }
+
+  // Render at least one crisp frame immediately (also covers prefers-reduced-motion)
+  renderHeroField(false);
+
+  function drawFrame() {
+    if (!document.hidden) {
+      const hasLiveAudio = Boolean(analyser && activePreset);
+      if (hasLiveAudio) {
+        analyser.getByteTimeDomainData(timeData);
+      }
+
+      if (heroVisible && !reducedMotion) {
+        heroTime += 0.016 + audioEnergy * 0.012;
+        renderHeroField(hasLiveAudio);
+      }
+
+      if (canvas && ctx2d && (synthVisible || hasLiveAudio)) {
+        const w = canvas.width;
+        const h = canvas.height;
+        const mid = h / 2;
+        ctx2d.clearRect(0, 0, w, h);
+
+        // Subtle center hairline
+        ctx2d.strokeStyle = 'rgba(63, 63, 70, 0.45)';
+        ctx2d.lineWidth = 1;
+        ctx2d.beginPath();
+        ctx2d.moveTo(0, mid);
+        ctx2d.lineTo(w, mid);
+        ctx2d.stroke();
+
+        ctx2d.beginPath();
+        if (hasLiveAudio) {
+          ctx2d.strokeStyle = '#fafafa';
+          ctx2d.lineWidth = 2;
+          const step = w / timeData.length;
+          for (let i = 0; i < timeData.length; i++) {
+            const v = (timeData[i] - 128) / 128;
+            const y = mid + v * (h * 0.72);
+            if (i === 0) ctx2d.moveTo(0, y);
+            else ctx2d.lineTo(i * step, y);
+          }
+        } else {
+          if (!reducedMotion) idlePhase += 0.018;
+          ctx2d.strokeStyle = 'rgba(161, 161, 170, 0.45)';
+          ctx2d.lineWidth = 1.6;
+          for (let x = 0; x <= w; x += 4) {
+            const y = mid + Math.sin((x / w) * Math.PI * 6 + idlePhase) * 14;
+            if (x === 0) ctx2d.moveTo(x, y);
+            else ctx2d.lineTo(x, y);
+          }
+        }
+        ctx2d.stroke();
+      }
+    }
+    requestAnimationFrame(drawFrame);
+  }
+  requestAnimationFrame(drawFrame);
 
   // --- Event Listeners ---
   document.querySelectorAll('.lang-btn').forEach((btn) => {
