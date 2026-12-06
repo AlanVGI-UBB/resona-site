@@ -4,24 +4,24 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>
-      Building a 3 MB Offline Audio Synthesizer in Rust &amp; Tauri v2 — Resona Engineering
+      Building a &lt;10 MB Offline Audio Synthesizer in Rust &amp; Tauri v2 — Resona Engineering
     </title>
     <meta
       name="description"
-      content="Real-world lessons shipping a ~3 MB real-time Rust audio app to the Microsoft Store: replacing cpal with native WASAPI Push, Bluetooth SBC subband starvation, f64 DSP ramps, and deadlock-free StoreContext IAP."
+      content="Real-world lessons shipping a <10 MB (~3 MB MSIX download) real-time Rust audio app to the Microsoft Store: replacing cpal with native WASAPI Push, Bluetooth SBC subband starvation, f64 DSP ramps, and deadlock-free StoreContext IAP."
     />
     <meta name="robots" content="index, follow, max-image-preview:large" />
     <link rel="canonical" href="https://resona.alanvgi.dev/engineering.html" />
     <meta property="og:type" content="article" />
     <meta property="og:url" content="https://resona.alanvgi.dev/engineering.html" />
-    <meta property="og:title" content="Building a 3 MB Offline Audio Synthesizer in Rust & Tauri v2" />
+    <meta property="og:title" content="Building a <10 MB Offline Audio Synthesizer in Rust & Tauri v2" />
     <meta
       property="og:description"
       content="Replacing cpal with native WASAPI Push, diagnosing Windows Bluetooth SBC crackles on pure sine waves, f64 ramp precision, and StoreContext IAP in Rust."
     />
     <meta property="og:image" content="https://resona.alanvgi.dev/assets/og-image.png" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Building a 3 MB Offline Audio Synthesizer in Rust & Tauri v2" />
+    <meta name="twitter:title" content="Building a <10 MB Offline Audio Synthesizer in Rust & Tauri v2" />
     <meta
       name="twitter:description"
       content="Replacing cpal with native WASAPI Push, Windows Bluetooth SBC subband starvation on pure sine waves, f64 DSP ramps, and StoreContext IAP."
@@ -35,7 +35,7 @@
       {
         "@context": "https://schema.org",
         "@type": "TechArticle",
-        "headline": "Building a 3 MB Offline Audio Synthesizer for Windows in Rust & Tauri v2",
+        "headline": "Building a <10 MB Offline Audio Synthesizer for Windows in Rust & Tauri v2",
         "description": "Real-world engineering notes on replacing cpal with native Windows WASAPI Shared-Mode Push, diagnosing Bluetooth SBC subband starvation on pure sine waves, f64 DSP ramp precision, and deadlock-free StoreContext IAP in Tauri v2.",
         "url": "https://resona.alanvgi.dev/engineering.html",
         "image": "https://resona.alanvgi.dev/assets/og-image.png",
@@ -89,7 +89,7 @@
     <!-- ENGLISH ARTICLE -->
     <main id="article-en" class="container container-narrow prose">
       <p class="section-kicker">ENGINEERING NOTES</p>
-      <h1>Building a 3 MB Offline Audio Synthesizer for Windows in Rust &amp; Tauri v2</h1>
+      <h1>Building a &lt;10 MB Offline Audio Synthesizer for Windows in Rust &amp; Tauri v2</h1>
       <p class="prose-meta">
         By Demi Urgus · Rust · WASAPI · Real-Time DSP · Tauri v2 · Microsoft Store MSIX
       </p>
@@ -98,7 +98,8 @@
         I built <a href="index.html?lang=en" style="text-decoration: underline">Resona</a> because I
         wanted a distraction-free Windows focus tool that synthesizes binaural beats, isochronic
         tones, and colored noise in real time—without YouTube ads, monthly subscriptions, or a 300
-        MB Electron runtime. The shipped x64 MSIX package ended up at <strong>2.88 MB</strong>, runs
+        MB Electron runtime. The shipped x64 MSIX download ended up at <strong>2.96 MB</strong>
+        (<strong>9.3 MB</strong> installed on disk), runs
         100% offline, and passed Microsoft Store certification on the first try across v1.0, v1.1,
         and v1.2.
       </p>
@@ -262,7 +263,7 @@ impl Ramp {
     <!-- SPANISH ARTICLE -->
     <main id="article-es" class="container container-narrow prose" hidden>
       <p class="section-kicker">NOTAS DE INGENIERÍA</p>
-      <h1>Cómo construí un sintetizador de audio offline de 3 MB en Rust y Tauri v2 para Windows</h1>
+      <h1>Cómo construí un sintetizador de audio offline de &lt;10 MB en Rust y Tauri v2 para Windows</h1>
       <p class="prose-meta">
         Por Demi Urgus · Rust · WASAPI · DSP en tiempo real · Tauri v2 · Microsoft Store MSIX
       </p>
@@ -272,7 +273,7 @@ impl Ramp {
         quería una herramienta de enfoque sin distracciones en Windows que sintetizara ondas
         binaurales, tonos isocrónicos y ruido de color en tiempo real, sin anuncios de YouTube, sin
         suscripciones mensuales ni un binario Electron de 300 MB. El paquete MSIX final x64 quedó en
-        <strong>2.88 MB</strong>, corre 100 % offline y pasó la certificación de Microsoft Store al
+        <strong>2.96 MB</strong> de descarga (<strong>9.3 MB</strong> instalada en disco), corre 100 % offline y pasó la certificación de Microsoft Store al
         primer intento en las versiones 1.0, 1.1 y 1.2.
       </p>
       <p>
@@ -452,14 +453,14 @@ impl Ramp {
       (() => {
         const ui = {
           en: {
-            title: 'Building a 3 MB Offline Audio Synthesizer in Rust & Tauri v2 — Resona Engineering',
+            title: 'Building a <10 MB Offline Audio Synthesizer in Rust & Tauri v2 — Resona Engineering',
             back: 'Product Page',
             cta: 'Get Free on Store',
             home: 'Home',
             privacy: 'Privacy Policy',
           },
           es: {
-            title: 'Cómo construí un sintetizador de audio offline de 3 MB en Rust y Tauri v2 — Resona',
+            title: 'Cómo construí un sintetizador de audio offline de <10 MB en Rust y Tauri v2 — Resona',
             back: 'Página principal',
             cta: 'Descargar gratis',
             home: 'Inicio',

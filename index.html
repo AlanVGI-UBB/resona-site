@@ -10,7 +10,7 @@
     <title>Resona — Free Offline Binaural Beats, Isochronic Tones &amp; Colored Noise for Windows</title>
     <meta
       name="description"
-      content="Minimalist, 100% offline binaural beats, isochronic tones, and colored noise synthesizer for Windows. Built in Rust (~2.9 MB), zero ads, zero subscriptions, free forever core."
+      content="Minimalist, 100% offline binaural beats, isochronic tones, and colored noise synthesizer for Windows. Built in Rust (9.3 MB installed, ~3 MB download), zero ads, zero subscriptions, free forever core."
     />
     <meta name="robots" content="index, follow, max-image-preview:large" />
     <meta
@@ -28,14 +28,14 @@
     <meta property="og:title" content="Resona — Free Offline Binaural Beats, Isochronic Tones & Colored Noise" />
     <meta
       property="og:description"
-      content="Real-time Rust audio synthesis for focus, studying, and calm relaxation on Windows. ~2.9 MB, 100% offline, zero ads, no subscriptions."
+      content="Real-time Rust audio synthesis for focus, studying, and calm relaxation on Windows. Under 10 MB, 100% offline, zero ads, no subscriptions."
     />
     <meta property="og:image" content="https://resona.alanvgi.dev/assets/og-image.png" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Resona — Offline Binaural Beats & Isochronic Tones for Windows" />
     <meta
       name="twitter:description"
-      content="Synthesized live in Rust (~2.9 MB). Free forever core with binaural, isochronic, and colored noise—zero ads, zero subscriptions."
+      content="Synthesized live in Rust (under 10 MB installed). Free forever core with binaural, isochronic, and colored noise—zero ads, zero subscriptions."
     />
     <meta name="twitter:image" content="https://resona.alanvgi.dev/assets/og-image.png" />
     <link rel="icon" href="favicon.ico" sizes="any" />
@@ -57,7 +57,7 @@
             "operatingSystem": "Windows 10, Windows 11",
             "softwareRequirements": "Windows 10 or Windows 11 (x64)",
             "softwareVersion": "1.2.0",
-            "fileSize": "2.9MB",
+            "fileSize": "9.3MB",
             "inLanguage": ["en", "es"],
             "isAccessibleForFree": true,
             "description": "Minimalist 100% offline binaural beats, isochronic tones, and colored noise audio synthesizer built in Rust and Tauri v2 for Windows. Real-time 48 kHz WASAPI synthesis with zero ads, zero accounts, and no monthly subscriptions.",
@@ -132,7 +132,7 @@
                 "name": "How does Resona compare to Brain.fm, Endel, or myNoise?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "Brain.fm and Endel are cloud streaming services with monthly subscriptions. Resona is a ~2.9 MB native Windows synthesizer that generates binaural beats, isochronic tones, and colored noise 100% offline in Rust—free forever for core daily use, with an optional $4.99 one-time Pro unlock and zero accounts or ads."
+                  "text": "Brain.fm and Endel are cloud streaming services with monthly subscriptions. Resona is a lightweight (<10 MB installed, ~3 MB MSIX download) native Windows synthesizer that generates binaural beats, isochronic tones, and colored noise 100% offline in Rust—free forever for core daily use, with an optional $4.99 one-time Pro unlock and zero accounts or ads."
                 }
               },
               {
@@ -156,7 +156,7 @@
                 "name": "How do I install Resona on Windows 10 or Windows 11?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "Install Resona directly from the Microsoft Store (product ID 9PF4B525NNM7) or run 'winget install 9PF4B525NNM7' in Windows Terminal or PowerShell. The signed MSIX package is ~2.9 MB and installs cleanly without admin bloat."
+                  "text": "Install Resona directly from the Microsoft Store (product ID 9PF4B525NNM7) or run 'winget install 9PF4B525NNM7' in Windows Terminal or PowerShell. The signed MSIX package is a ~3 MB download (9.3 MB installed) and installs cleanly without admin bloat."
                 }
               },
               {
@@ -209,7 +209,7 @@
         <div class="container">
           <div class="eyebrow">
             <span class="eyebrow-dot" aria-hidden="true"></span>
-            <span data-i18n="heroBadge">Windows 10 &amp; 11 · 2.9 MB · 100% Offline</span>
+            <span data-i18n="heroBadge">Windows 10 &amp; 11 · &lt;10 MB · 100% Offline</span>
           </div>
           <h1 data-i18n="heroTitle">
             Binaural beats, isochronic tones, and colored noise. Synthesized live.
@@ -398,7 +398,7 @@
             </article>
             <article class="card">
               <span class="card-tag">03 · PRIVACY FIRST</span>
-              <h3 data-i18n="pillar3Title">2.9 MB MSIX, 100% offline forever</h3>
+              <h3 data-i18n="pillar3Title">&lt;10 MB installed, 100% offline forever</h3>
               <p data-i18n="pillar3Body">
                 No login wall, no cloud telemetry, no ads, and no 300 MB Electron footprint. Your
                 routines and focus stats stay purely on your own PC.
@@ -526,7 +526,7 @@
                 </tr>
                 <tr>
                   <th scope="row" data-i18n="cmpRow5Label">App footprint</th>
-                  <td class="col-resona" data-i18n="cmpRow5Resona">~2.9 MB native MSIX + System Tray</td>
+                  <td class="col-resona" data-i18n="cmpRow5Resona">9.3 MB installed (~3 MB MSIX) + System Tray</td>
                   <td data-i18n="cmpRow5Sub">Web wrapper or heavy desktop app</td>
                   <td data-i18n="cmpRow5Web">Open browser tab consuming RAM &amp; CPU</td>
                 </tr>
@@ -548,7 +548,7 @@
               <p class="section-kicker" style="margin-bottom: 6px" data-i18n="engKicker">
                 UNDER THE HOOD
               </p>
-              <h3 data-i18n="engTitle">Curious how a 2.9 MB Rust audio app avoids Bluetooth crackles?</h3>
+              <h3 data-i18n="engTitle">Curious how a &lt;10 MB Rust audio app avoids Bluetooth crackles?</h3>
               <p data-i18n="engDesc">
                 Read the technical breakdown: replacing cpal with native WASAPI Push, diagnosing
                 Windows Bluetooth SBC subband starvation on pure sine waves, f64 DSP ramp precision,
@@ -591,9 +591,10 @@
               <summary data-i18n="faq6Q">How does Resona compare to Brain.fm, Endel, or myNoise?</summary>
               <p data-i18n="faq6A">
                 Brain.fm and Endel are cloud streaming services with monthly subscriptions. Resona
-                is a ~2.9 MB native Windows synthesizer that generates binaural beats, isochronic
-                tones, and colored noise 100% offline in Rust—free forever for core daily use, with
-                an optional $4.99 one-time Pro unlock and zero accounts or ads.
+                is a lightweight (&lt;10 MB installed, ~3 MB download) native Windows synthesizer
+                that generates binaural beats, isochronic tones, and colored noise 100% offline in
+                Rust—free forever for core daily use, with an optional $4.99 one-time Pro unlock and
+                zero accounts or ads.
               </p>
             </details>
             <details class="faq-item">
@@ -616,7 +617,8 @@
               <p data-i18n="faq7A">
                 Install Resona directly from the Microsoft Store (product ID 9PF4B525NNM7) or run
                 "winget install 9PF4B525NNM7" in Windows Terminal or PowerShell. The signed MSIX
-                package is ~2.9 MB and installs cleanly without background updaters.
+                package is a ~3 MB download (9.3 MB installed) and installs cleanly without
+                background updaters.
               </p>
             </details>
             <details class="faq-item">

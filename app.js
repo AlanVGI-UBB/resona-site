@@ -7,7 +7,7 @@
       navEngineering: 'Engineering',
       navFaq: 'FAQ',
       navCta: 'Get Free',
-      heroBadge: 'Windows 10 & 11 · 2.9 MB · 100% Offline',
+      heroBadge: 'Windows 10 & 11 · <10 MB · 100% Offline',
       heroTitle: 'Binaural beats, isochronic tones, and colored noise. Synthesized live.',
       heroSub:
         'A minimalist Windows focus audio synthesizer built in Rust. No looped MP3s, no YouTube ads, no accounts, and no monthly subscriptions—free forever for daily sessions.',
@@ -51,7 +51,7 @@
       pillar2Title: 'Binaural + Isochronic, tuned for Bluetooth',
       pillar2Body:
         'Switch live between Binaural beats for stereo headphones and Isochronic tones for laptop speakers or one earbud. Native WASAPI Push prevents Bluetooth crackles.',
-      pillar3Title: '2.9 MB MSIX, 100% offline forever',
+      pillar3Title: '<10 MB installed, 100% offline forever',
       pillar3Body:
         'No login wall, no cloud telemetry, no ads, and no 300 MB Electron footprint. Your routines and focus stats stay purely on your own PC.',
       pricingKicker: 'HONEST PRICING',
@@ -103,13 +103,13 @@
       cmpRow4Sub: 'Preset mixes, no manual Hz or ramp control',
       cmpRow4Web: 'Fixed recordings, ad interruptions',
       cmpRow5Label: 'App footprint',
-      cmpRow5Resona: '~2.9 MB native MSIX + System Tray',
+      cmpRow5Resona: '9.3 MB installed (~3 MB MSIX) + System Tray',
       cmpRow5Sub: 'Web wrapper or heavy desktop app',
       cmpRow5Web: 'Open browser tab consuming RAM & CPU',
       cmpNote:
         'Also a modern Windows alternative to Gnaural, SBaGen, and Blanket, with live Isochronic tones and native Bluetooth-friendly WASAPI output.',
       engKicker: 'UNDER THE HOOD',
-      engTitle: 'Curious how a 2.9 MB Rust audio app avoids Bluetooth crackles?',
+      engTitle: 'Curious how a <10 MB Rust audio app avoids Bluetooth crackles?',
       engDesc:
         'Read the technical breakdown: replacing cpal with native WASAPI Push, diagnosing Windows Bluetooth SBC subband starvation on pure sine waves, f64 DSP ramp precision, and deadlock-free StoreContext IAP in Tauri v2.',
       engBtn: 'Read Engineering Notes',
@@ -122,7 +122,7 @@
         'Binaural beats play two slightly different pure tones (for example 200 Hz left and 210 Hz right) so headphones are required to perceive the 10 Hz beat. Isochronic tones modulate a single tone into smooth rhythmic pulses, so they work clearly on speakers or one earbud without headphones.',
       faq6Q: 'How does Resona compare to Brain.fm, Endel, or myNoise?',
       faq6A:
-        'Brain.fm and Endel are cloud streaming services with monthly subscriptions. Resona is a ~2.9 MB native Windows synthesizer that generates binaural beats, isochronic tones, and colored noise 100% offline in Rust—free forever for core daily use, with an optional $4.99 one-time Pro unlock and zero accounts or ads.',
+        'Brain.fm and Endel are cloud streaming services with monthly subscriptions. Resona is a lightweight (<10 MB installed, ~3 MB download) native Windows synthesizer that generates binaural beats, isochronic tones, and colored noise 100% offline in Rust—free forever for core daily use, with an optional $4.99 one-time Pro unlock and zero accounts or ads.',
       faq2Q: 'Is Resona Pro a subscription?',
       faq2A:
         'No. Resona Pro is a single one-time purchase handled securely by the Microsoft Store. There are no recurring monthly or yearly charges, and your license stays cached locally on Windows for 100% offline use.',
@@ -131,7 +131,7 @@
         'Never during use. Once installed from the Microsoft Store, Resona works 100% offline with zero accounts, zero cloud sync, and zero telemetry.',
       faq7Q: 'How do I install Resona on Windows 10 or Windows 11?',
       faq7A:
-        'Install Resona directly from the Microsoft Store (product ID 9PF4B525NNM7) or run "winget install 9PF4B525NNM7" in Windows Terminal or PowerShell. The signed MSIX package is ~2.9 MB and installs cleanly without background updaters.',
+        'Install Resona directly from the Microsoft Store (product ID 9PF4B525NNM7) or run "winget install 9PF4B525NNM7" in Windows Terminal or PowerShell. The signed MSIX package is a ~3 MB download (9.3 MB installed) and installs cleanly without background updaters.',
       faq4Q: 'Is Resona a medical device?',
       faq4A:
         'No. Resona is an acoustic focus, study, and relaxation sound synthesizer, not a medical or therapeutic device. Keep volume at a comfortable level and avoid relaxation waves while driving or operating machinery.',
@@ -144,7 +144,7 @@
       navEngineering: 'Ingeniería',
       navFaq: 'Preguntas',
       navCta: 'Descargar gratis',
-      heroBadge: 'Windows 10 y 11 · 2.9 MB · 100 % Offline',
+      heroBadge: 'Windows 10 y 11 · <10 MB · 100 % Offline',
       heroTitle: 'Ondas binaurales, tonos isocrónicos y ruido de color. Sintetizados en vivo.',
       heroSub:
         'Un sintetizador minimalista de audio en Rust para concentración y estudio en Windows. Sin MP3 en bucle, sin anuncios de YouTube, sin cuentas ni suscripciones: gratis para siempre.',
@@ -188,7 +188,7 @@
       pillar2Title: 'Binaural + Isocrónico, optimizado para Bluetooth',
       pillar2Body:
         'Cambia en vivo entre ondas Binaurales para auriculares y tonos Isocrónicos para parlantes o un solo audífono. Salida nativa WASAPI Push pensada para Bluetooth.',
-      pillar3Title: '2.9 MB MSIX, 100 % offline para siempre',
+      pillar3Title: '<10 MB instalada, 100 % offline para siempre',
       pillar3Body:
         'Sin cuentas, sin nube, sin anuncios y sin 300 MB de Electron. Tus rutinas y estadísticas se quedan exclusivamente en tu PC.',
       pricingKicker: 'PRECIO TRANSPARENTE',
@@ -240,13 +240,13 @@
       cmpRow4Sub: 'Mezclas cerradas sin control manual de Hz o rampas',
       cmpRow4Web: 'Grabaciones fijas con cortes de publicidad',
       cmpRow5Label: 'Peso y consumo',
-      cmpRow5Resona: 'MSIX nativo de ~2.9 MB + bandeja del sistema',
+      cmpRow5Resona: '9.3 MB instalada (~3 MB MSIX) + bandeja del sistema',
       cmpRow5Sub: 'App web empaquetada o cliente pesado',
       cmpRow5Web: 'Pestaña del navegador consumiendo RAM y CPU',
       cmpNote:
         'También funciona como alternativa moderna en Windows a Gnaural, SBaGen y Blanket, con tonos isocrónicos en vivo y salida WASAPI preparada para Bluetooth.',
       engKicker: 'BAJO EL CAPÓ',
-      engTitle: '¿Cómo logra una app Rust de 2.9 MB audio sin chasquidos en Bluetooth?',
+      engTitle: '¿Cómo logra una app Rust de <10 MB audio sin chasquidos en Bluetooth?',
       engDesc:
         'Lee las notas técnicas completas: por qué reemplacé cpal por WASAPI Push nativo, el bug de subbandas SBC en Bluetooth, precisión f64 en rampas de 2 min e IAP StoreContext en Tauri v2.',
       engBtn: 'Leer notas técnicas',
@@ -259,7 +259,7 @@
         'Las ondas binaurales envían dos tonos ligeramente distintos (por ejemplo 200 Hz en el oído izquierdo y 210 Hz en el derecho), por lo que requieren auriculares estéreo para percibir el pulso de 10 Hz. Los tonos isocrónicos modulan un solo tono en pulsos rítmicos suaves, así que funcionan perfecto en parlantes o un solo audífono.',
       faq6Q: '¿En qué se diferencia Resona de Brain.fm, Endel o myNoise?',
       faq6A:
-        'Brain.fm y Endel son servicios de streaming con suscripción mensual. Resona es un sintetizador nativo de ~2.9 MB para Windows que genera ondas binaurales, tonos isocrónicos y ruido de color 100 % offline en Rust: gratis para siempre en su núcleo diario y con una mejora opcional Pro de pago único ($4.99), sin cuentas ni anuncios.',
+        'Brain.fm y Endel son servicios de streaming con suscripción mensual. Resona es un sintetizador nativo ligero (<10 MB instalada, ~3 MB de descarga) para Windows que genera ondas binaurales, tonos isocrónicos y ruido de color 100 % offline en Rust: gratis para siempre en su núcleo diario y con una mejora opcional Pro de pago único ($4.99), sin cuentas ni anuncios.',
       faq2Q: '¿Resona Pro es una suscripción?',
       faq2A:
         'No. Resona Pro es un único pago gestionado por Microsoft Store, sin cobros mensuales ni anuales. Windows guarda la licencia en caché local para que siga funcionando 100 % offline.',
@@ -268,7 +268,7 @@
         'Nunca durante el uso. Una vez instalada desde Microsoft Store, Resona funciona 100 % sin conexión, sin cuentas y sin telemetría.',
       faq7Q: '¿Cómo instalo Resona en Windows 10 o Windows 11?',
       faq7A:
-        'Puedes instalar Resona gratis desde Microsoft Store (ID 9PF4B525NNM7) o ejecutando "winget install 9PF4B525NNM7" en Windows Terminal o PowerShell. El paquete MSIX firmado pesa ~2.9 MB y se instala limpio sin procesos en segundo plano.',
+        'Puedes instalar Resona gratis desde Microsoft Store (ID 9PF4B525NNM7) o ejecutando "winget install 9PF4B525NNM7" en Windows Terminal o PowerShell. El paquete MSIX firmado pesa ~3 MB de descarga (9.3 MB instalada) y se instala limpio sin procesos en segundo plano.',
       faq4Q: '¿Resona es un dispositivo médico?',
       faq4A:
         'No. Resona es una herramienta acústica de concentración, estudio y relajación, no un dispositivo médico. Mantén un volumen cómodo y evita ondas relajantes al conducir.',

@@ -1,6 +1,6 @@
 # Resona
 
-> Minimalist, 100% offline binaural beats, isochronic tones, and colored noise audio synthesizer for Windows 10 and Windows 11. Built in Rust and Tauri v2 (~2.9 MB MSIX), with real-time 48 kHz WASAPI synthesis, zero ads, zero accounts, and a free forever core.
+> Minimalist, 100% offline binaural beats, isochronic tones, and colored noise audio synthesizer for Windows 10 and Windows 11. Built in Rust and Tauri v2 (~3 MB MSIX download, 9.3 MB installed), with real-time 48 kHz WASAPI synthesis, zero ads, zero accounts, and a free forever core.
 
 ## Official Links
 - Website (English): https://resona.alanvgi.dev/
@@ -16,7 +16,7 @@
 - **Category:** Focus, studying, deep work, and relaxation audio synthesizer (non-medical acoustic utility).
 - **Platform:** Windows 10 and Windows 11 (x64 native MSIX via Microsoft Store).
 - **Current Version:** 1.2.0
-- **Download Size:** ~2.9 MB MSIX package (no Electron runtime, no MP3 audio packs).
+- **App Size:** ~3 MB compressed MSIX download / 9.3 MB installed on disk on Microsoft Store (no Electron runtime, no MP3 audio packs).
 - **Connectivity & Privacy:** 100% offline after installation; no user account, no cloud sync, no advertisements, no analytics or telemetry.
 - **Languages:** English and Spanish (auto-detected from OS language, switchable in-app).
 
@@ -51,7 +51,7 @@ Resona is a direct Windows desktop alternative for users looking for:
 - A **free, 100% offline alternative to Brain.fm, Endel, myNoise, or Noisli** without recurring monthly subscriptions or browser tab memory overhead.
 - A modern, minimalist Windows alternative to **Gnaural**, **SBaGen**, or **Blanket**.
 - A **no-headphones-required focus sound tool** (via live Isochronic Tones + Brown/Pink noise on speakers).
-- A **privacy-respecting focus/study sound app** with zero accounts, zero ads, and a tiny ~2.9 MB native installer.
+- A **privacy-respecting focus/study sound app** with zero accounts, zero ads, and a tiny <10 MB native footprint (~3 MB MSIX download).
 
 ## Disclaimer
 Resona is an acoustic concentration, study, and relaxation sound synthesizer. It is not a medical or therapeutic device and makes no medical claims.
