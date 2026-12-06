@@ -312,12 +312,18 @@
                 </label>
                 <button
                   type="button"
-                  id="synth-stop"
-                  class="btn btn-secondary btn-sm"
-                  disabled
-                  data-i18n="stopBtn"
+                  id="synth-toggle"
+                  class="btn btn-primary btn-sm"
+                  aria-pressed="false"
                 >
-                  Stop
+                  <svg id="synth-icon-play" width="12" height="12" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                    <path d="M4.5 2.7a.75.75 0 0 1 1.15-.64l7.8 5.3a.75.75 0 0 1 0 1.28l-7.8 5.3A.75.75 0 0 1 4.5 13.3V2.7z" />
+                  </svg>
+                  <svg id="synth-icon-pause" width="12" height="12" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" hidden>
+                    <rect x="3.2" y="2.5" width="3.4" height="11" rx="1" />
+                    <rect x="9.4" y="2.5" width="3.4" height="11" rx="1" />
+                  </svg>
+                  <span id="synth-toggle-label" data-i18n="playBtn">Play</span>
                 </button>
               </div>
             </div>
@@ -346,9 +352,9 @@
                 >
               </button>
               <button type="button" class="preset-btn" data-preset="focus-mix" aria-pressed="false">
-                <span class="preset-name" data-i18n="preset4Name">Focus Mix · Beta + Pink</span>
+                <span class="preset-name" data-i18n="preset4Name">Focus Mix · Beta + Brown</span>
                 <span class="preset-note" data-i18n="preset4Note"
-                  >Isochronic Beta layered with soft pink noise</span
+                  >Clear Isochronic Beta with soft brown noise</span
                 >
               </button>
             </div>

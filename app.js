@@ -24,15 +24,16 @@
       synthIdle: 'Paused · Select a preset to listen',
       synthPlaying: (name) => `Playing live · ${name}`,
       volumeLabel: 'Volume',
-      stopBtn: 'Stop',
+      playBtn: 'Play',
+      pauseBtn: 'Pause',
       preset1Name: 'BETA · Isochronic (15 Hz)',
       preset1Note: 'Smooth rhythmic pulse · works on speakers',
       preset2Name: 'ALPHA · Binaural (10 Hz)',
       preset2Note: '200 Hz L / 210 Hz R · use headphones',
       preset3Name: 'Brown Noise',
       preset3Note: 'Deep, warm real-time ambient masking',
-      preset4Name: 'Focus Mix · Beta + Pink',
-      preset4Note: 'Isochronic Beta layered with soft pink noise',
+      preset4Name: 'Focus Mix · Beta + Brown',
+      preset4Note: 'Clear Isochronic Beta with soft brown noise',
       synthFoot:
         'Browser preview runs on Web Audio API. The native Windows app synthesizes on a dedicated Rust + WASAPI engine with zero browser overhead.',
       screensKicker: 'INTERFACE',
@@ -161,15 +162,16 @@
       synthIdle: 'Pausado · Elige un preset para escuchar',
       synthPlaying: (name) => `Sonando en vivo · ${name}`,
       volumeLabel: 'Volumen',
-      stopBtn: 'Detener',
+      playBtn: 'Reproducir',
+      pauseBtn: 'Pausar',
       preset1Name: 'BETA · Isocrónico (15 Hz)',
       preset1Note: 'Pulso rítmico suave · funciona en parlantes',
       preset2Name: 'ALPHA · Binaural (10 Hz)',
       preset2Note: '200 Hz I / 210 Hz D · usa auriculares',
       preset3Name: 'Ruido Marrón',
       preset3Note: 'Enmascaramiento grave y cálido en vivo',
-      preset4Name: 'Mezcla Estudio · Beta + Rosa',
-      preset4Note: 'Beta isocrónico mezclado con ruido rosa suave',
+      preset4Name: 'Mezcla Foco · Beta + Marrón',
+      preset4Note: 'Beta isocrónico claro con ruido marrón suave',
       synthFoot:
         'Esta vista previa usa Web Audio API en tu navegador. La app nativa de Windows corre en un motor dedicado en Rust + WASAPI sin consumo de navegador.',
       screensKicker: 'INTERFAZ',
@@ -281,6 +283,7 @@
   let lang = pageLang;
   let activeShot = 'controls';
   let activePreset = null;
+  let lastPreset = 'focus-mix';
 
   const urlLang = new URLSearchParams(window.location.search).get('lang');
   const savedLang = (() => {
@@ -354,7 +357,10 @@
   function updateSynthStatus() {
     const statusEl = document.getElementById('synth-status');
     const dotEl = document.getElementById('live-dot');
-    const stopBtn = document.getElementById('synth-stop');
+    const toggleBtn = document.getElementById('synth-toggle');
+    const toggleLabel = document.getElementById('synth-toggle-label');
+    const iconPlay = document.getElementById('synth-icon-play');
+    const iconPause = document.getElementById('synth-icon-pause');
     const heroBar = document.getElementById('hero-player-bar');
     const heroPlayBtn = document.getElementById('hero-play-btn');
     const heroPlayLabel = document.getElementById('hero-play-label');
@@ -365,7 +371,14 @@
       const label = dict[presetLabelKey[activePreset]];
       statusEl.textContent = dict.synthPlaying(label);
       dotEl.classList.add('playing');
-      stopBtn.disabled = false;
+      if (toggleBtn) {
+        toggleBtn.setAttribute('aria-pressed', 'true');
+        toggleBtn.classList.remove('btn-primary');
+        toggleBtn.classList.add('btn-secondary');
+      }
+      if (toggleLabel) toggleLabel.textContent = dict.pauseBtn;
+      if (iconPlay) iconPlay.hidden = true;
+      if (iconPause) iconPause.hidden = false;
       heroBar?.classList.add('is-playing');
       heroPlayBtn?.setAttribute('aria-pressed', 'true');
       if (heroPlayLabel) heroPlayLabel.textContent = dict.heroPlayActive(label);
@@ -374,7 +387,14 @@
     } else {
       statusEl.textContent = dict.synthIdle;
       dotEl.classList.remove('playing');
-      stopBtn.disabled = true;
+      if (toggleBtn) {
+        toggleBtn.setAttribute('aria-pressed', 'false');
+        toggleBtn.classList.remove('btn-secondary');
+        toggleBtn.classList.add('btn-primary');
+      }
+      if (toggleLabel) toggleLabel.textContent = dict.playBtn;
+      if (iconPlay) iconPlay.hidden = false;
+      if (iconPause) iconPause.hidden = true;
       heroBar?.classList.remove('is-playing');
       heroPlayBtn?.setAttribute('aria-pressed', 'false');
       if (heroPlayLabel) heroPlayLabel.textContent = dict.heroPlayIdle;
@@ -417,8 +437,6 @@
 
     const randL = mulberry32(1337);
     const randR = mulberry32(7331);
-    let b0L = 0, b1L = 0, b2L = 0, b3L = 0, b4L = 0, b5L = 0, b6L = 0;
-    let b0R = 0, b1R = 0, b2R = 0, b3R = 0, b4R = 0, b5R = 0, b6R = 0;
     let brL = 0, brR = 0;
 
     // Warm-up noise filters so start of buffer matches steady state cleanly
@@ -450,31 +468,18 @@
         L[i] = Math.max(-0.9, Math.min(0.9, brL * 2.4));
         R[i] = Math.max(-0.9, Math.min(0.9, brR * 2.4));
       } else {
-        // Focus Mix: Isochronic Beta (15 Hz) + soft Paul Kellet Pink Noise
+        // Focus Mix: Prominent Isochronic Beta (15 Hz on 200 Hz) + gentle soft Brown Noise carpet
         const wL = randL();
-        b0L = 0.99886 * b0L + wL * 0.0555179;
-        b1L = 0.99332 * b1L + wL * 0.0750759;
-        b2L = 0.969 * b2L + wL * 0.153852;
-        b3L = 0.8665 * b3L + wL * 0.3104856;
-        b4L = 0.55 * b4L + wL * 0.5329522;
-        b5L = -0.7616 * b5L - wL * 0.016898;
-        const pinkL = (b0L + b1L + b2L + b3L + b4L + b5L + b6L + wL * 0.5362) * 0.045;
-        b6L = wL * 0.115926;
-
         const wR = randR();
-        b0R = 0.99886 * b0R + wR * 0.0555179;
-        b1R = 0.99332 * b1R + wR * 0.0750759;
-        b2R = 0.969 * b2R + wR * 0.153852;
-        b3R = 0.8665 * b3R + wR * 0.3104856;
-        b4R = 0.55 * b4R + wR * 0.5329522;
-        b5R = -0.7616 * b5R - wR * 0.016898;
-        const pinkR = (b0R + b1R + b2R + b3R + b4R + b5R + b6R + wR * 0.5362) * 0.045;
-        b6R = wR * 0.115926;
+        brL = (brL + 0.025 * wL) * 0.992;
+        brR = (brR + 0.025 * wR) * 0.992;
+        const softBrownL = Math.max(-0.4, Math.min(0.4, brL * 0.52));
+        const softBrownR = Math.max(-0.4, Math.min(0.4, brR * 0.52));
 
         const u = 0.5 * (1 - Math.cos(TWO_PI * 15 * t));
-        const tone = Math.sin(TWO_PI * 200 * t) * (u * u) * 0.26;
-        L[i] = tone + pinkL;
-        R[i] = tone + pinkR;
+        const tone = Math.sin(TWO_PI * 200 * t) * (u * u) * 0.42;
+        L[i] = Math.max(-0.92, Math.min(0.92, tone + softBrownL));
+        R[i] = Math.max(-0.92, Math.min(0.92, tone + softBrownR));
       }
     }
 
@@ -557,6 +562,7 @@
     currentSource = src;
     currentNodeGain = nodeGain;
     activePreset = preset;
+    lastPreset = preset;
     updateSynthStatus();
   }
 
@@ -858,10 +864,14 @@
     }
   });
 
-  document.getElementById('synth-stop')?.addEventListener('click', () => {
-    stopCurrent();
-    activePreset = null;
-    updateSynthStatus();
+  document.getElementById('synth-toggle')?.addEventListener('click', () => {
+    if (activePreset) {
+      stopCurrent();
+      activePreset = null;
+      updateSynthStatus();
+    } else {
+      playPreset(lastPreset || 'focus-mix');
+    }
   });
 
   document.getElementById('synth-vol')?.addEventListener('input', (e) => {
