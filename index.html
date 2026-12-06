@@ -213,17 +213,10 @@
         <div class="container">
           <div class="hero-grid">
             <div class="hero-copy">
-              <div class="eyebrow">
-                <span class="eyebrow-dot" aria-hidden="true"></span>
-                <span data-i18n="heroBadge">Windows 10 &amp; 11 · &lt;10 MB · 100% Offline</span>
-              </div>
-              <h1 data-i18n="heroTitle">
-                Binaural beats, isochronic tones, and colored noise. Synthesized live.
-              </h1>
+              <h1 data-i18n="heroTitle">Pure sound for deep focus.</h1>
               <p class="hero-sub" data-i18n="heroSub">
-                A minimalist Windows focus audio synthesizer built in Rust. No looped MP3s, no
-                YouTube ads, no accounts, and no monthly subscriptions—free forever for daily
-                sessions.
+                Binaural beats, isochronic tones, and colored noise for Windows. Free, 100%
+                offline, and ad-free.
               </p>
               <div class="hero-ctas">
                 <a
@@ -237,31 +230,10 @@
                   </svg>
                   <span data-i18n="heroPrimaryCta">Download Free on Microsoft Store</span>
                 </a>
-                <a class="btn btn-secondary" href="#preview">
-                  <svg class="btn-icon" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
-                    <path d="M4.2 2.8a.75.75 0 0 1 1.14-.64l8 5.2a.75.75 0 0 1 0 1.28l-8 5.2A.75.75 0 0 1 4.2 13.2V2.8z" />
-                  </svg>
-                  <span data-i18n="heroSecondaryCta">Try Live Audio</span>
-                </a>
               </div>
-              <div class="hero-terminal">
-                <span class="hero-terminal-cmd">
-                  <span class="hero-terminal-prompt" aria-hidden="true">&gt;</span>
-                  <span>winget install 9PF4B525NNM7</span>
-                </span>
-                <button
-                  type="button"
-                  id="copy-winget"
-                  class="winget-btn"
-                  title="Copy winget command"
-                >
-                  <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
-                    <rect x="5" y="5" width="8.5" height="8.5" rx="1.5" />
-                    <path d="M3 11V3.5A1.5 1.5 0 0 1 4.5 2H11" />
-                  </svg>
-                  <span id="winget-state" data-i18n="copy">Copy</span>
-                </button>
-              </div>
+              <p class="hero-footnote" data-i18n="heroFootnote">
+                Windows 10 &amp; 11 · Free forever · No account required
+              </p>
             </div>
 
             <div class="hero-visual">
@@ -269,7 +241,7 @@
                 <div class="hero-win-bar">
                   <span class="hero-win-title">
                     <img src="assets/icon.svg" alt="" />
-                    <span>Resona · 1.2.0</span>
+                    <span>Resona</span>
                   </span>
                   <span class="hero-win-controls" aria-hidden="true">─ &nbsp; □ &nbsp; ×</span>
                 </div>
@@ -296,42 +268,17 @@
                         <rect x="3" y="3" width="10" height="10" rx="1.5" />
                       </svg>
                     </span>
-                    <span class="hero-play-meta">
-                      <span id="hero-play-label" class="hero-play-label" data-i18n="heroPlayIdle"
-                        >Listen live: Beta 15 Hz + Pink Noise</span
-                      >
-                      <span class="hero-play-sub" data-i18n="heroPlaySub"
-                        >Synthesized in your browser · works on speakers</span
-                      >
-                    </span>
+                    <span id="hero-play-label" class="hero-play-label" data-i18n="heroPlayIdle"
+                      >Listen to live demo</span
+                    >
                   </button>
                   <div class="hero-player-right">
                     <span class="eq-bars" aria-hidden="true">
                       <span></span><span></span><span></span>
                     </span>
-                    <a class="hero-more-link" href="#preview" data-i18n="heroMorePresets">4 modes ↓</a>
                   </div>
                 </div>
               </div>
-            </div>
-          </div>
-
-          <div class="trust-strip" aria-label="Technical highlights">
-            <div class="trust-item">
-              <span class="trust-value">48 kHz Rust DSP</span>
-              <span class="trust-label" data-i18n="trust1">Live synthesis, zero MP3 loops</span>
-            </div>
-            <div class="trust-item">
-              <span class="trust-value" data-i18n="trust2Val">Native WASAPI</span>
-              <span class="trust-label" data-i18n="trust2">Bluetooth &amp; speaker ready</span>
-            </div>
-            <div class="trust-item">
-              <span class="trust-value">9.3 MB (~3 MB MSIX)</span>
-              <span class="trust-label" data-i18n="trust3">Zero Electron runtime bloat</span>
-            </div>
-            <div class="trust-item">
-              <span class="trust-value" data-i18n="trust4Val">100% Offline</span>
-              <span class="trust-label" data-i18n="trust4">No account, ads, or tracking</span>
             </div>
           </div>
         </div>
@@ -560,6 +507,23 @@
                 data-i18n="proCta"
                 >Install Free &amp; Upgrade Inside App</a
               >
+            </div>
+          </div>
+
+          <div class="winget-row">
+            <span data-i18n="wingetLabel">Prefer the terminal?</span>
+            <div class="hero-terminal">
+              <span class="hero-terminal-cmd">
+                <span class="hero-terminal-prompt" aria-hidden="true">&gt;</span>
+                <span>winget install 9PF4B525NNM7</span>
+              </span>
+              <button type="button" id="copy-winget" class="winget-btn" title="Copy winget command">
+                <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                  <rect x="5" y="5" width="8.5" height="8.5" rx="1.5" />
+                  <path d="M3 11V3.5A1.5 1.5 0 0 1 4.5 2H11" />
+                </svg>
+                <span id="winget-state" data-i18n="copy">Copy</span>
+              </button>
             </div>
           </div>
         </div>
