@@ -242,9 +242,9 @@ img {
   position: absolute;
   inset: 0;
   background: radial-gradient(
-    460px circle at var(--mx) var(--my),
-    rgba(255, 255, 255, 0.075),
-    transparent 68%
+    360px circle at var(--mx) var(--my),
+    rgba(255, 255, 255, 0.035),
+    transparent 65%
   );
   opacity: var(--spot);
   transition: opacity 0.45s ease;
@@ -721,6 +721,10 @@ h2 {
 .synth-volume input[type='range'] {
   width: 110px;
   accent-color: #e4e4e7;
+}
+
+#synth-toggle {
+  min-width: 124px;
 }
 
 .synth-canvas-wrap {
