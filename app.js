@@ -425,6 +425,66 @@
     };
   }
 
+  function makeBiquad(type, sr, f0, q) {
+    const w0 = (Math.PI * 2 * f0) / sr;
+    const cw = Math.cos(w0);
+    const alpha = Math.sin(w0) / (2 * q);
+    const a0 = 1 + alpha;
+    const b0 = (type === 'hp' ? (1 + cw) * 0.5 : (1 - cw) * 0.5) / a0;
+    const b1 = (type === 'hp' ? -(1 + cw) : 1 - cw) / a0;
+    const b2 = b0;
+    const a1 = (-2 * cw) / a0;
+    const a2 = (1 - alpha) / a0;
+    let x1 = 0, x2 = 0, y1 = 0, y2 = 0;
+    return (x) => {
+      const y = b0 * x + b1 * x1 + b2 * x2 - a1 * y1 - a2 * y2;
+      x2 = x1;
+      x1 = x;
+      y2 = y1;
+      y1 = y;
+      return y;
+    };
+  }
+
+  function buildBtComfortFloor(sr, length) {
+    // Port of Resona's native BluetoothStabilizer (wasapi_output.rs):
+    // imperceptible 18.8-20.2 kHz comfort floor prevents SBC Joint-Stereo subband starvation on pure sines.
+    const floorL = new Float32Array(length);
+    const floorR = new Float32Array(length);
+    if (sr < 44100) return [floorL, floorR];
+    const fLo = sr >= 48000 ? 18800 : 18200;
+    const fHi = sr >= 48000 ? 20200 : 19600;
+    const chain = () => [
+      makeBiquad('hp', sr, fLo, 0.9),
+      makeBiquad('hp', sr, fLo, 1.5),
+      makeBiquad('lp', sr, fHi, 0.9),
+    ];
+    const chL = chain();
+    const chR = chain();
+    const rL = mulberry32(51739);
+    const rR = mulberry32(93715);
+    const gain = 0.015; // scaled slightly for 0.45 default Web Audio masterGain -> ~0.007-0.009 at SBC encoder
+    const clamp = 0.022;
+    for (let w = 0; w < 512; w++) {
+      let sL = rL(), sR = rR();
+      for (let k = 0; k < 3; k++) { sL = chL[k](sL); sR = chR[k](sR); }
+    }
+    for (let i = 0; i < length; i++) {
+      let sL = rL(), sR = rR();
+      for (let k = 0; k < 3; k++) { sL = chL[k](sL); sR = chR[k](sR); }
+      floorL[i] = Math.max(-clamp, Math.min(clamp, sL * gain));
+      floorR[i] = Math.max(-clamp, Math.min(clamp, sR * gain));
+    }
+    const fadeLen = Math.floor(sr * 0.04);
+    for (let i = 0; i < fadeLen; i++) {
+      const p = i / fadeLen;
+      const tail = length - fadeLen + i;
+      floorL[i] = floorL[i] * p + floorL[tail] * (1 - p);
+      floorR[i] = floorR[i] * p + floorR[tail] * (1 - p);
+    }
+    return [floorL, floorR];
+  }
+
   function buildPresetBuffer(ctx, preset) {
     if (bufferCache.has(preset)) return bufferCache.get(preset);
     const sr = ctx.sampleRate;
@@ -447,6 +507,8 @@
       brR = (brR + 0.025 * nR) * 0.992;
     }
 
+    const btFloor = preset === 'alpha-bin' || preset === 'beta-iso' ? buildBtComfortFloor(sr, length) : null;
+
     for (let i = 0; i < length; i++) {
       const t = i / sr;
 
@@ -454,12 +516,12 @@
         // Exact Resona C^inf raised-cosine-squared envelope @ 15 Hz on 200 Hz carrier (mono-coherent)
         const u = 0.5 * (1 - Math.cos(TWO_PI * 15 * t));
         const s = Math.sin(TWO_PI * 200 * t) * (u * u) * 0.34;
-        L[i] = s;
-        R[i] = s;
+        L[i] = s + btFloor[0][i];
+        R[i] = s + btFloor[1][i];
       } else if (preset === 'alpha-bin') {
-        // Exact stereo binaural: 200 Hz L / 210 Hz R (10 Hz Alpha)
-        L[i] = Math.sin(TWO_PI * 200 * t) * 0.28;
-        R[i] = Math.sin(TWO_PI * 210 * t) * 0.28;
+        // Exact stereo binaural: 200 Hz L / 210 Hz R (10 Hz Alpha) + BT SBC comfort floor
+        L[i] = Math.sin(TWO_PI * 200 * t) * 0.28 + btFloor[0][i];
+        R[i] = Math.sin(TWO_PI * 210 * t) * 0.28 + btFloor[1][i];
       } else if (preset === 'brown') {
         const wL = randL();
         const wR = randR();

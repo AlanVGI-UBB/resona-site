@@ -87,30 +87,56 @@
         </div>
       </div>
     </header>
+    <div id="read-progress" class="read-progress" aria-hidden="true"></div>
 
     <!-- ENGLISH ARTICLE -->
     <main id="article-en" class="container container-narrow prose">
       <p class="section-kicker">ENGINEERING NOTES</p>
       <h1>Building a &lt;10 MB Offline Audio Synthesizer for Windows in Rust &amp; Tauri v2</h1>
       <p class="prose-meta">
-        By Demi Urgus · Rust · WASAPI · Real-Time DSP · Tauri v2 · Microsoft Store MSIX
+        By Demi Urgus · Rust · WASAPI · Real-Time DSP · Tauri v2 · Microsoft Store MSIX · 4 min read
       </p>
+
+      <div class="eng-metrics" aria-label="Engine metrics">
+        <div class="eng-metric">
+          <span class="eng-metric-val">2.96 MB</span>
+          <span class="eng-metric-lbl">MSIX download (9.3 MB on disk)</span>
+        </div>
+        <div class="eng-metric">
+          <span class="eng-metric-val">150 ms</span>
+          <span class="eng-metric-lbl">WASAPI Push ring buffer</span>
+        </div>
+        <div class="eng-metric">
+          <span class="eng-metric-val">0 / 0</span>
+          <span class="eng-metric-lbl">Audio thread allocs &amp; locks</span>
+        </div>
+        <div class="eng-metric">
+          <span class="eng-metric-val">f64</span>
+          <span class="eng-metric-lbl">120 s DSP ramp precision</span>
+        </div>
+      </div>
+
+      <nav class="eng-toc" aria-label="Article sections">
+        <a href="#wasapi">01 · Native WASAPI Push</a>
+        <a href="#sbc">02 · Bluetooth SBC Subbands</a>
+        <a href="#f64">03 · f64 Ramp Precision</a>
+        <a href="#iap">04 · StoreContext IAP</a>
+      </nav>
 
       <p>
         I built <a href="index.html?lang=en" style="text-decoration: underline">Resona</a> because I
         wanted a distraction-free Windows focus tool that synthesizes binaural beats, isochronic
         tones, and colored noise in real time—without YouTube ads, monthly subscriptions, or a 300
         MB Electron runtime. The shipped x64 MSIX download ended up at <strong>2.96 MB</strong>
-        (<strong>9.3 MB</strong> installed on disk), runs
-        100% offline, and passed Microsoft Store certification on the first try across v1.0, v1.1,
-        and v1.2.
+        (<strong>9.3 MB</strong> installed on disk), runs 100% offline, and passed Microsoft Store
+        certification on the first try across v1.0, v1.1, and v1.2.
       </p>
       <p>
         Along the way I hit four surprisingly subtle Windows + Rust audio/platform issues that rarely
         show up in tutorials. Here is what actually happened and how each one was solved.
       </p>
 
-      <h2>1. Replacing <code>cpal</code> with Native WASAPI Shared-Mode Push</h2>
+      <h2 id="wasapi">1. Replacing <code>cpal</code> with Native WASAPI Shared-Mode Push</h2>
       <p>
         <code>cpal</code> worked immediately on wired Realtek speakers, but on Bluetooth earbuds
         pure tones produced occasional faint crackles. Inspecting <code>cpal 0.15</code>'s Windows
@@ -136,6 +162,40 @@
           Windows' exact <code>GetMixFormat()</code> back verbatim.
         </li>
       </ul>
+
+      <figure class="diagram-card">
+        <div class="diagram-head">
+          <span>FIG 01 · BUFFER HEADROOM VS. BLUETOOTH A2DP BURSTS</span>
+          <span>WINDOWS WASAPI</span>
+        </div>
+        <div class="diagram-body">
+          <svg viewBox="0 0 680 180" role="img" aria-label="Comparison between 10ms cpal default buffer underruns and Resona 150ms pre-filled WASAPI Push buffer">
+            <text x="16" y="24" fill="#a1a1aa" font-family="JetBrains Mono, monospace" font-size="11">cpal default · ~10 ms buffer</text>
+            <rect x="16" y="34" width="648" height="32" rx="6" fill="#141418" stroke="#27272a" />
+            <rect x="18" y="36" width="44" height="28" rx="4" fill="#52525b" />
+            <text x="40" y="54" text-anchor="middle" fill="#fafafa" font-family="JetBrains Mono, monospace" font-size="10">10ms</text>
+            <rect x="74" y="36" width="142" height="28" rx="4" fill="none" stroke="#d4a373" stroke-dasharray="4 3" />
+            <text x="145" y="54" text-anchor="middle" fill="#d4a373" font-family="JetBrains Mono, monospace" font-size="10">20–40 ms BT burst → underrun</text>
+            <text x="652" y="54" text-anchor="end" fill="#71717a" font-family="JetBrains Mono, monospace" font-size="10">audible click</text>
+
+            <text x="16" y="102" fill="#fafafa" font-family="JetBrains Mono, monospace" font-size="11">Resona WASAPI Push · 150 ms pre-filled ring buffer</text>
+            <rect x="16" y="112" width="648" height="36" rx="6" fill="#141418" stroke="#3f3f46" />
+            <rect x="18" y="114" width="582" height="32" rx="4" fill="rgba(250,250,250,0.12)" stroke="#e4e4e7" stroke-width="1" />
+            <line x1="76" y1="114" x2="76" y2="146" stroke="#71717a" stroke-dasharray="2 3" />
+            <line x1="134" y1="114" x2="134" y2="146" stroke="#71717a" stroke-dasharray="2 3" />
+            <line x1="192" y1="114" x2="192" y2="146" stroke="#71717a" stroke-dasharray="2 3" />
+            <rect x="240" y="118" width="142" height="24" rx="4" fill="rgba(250,250,250,0.08)" stroke="#a1a1aa" stroke-dasharray="3 3" />
+            <text x="311" y="134" text-anchor="middle" fill="#e4e4e7" font-family="JetBrains Mono, monospace" font-size="10">BT burst absorbed</text>
+            <text x="488" y="134" text-anchor="middle" fill="#fafafa" font-family="JetBrains Mono, monospace" font-size="10">~135 ms cushion</text>
+            <text x="652" y="166" text-anchor="end" fill="#a1a1aa" font-family="JetBrains Mono, monospace" font-size="10">15 ms push cadence · MMCSS "Pro Audio" · 0 dropouts</text>
+          </svg>
+        </div>
+        <figcaption class="diagram-cap">
+          Pre-filling a 150 ms shared ring buffer before calling <code>Start()</code> keeps ~135 ms
+          of audio queued ahead of the Bluetooth stack at all times.
+        </figcaption>
+      </figure>
+
       <p>
         Writing a compact ~250-line native Windows WASAPI Shared-Mode Push backend directly with the
         <code>windows</code> crate solved all four: pass <code>GetMixFormat()</code> verbatim,
@@ -146,7 +206,7 @@
         Windows MMCSS <code>"Pro Audio"</code> (<code>AvSetMmThreadCharacteristicsW</code>).
       </p>
 
-      <h2>2. The Weird One: Bluetooth SBC Subband Starvation on Pure Sine Waves</h2>
+      <h2 id="sbc">2. The Weird One: Bluetooth SBC Subband Starvation on Pure Sine Waves</h2>
       <p>
         Even with zero buffer underruns on native WASAPI Push, budget Bluetooth earbuds still
         clicked occasionally on <em>pure tones with zero background noise</em>—yet played noise-only
@@ -160,6 +220,57 @@
         concentrates 100% of energy in a single low subband, triggering quantization/scale-factor
         artifacts in some SBC decoder firmware when upper subbands stay identically zero.
       </div>
+
+      <figure class="diagram-card">
+        <div class="diagram-head">
+          <span>FIG 02 · SBC 8-SUBBAND ENERGY DISTRIBUTION</span>
+          <span>BTHENUM ONLY</span>
+        </div>
+        <div class="diagram-body">
+          <svg viewBox="0 0 680 185" role="img" aria-label="SBC 8 subbands comparison showing empty upper subbands causing artifacts versus Resona imperceptible 18.8 to 20.2 kHz comfort floor">
+            <!-- Left Panel -->
+            <rect x="12" y="10" width="318" height="164" rx="8" fill="#111115" stroke="#27272a" />
+            <text x="26" y="32" fill="#a1a1aa" font-family="JetBrains Mono, monospace" font-size="10.5">PURE SINE (NO BACKGROUND NOISE)</text>
+            <line x1="26" y1="138" x2="314" y2="138" stroke="#27272a" />
+            <rect x="34" y="48" width="24" height="90" rx="3" fill="#e4e4e7" />
+            <rect x="68" y="135" width="24" height="3" rx="1" fill="#3f3f46" />
+            <rect x="102" y="135" width="24" height="3" rx="1" fill="#3f3f46" />
+            <rect x="136" y="135" width="24" height="3" rx="1" fill="#3f3f46" />
+            <rect x="170" y="135" width="24" height="3" rx="1" fill="#3f3f46" />
+            <rect x="204" y="135" width="24" height="3" rx="1" fill="#3f3f46" />
+            <rect x="238" y="135" width="24" height="3" rx="1" fill="#3f3f46" />
+            <rect x="272" y="135" width="24" height="3" rx="1" fill="#3f3f46" />
+            <text x="46" y="154" text-anchor="middle" fill="#a1a1aa" font-family="JetBrains Mono, monospace" font-size="9.5">S1</text>
+            <text x="170" y="154" text-anchor="middle" fill="#71717a" font-family="JetBrains Mono, monospace" font-size="9.5">S2 – S7 = 0.0</text>
+            <text x="284" y="154" text-anchor="middle" fill="#71717a" font-family="JetBrains Mono, monospace" font-size="9.5">S8</text>
+            <text x="190" y="96" text-anchor="middle" fill="#d4a373" font-family="JetBrains Mono, monospace" font-size="10">upper bands identically zero</text>
+            <text x="190" y="112" text-anchor="middle" fill="#71717a" font-family="JetBrains Mono, monospace" font-size="9.5">→ intermittent SBC crackles</text>
+
+            <!-- Right Panel -->
+            <rect x="350" y="10" width="318" height="164" rx="8" fill="#111115" stroke="#3f3f46" />
+            <text x="364" y="32" fill="#fafafa" font-family="JetBrains Mono, monospace" font-size="10.5">RESONA ON BTHENUM / BTHHFENUM</text>
+            <line x1="364" y1="138" x2="652" y2="138" stroke="#27272a" />
+            <rect x="372" y="48" width="24" height="90" rx="3" fill="#fafafa" />
+            <rect x="406" y="135" width="24" height="3" rx="1" fill="#3f3f46" />
+            <rect x="440" y="135" width="24" height="3" rx="1" fill="#3f3f46" />
+            <rect x="474" y="135" width="24" height="3" rx="1" fill="#3f3f46" />
+            <rect x="508" y="135" width="24" height="3" rx="1" fill="#3f3f46" />
+            <rect x="542" y="135" width="24" height="3" rx="1" fill="#3f3f46" />
+            <rect x="576" y="135" width="24" height="3" rx="1" fill="#3f3f46" />
+            <rect x="610" y="114" width="24" height="24" rx="3" fill="rgba(250,250,250,0.28)" stroke="#fafafa" stroke-dasharray="2 2" />
+            <text x="384" y="154" text-anchor="middle" fill="#e4e4e7" font-family="JetBrains Mono, monospace" font-size="9.5">S1</text>
+            <text x="508" y="154" text-anchor="middle" fill="#71717a" font-family="JetBrains Mono, monospace" font-size="9.5">audible band pure</text>
+            <text x="622" y="154" text-anchor="middle" fill="#fafafa" font-family="JetBrains Mono, monospace" font-size="9.5">S8</text>
+            <text x="530" y="88" text-anchor="middle" fill="#e4e4e7" font-family="JetBrains Mono, monospace" font-size="10">18.8–20.2 kHz @ 0.009</text>
+            <text x="530" y="104" text-anchor="middle" fill="#a1a1aa" font-family="JetBrains Mono, monospace" font-size="9.5">inaudible · stabilizes SBC</text>
+          </svg>
+        </div>
+        <figcaption class="diagram-cap">
+          The comfort floor activates exclusively on Windows Bluetooth endpoints when no noise layer
+          is active; wired, USB, and laptop speaker outputs remain bit-exact untouched.
+        </figcaption>
+      </figure>
+
       <p>
         Rather than polluting studio/wired/USB audio with global dither, Resona queries the active
         audio endpoint's read-only <code>DEVPKEY_Device_EnumeratorName</code> property. Only when
@@ -170,7 +281,7 @@
         and speaker outputs stay bit-exact untouched.
       </p>
 
-      <h2>3. Why <code>f32</code> Ramp Accumulators Break on 2-Minute DSP Glides</h2>
+      <h2 id="f64">3. Why <code>f32</code> Ramp Accumulators Break on 2-Minute DSP Glides</h2>
       <p>
         Resona's DSP core (<code>resona-audio-core</code>) runs with zero allocations and zero locks
         on the audio thread, using per-sample linear ramps for click-free frequency and gain
@@ -184,37 +295,78 @@
         <code>200.0_f32 + 8.68e-7_f32 == 200.0_f32</code> on every single sample! The frequency
         would sit frozen for 119.999 seconds and then snap abruptly on the final sample.
       </p>
-      <pre><code>struct Ramp {
-    value: f64,
-    target: f64,
-    step: f64,
-    left: u32,
+
+      <figure class="diagram-card">
+        <div class="diagram-head">
+          <span>FIG 03 · 120-SECOND FREQUENCY GLIDE (200 Hz → 205 Hz @ 48 kHz)</span>
+          <span>f32 vs f64</span>
+        </div>
+        <div class="diagram-body">
+          <svg viewBox="0 0 680 185" role="img" aria-label="Plot showing f32 ramp stuck flat at 200 Hz then snapping abruptly at 120 seconds versus smooth monotonic f64 ramp">
+            <!-- Axes -->
+            <line x1="72" y1="24" x2="72" y2="146" stroke="#3f3f46" />
+            <line x1="72" y1="146" x2="646" y2="146" stroke="#3f3f46" />
+            <line x1="72" y1="36" x2="646" y2="36" stroke="#222228" stroke-dasharray="3 4" />
+            <line x1="72" y1="91" x2="646" y2="91" stroke="#222228" stroke-dasharray="3 4" />
+
+            <!-- Y labels -->
+            <text x="62" y="40" text-anchor="end" fill="#a1a1aa" font-family="JetBrains Mono, monospace" font-size="10">205 Hz</text>
+            <text x="62" y="149" text-anchor="end" fill="#a1a1aa" font-family="JetBrains Mono, monospace" font-size="10">200 Hz</text>
+            <!-- X labels -->
+            <text x="72" y="166" fill="#71717a" font-family="JetBrains Mono, monospace" font-size="10">0 s</text>
+            <text x="355" y="166" text-anchor="middle" fill="#71717a" font-family="JetBrains Mono, monospace" font-size="10">60 s (2.88M samples)</text>
+            <text x="646" y="166" text-anchor="end" fill="#71717a" font-family="JetBrains Mono, monospace" font-size="10">120 s</text>
+
+            <!-- f32 broken stair -->
+            <polyline points="72,144 636,144 638,36" fill="none" stroke="#d4a373" stroke-width="2" stroke-dasharray="5 4" />
+            <text x="626" y="134" text-anchor="end" fill="#d4a373" font-family="JetBrains Mono, monospace" font-size="10">f32: frozen (step &lt; ULP) → snaps at 120 s</text>
+
+            <!-- f64 smooth ramp -->
+            <line x1="72" y1="144" x2="638" y2="36" stroke="#fafafa" stroke-width="2.2" />
+            <circle cx="72" cy="144" r="3.5" fill="#fafafa" />
+            <circle cx="638" cy="36" r="3.5" fill="#fafafa" />
+            <text x="240" y="66" fill="#fafafa" font-family="JetBrains Mono, monospace" font-size="10.5">f64: exact monotonic glide</text>
+          </svg>
+        </div>
+      </figure>
+
+      <div class="code-card">
+        <div class="code-head">
+          <span>src-tauri/audio-core/src/dsp.rs</span>
+          <button type="button" class="code-copy" data-copy-code>Copy</button>
+        </div>
+        <pre><code><span class="tok-kw">struct</span> <span class="tok-ty">Ramp</span> {
+    value: <span class="tok-ty">f64</span>,
+    target: <span class="tok-ty">f64</span>,
+    step: <span class="tok-ty">f64</span>,
+    left: <span class="tok-ty">u32</span>,
 }
 
-impl Ramp {
-    fn set(&amp;mut self, target: f32, samples: u32) {
-        let t = target as f64;
-        if self.target == t { return; }
-        self.target = t;
-        self.left = samples.max(1);
-        self.step = (t - self.value) / self.left as f64;
+<span class="tok-kw">impl</span> <span class="tok-ty">Ramp</span> {
+    <span class="tok-kw">fn</span> <span class="tok-fn">set</span>(&amp;<span class="tok-kw">mut</span> <span class="tok-kw">self</span>, target: <span class="tok-ty">f32</span>, samples: <span class="tok-ty">u32</span>) {
+        <span class="tok-kw">let</span> t = target <span class="tok-kw">as</span> <span class="tok-ty">f64</span>;
+        <span class="tok-kw">if</span> <span class="tok-kw">self</span>.target == t { <span class="tok-kw">return</span>; }
+        <span class="tok-kw">self</span>.target = t;
+        <span class="tok-kw">self</span>.left = samples.max(<span class="tok-num">1</span>);
+        <span class="tok-kw">self</span>.step = (t - <span class="tok-kw">self</span>.value) / <span class="tok-kw">self</span>.left <span class="tok-kw">as</span> <span class="tok-ty">f64</span>;
     }
 
-    #[inline]
-    fn next(&amp;mut self) -&gt; f32 {
-        if self.left &gt; 0 {
-            self.left -= 1;
-            self.value = if self.left == 0 { self.target } else { self.value + self.step };
+    <span class="tok-attr">#[inline]</span>
+    <span class="tok-kw">fn</span> <span class="tok-fn">next</span>(&amp;<span class="tok-kw">mut</span> <span class="tok-kw">self</span>) -&gt; <span class="tok-ty">f32</span> {
+        <span class="tok-kw">if</span> <span class="tok-kw">self</span>.left &gt; <span class="tok-num">0</span> {
+            <span class="tok-kw">self</span>.left -= <span class="tok-num">1</span>;
+            <span class="tok-kw">self</span>.value = <span class="tok-kw">if</span> <span class="tok-kw">self</span>.left == <span class="tok-num">0</span> { <span class="tok-kw">self</span>.target } <span class="tok-kw">else</span> { <span class="tok-kw">self</span>.value + <span class="tok-kw">self</span>.step };
         }
-        self.value as f32
+        <span class="tok-kw">self</span>.value <span class="tok-kw">as</span> <span class="tok-ty">f32</span>
     }
 }</code></pre>
+      </div>
       <p>
         Upgrading the internal ramp state to <code>f64</code> keeps 120-second glides monotonic and
         exact even at 192 kHz (<code>23M</code> samples) with zero overhead in steady state.
       </p>
 
-      <h2>4. Deadlock-Free Microsoft Store Durable IAP in Tauri v2</h2>
+      <h2 id="iap">4. Deadlock-Free Microsoft Store Durable IAP in Tauri v2</h2>
       <p>
         Switching Resona v1.2 to a Free Forever core + optional one-time <code>Resona Pro</code>
         durable add-on meant integrating <code>Windows.Services.Store.StoreContext</code> in Rust.
@@ -231,6 +383,49 @@ impl Ramp {
           can deadlock waiting to marshal back to the apartment.
         </li>
       </ul>
+
+      <figure class="diagram-card">
+        <div class="diagram-head">
+          <span>FIG 04 · 3-STAGE NON-BLOCKING WINRT PURCHASE FLOW</span>
+          <span>TAURI v2</span>
+        </div>
+        <div class="diagram-body">
+          <svg viewBox="0 0 680 156" role="img" aria-label="Three-stage StoreContext architecture: background MTA fetch, non-blocking STA UI thread under 1ms, and offline cached license verification">
+            <!-- Stage 1 -->
+            <rect x="12" y="18" width="194" height="118" rx="8" fill="#121216" stroke="#27272a" />
+            <text x="26" y="40" fill="#a1a1aa" font-family="JetBrains Mono, monospace" font-size="10">01 · BACKGROUND MTA</text>
+            <text x="26" y="64" fill="#fafafa" font-family="Plus Jakarta Sans, sans-serif" font-size="12.5" font-weight="600">Resolve Add-on</text>
+            <text x="26" y="86" fill="#a1a1aa" font-family="JetBrains Mono, monospace" font-size="9.5">GetAssociatedStore</text>
+            <text x="26" y="100" fill="#a1a1aa" font-family="JetBrains Mono, monospace" font-size="9.5">ProductsAsync()</text>
+            <text x="26" y="122" fill="#71717a" font-family="JetBrains Mono, monospace" font-size="9.5">→ StoreId + live price</text>
+
+            <!-- Arrow 1 -->
+            <line x1="208" y1="77" x2="238" y2="77" stroke="#71717a" stroke-width="1.5" />
+            <polygon points="236,72 245,77 236,82" fill="#a1a1aa" />
+
+            <!-- Stage 2 -->
+            <rect x="245" y="18" width="198" height="118" rx="8" fill="#15151a" stroke="#52525b" />
+            <text x="259" y="40" fill="#fafafa" font-family="JetBrains Mono, monospace" font-size="10">02 · UI STA (&lt;1 ms)</text>
+            <text x="259" y="64" fill="#fafafa" font-family="Plus Jakarta Sans, sans-serif" font-size="12.5" font-weight="600">Bind HWND + Request</text>
+            <text x="259" y="86" fill="#d4d4d8" font-family="JetBrains Mono, monospace" font-size="9.5">IInitializeWithWindow</text>
+            <text x="259" y="100" fill="#d4d4d8" font-family="JetBrains Mono, monospace" font-size="9.5">RequestPurchaseAsync</text>
+            <text x="259" y="122" fill="#a1a1aa" font-family="JetBrains Mono, monospace" font-size="9.5">async handler · no .get()</text>
+
+            <!-- Arrow 2 -->
+            <line x1="445" y1="77" x2="474" y2="77" stroke="#71717a" stroke-width="1.5" />
+            <polygon points="472,72 481,77 472,82" fill="#a1a1aa" />
+
+            <!-- Stage 3 -->
+            <rect x="481" y="18" width="187" height="118" rx="8" fill="#121216" stroke="#27272a" />
+            <text x="495" y="40" fill="#a1a1aa" font-family="JetBrains Mono, monospace" font-size="10">03 · OFFLINE CACHE</text>
+            <text x="495" y="64" fill="#fafafa" font-family="Plus Jakarta Sans, sans-serif" font-size="12.5" font-weight="600">Verify Ownership</text>
+            <text x="495" y="86" fill="#a1a1aa" font-family="JetBrains Mono, monospace" font-size="9.5">GetAppLicenseAsync()</text>
+            <text x="495" y="100" fill="#a1a1aa" font-family="JetBrains Mono, monospace" font-size="9.5">.AddOnLicenses()</text>
+            <text x="495" y="122" fill="#71717a" font-family="JetBrains Mono, monospace" font-size="9.5">→ 100% offline signed</text>
+          </svg>
+        </div>
+      </figure>
+
       <p>
         The clean Tauri v2 pattern splits the purchase into three stages: resolve the add-on
         <code>StoreId</code> and localized price on a background MTA thread via
@@ -243,47 +438,87 @@ impl Ramp {
         by Windows' signed local Store license cache).
       </p>
 
-      <h2>Try the Finished Build</h2>
-      <p>
-        Resona's core audio engine—binaural beats, isochronic tones, White/Pink/Brown noise,
-        unlimited session durations, sleep timer, and system tray—is free forever on Windows with
-        zero ads or accounts.
-      </p>
-      <p>
-        <a
-          class="btn btn-primary"
-          href="https://apps.microsoft.com/detail/9PF4B525NNM7"
-          target="_blank"
-          rel="noopener"
-          >Get Resona Free on Microsoft Store</a
-        >
-        &nbsp;
-        <a class="btn btn-secondary" href="index.html?lang=en#preview">Hear Live Browser Preview</a>
-      </p>
+      <section class="eng-outro-card">
+        <div>
+          <h2>Try the Finished Build</h2>
+          <p>
+            Resona's core audio engine—binaural beats, isochronic tones, White/Pink/Brown noise,
+            unlimited session durations, sleep timer, and system tray—is free forever on Windows
+            with zero ads or accounts.
+          </p>
+          <div class="eng-outro-actions">
+            <a
+              class="btn btn-primary btn-sm"
+              href="https://apps.microsoft.com/detail/9PF4B525NNM7"
+              target="_blank"
+              rel="noopener"
+              >Download Free on Store</a
+            >
+            <a class="btn btn-secondary btn-sm" href="index.html?lang=en#preview"
+              >Live Browser Preview</a
+            >
+          </div>
+        </div>
+        <div class="eng-outro-thumb">
+          <img
+            src="assets/en-controls.png"
+            alt="Resona Windows 11 audio synthesizer interface"
+            width="1920"
+            height="1080"
+          />
+        </div>
+      </section>
     </main>
 
-    <!-- SPANISH ARTICLE -->
+    <!-- ARTÍCULO EN ESPAÑOL -->
     <main id="article-es" class="container container-narrow prose" hidden>
       <p class="section-kicker">NOTAS DE INGENIERÍA</p>
       <h1>Cómo construí un sintetizador de audio offline de &lt;10 MB en Rust y Tauri v2 para Windows</h1>
       <p class="prose-meta">
-        Por Demi Urgus · Rust · WASAPI · DSP en tiempo real · Tauri v2 · Microsoft Store MSIX
+        Por Demi Urgus · Rust · WASAPI · DSP en tiempo real · Tauri v2 · Microsoft Store MSIX · 4 min de lectura
       </p>
 
+      <div class="eng-metrics" aria-label="Métricas del motor">
+        <div class="eng-metric">
+          <span class="eng-metric-val">2.96 MB</span>
+          <span class="eng-metric-lbl">Descarga MSIX (9.3 MB en disco)</span>
+        </div>
+        <div class="eng-metric">
+          <span class="eng-metric-val">150 ms</span>
+          <span class="eng-metric-lbl">Buffer circular WASAPI Push</span>
+        </div>
+        <div class="eng-metric">
+          <span class="eng-metric-val">0 / 0</span>
+          <span class="eng-metric-lbl">Allocs y locks en hilo de audio</span>
+        </div>
+        <div class="eng-metric">
+          <span class="eng-metric-val">f64</span>
+          <span class="eng-metric-lbl">Precisión en rampas de 120 s</span>
+        </div>
+      </div>
+
+      <nav class="eng-toc" aria-label="Secciones del artículo">
+        <a href="#es-wasapi">01 · WASAPI Push nativo</a>
+        <a href="#es-sbc">02 · Subbandas Bluetooth SBC</a>
+        <a href="#es-f64">03 · Precisión f64</a>
+        <a href="#es-iap">04 · StoreContext IAP</a>
+      </nav>
+
       <p>
-        Construí <a href="index.html?lang=es" style="text-decoration: underline">Resona</a> porque
-        quería una herramienta de enfoque sin distracciones en Windows que sintetizara ondas
-        binaurales, tonos isocrónicos y ruido de color en tiempo real, sin anuncios de YouTube, sin
-        suscripciones mensuales ni un binario Electron de 300 MB. El paquete MSIX final x64 quedó en
-        <strong>2.96 MB</strong> de descarga (<strong>9.3 MB</strong> instalada en disco), corre 100 % offline y pasó la certificación de Microsoft Store al
-        primer intento en las versiones 1.0, 1.1 y 1.2.
+        Construí <a href="es/" style="text-decoration: underline">Resona</a> porque quería una
+        herramienta de enfoque sin distracciones en Windows que sintetizara ondas binaurales, tonos
+        isocrónicos y ruido de color en tiempo real, sin anuncios de YouTube, sin suscripciones
+        mensuales ni un binario Electron de 300 MB. El paquete MSIX final x64 quedó en
+        <strong>2.96 MB</strong> de descarga (<strong>9.3 MB</strong> instalada en disco), corre
+        100 % offline y pasó la certificación de Microsoft Store al primer intento en las versiones
+        1.0, 1.1 y 1.2.
       </p>
       <p>
         En el camino aparecieron cuatro problemas reales de audio en Windows y Rust que casi nunca
         se ven en tutoriales. Aquí cuento exactamente qué pasó y cómo se resolvió cada uno.
       </p>
 
-      <h2>1. Reemplazar <code>cpal</code> por salida nativa WASAPI en modo Push</h2>
+      <h2 id="es-wasapi">1. Reemplazar <code>cpal</code> por salida nativa WASAPI en modo Push</h2>
       <p>
         <code>cpal</code> sonaba perfecto en parlantes cableados Realtek, pero en auriculares
         Bluetooth los tonos puros producían pequeños chasquidos ocasionales. Al inspeccionar el
@@ -308,20 +543,54 @@ impl Ramp {
           exactamente el formato devuelto por <code>GetMixFormat()</code>.
         </li>
       </ul>
+
+      <figure class="diagram-card">
+        <div class="diagram-head">
+          <span>FIG 01 · MARGEN DE BUFFER FRENTE A RÁFAGAS BLUETOOTH A2DP</span>
+          <span>WINDOWS WASAPI</span>
+        </div>
+        <div class="diagram-body">
+          <svg viewBox="0 0 680 180" role="img" aria-label="Comparación entre buffer de 10 ms de cpal y buffer circular prellenado de 150 ms de Resona en WASAPI Push">
+            <text x="16" y="24" fill="#a1a1aa" font-family="JetBrains Mono, monospace" font-size="11">cpal por defecto · buffer de ~10 ms</text>
+            <rect x="16" y="34" width="648" height="32" rx="6" fill="#141418" stroke="#27272a" />
+            <rect x="18" y="36" width="44" height="28" rx="4" fill="#52525b" />
+            <text x="40" y="54" text-anchor="middle" fill="#fafafa" font-family="JetBrains Mono, monospace" font-size="10">10ms</text>
+            <rect x="74" y="36" width="166" height="28" rx="4" fill="none" stroke="#d4a373" stroke-dasharray="4 3" />
+            <text x="157" y="54" text-anchor="middle" fill="#d4a373" font-family="JetBrains Mono, monospace" font-size="10">ráfaga BT 20–40 ms → corte</text>
+            <text x="652" y="54" text-anchor="end" fill="#71717a" font-family="JetBrains Mono, monospace" font-size="10">chasquido audible</text>
+
+            <text x="16" y="102" fill="#fafafa" font-family="JetBrains Mono, monospace" font-size="11">Resona WASAPI Push · buffer circular prellenado de 150 ms</text>
+            <rect x="16" y="112" width="648" height="36" rx="6" fill="#141418" stroke="#3f3f46" />
+            <rect x="18" y="114" width="582" height="32" rx="4" fill="rgba(250,250,250,0.12)" stroke="#e4e4e7" stroke-width="1" />
+            <line x1="76" y1="114" x2="76" y2="146" stroke="#71717a" stroke-dasharray="2 3" />
+            <line x1="134" y1="114" x2="134" y2="146" stroke="#71717a" stroke-dasharray="2 3" />
+            <line x1="192" y1="114" x2="192" y2="146" stroke="#71717a" stroke-dasharray="2 3" />
+            <rect x="240" y="118" width="152" height="24" rx="4" fill="rgba(250,250,250,0.08)" stroke="#a1a1aa" stroke-dasharray="3 3" />
+            <text x="316" y="134" text-anchor="middle" fill="#e4e4e7" font-family="JetBrains Mono, monospace" font-size="10">ráfaga BT absorbida</text>
+            <text x="494" y="134" text-anchor="middle" fill="#fafafa" font-family="JetBrains Mono, monospace" font-size="10">~135 ms de margen</text>
+            <text x="652" y="166" text-anchor="end" fill="#a1a1aa" font-family="JetBrains Mono, monospace" font-size="10">empuje cada 15 ms · MMCSS "Pro Audio" · 0 cortes</text>
+          </svg>
+        </div>
+        <figcaption class="diagram-cap">
+          Prellenar un buffer compartido de 150 ms antes de llamar a <code>Start()</code> mantiene
+          ~135 ms de audio adelantado frente al stack Bluetooth en todo momento.
+        </figcaption>
+      </figure>
+
       <p>
-        Escribir un backend WASAPI Shared-Mode Push propio (~250 líneas con el crate
-        <code>windows</code>) resolvió los cuatro puntos: pasar <code>GetMixFormat()</code> tal
-        cual, pedir un buffer compartido de 150 ms (<code>flags = 0</code>, sin callback de
-        eventos), prellenar el buffer antes de <code>Start()</code>, empujar bloques cada 15 ms
+        Escribir un backend nativo WASAPI Shared-Mode Push de ~250 líneas directo con el crate
+        <code>windows</code> resolvió las cuatro cosas: pasar <code>GetMixFormat()</code> tal cual,
+        pedir un buffer circular compartido de 150 ms (<code>flags = 0</code>, sin event callback),
+        prellenar el buffer antes de llamar a <code>Start()</code>, empujar muestras cada 15 ms
         (~135 ms de colchón) y elevar el hilo con
         <code>SetThreadPriority(GetCurrentThread(), THREAD_PRIORITY_TIME_CRITICAL)</code> más
         Windows MMCSS <code>"Pro Audio"</code> (<code>AvSetMmThreadCharacteristicsW</code>).
       </p>
 
-      <h2>2. El caso raro: subbandas Bluetooth SBC en ondas sinusoidales puras</h2>
+      <h2 id="es-sbc">2. El bug extraño: inanición de subbandas Bluetooth SBC con tonos puros</h2>
       <p>
-        Incluso con cero underruns en WASAPI Push, en auriculares Bluetooth económicos los
-        <em>tonos puros sin ruido de fondo</em> seguían haciendo un chasquido ocasional, mientras
+        Incluso con cero underruns en WASAPI Push nativo, unos auriculares Bluetooth económicos
+        seguían chasqueando ocasionalmente con <em>tonos puros sin ruido de fondo</em>, mientras
         que el ruido solo o tono + ruido rosa sonaban 100 % limpios. Al generar un <code>.wav</code>
         estático de una sinusoide binaural pura (200/215 Hz) y reproducirlo en el Reproductor de
         Windows aparecían exactamente los mismos chasquidos por Bluetooth, pero cero en parlantes.
@@ -333,6 +602,55 @@ impl Ramp {
         cuantización en algunos firmwares SBC cuando las subbandas superiores permanecen en cero
         absoluto.
       </div>
+
+      <figure class="diagram-card">
+        <div class="diagram-head">
+          <span>FIG 02 · DISTRIBUCIÓN DE ENERGÍA EN 8 SUBBANDAS SBC</span>
+          <span>SOLO BTHENUM</span>
+        </div>
+        <div class="diagram-body">
+          <svg viewBox="0 0 680 185" role="img" aria-label="Comparación de 8 subbandas SBC sin piso de confort y con piso imperceptible de 18.8 a 20.2 kHz en Bluetooth">
+            <rect x="12" y="10" width="318" height="164" rx="8" fill="#111115" stroke="#27272a" />
+            <text x="26" y="32" fill="#a1a1aa" font-family="JetBrains Mono, monospace" font-size="10.5">SINUSOIDE PURA (SIN RUIDO)</text>
+            <line x1="26" y1="138" x2="314" y2="138" stroke="#27272a" />
+            <rect x="34" y="48" width="24" height="90" rx="3" fill="#e4e4e7" />
+            <rect x="68" y="135" width="24" height="3" rx="1" fill="#3f3f46" />
+            <rect x="102" y="135" width="24" height="3" rx="1" fill="#3f3f46" />
+            <rect x="136" y="135" width="24" height="3" rx="1" fill="#3f3f46" />
+            <rect x="170" y="135" width="24" height="3" rx="1" fill="#3f3f46" />
+            <rect x="204" y="135" width="24" height="3" rx="1" fill="#3f3f46" />
+            <rect x="238" y="135" width="24" height="3" rx="1" fill="#3f3f46" />
+            <rect x="272" y="135" width="24" height="3" rx="1" fill="#3f3f46" />
+            <text x="46" y="154" text-anchor="middle" fill="#a1a1aa" font-family="JetBrains Mono, monospace" font-size="9.5">S1</text>
+            <text x="170" y="154" text-anchor="middle" fill="#71717a" font-family="JetBrains Mono, monospace" font-size="9.5">S2 – S7 = 0.0</text>
+            <text x="284" y="154" text-anchor="middle" fill="#71717a" font-family="JetBrains Mono, monospace" font-size="9.5">S8</text>
+            <text x="190" y="96" text-anchor="middle" fill="#d4a373" font-family="JetBrains Mono, monospace" font-size="10">subbandas altas en cero total</text>
+            <text x="190" y="112" text-anchor="middle" fill="#71717a" font-family="JetBrains Mono, monospace" font-size="9.5">→ chasquidos SBC intermitentes</text>
+
+            <rect x="350" y="10" width="318" height="164" rx="8" fill="#111115" stroke="#3f3f46" />
+            <text x="364" y="32" fill="#fafafa" font-family="JetBrains Mono, monospace" font-size="10.5">RESONA EN BTHENUM / BTHHFENUM</text>
+            <line x1="364" y1="138" x2="652" y2="138" stroke="#27272a" />
+            <rect x="372" y="48" width="24" height="90" rx="3" fill="#fafafa" />
+            <rect x="406" y="135" width="24" height="3" rx="1" fill="#3f3f46" />
+            <rect x="440" y="135" width="24" height="3" rx="1" fill="#3f3f46" />
+            <rect x="474" y="135" width="24" height="3" rx="1" fill="#3f3f46" />
+            <rect x="508" y="135" width="24" height="3" rx="1" fill="#3f3f46" />
+            <rect x="542" y="135" width="24" height="3" rx="1" fill="#3f3f46" />
+            <rect x="576" y="135" width="24" height="3" rx="1" fill="#3f3f46" />
+            <rect x="610" y="114" width="24" height="24" rx="3" fill="rgba(250,250,250,0.28)" stroke="#fafafa" stroke-dasharray="2 2" />
+            <text x="384" y="154" text-anchor="middle" fill="#e4e4e7" font-family="JetBrains Mono, monospace" font-size="9.5">S1</text>
+            <text x="508" y="154" text-anchor="middle" fill="#71717a" font-family="JetBrains Mono, monospace" font-size="9.5">banda audible pura</text>
+            <text x="622" y="154" text-anchor="middle" fill="#fafafa" font-family="JetBrains Mono, monospace" font-size="9.5">S8</text>
+            <text x="530" y="88" text-anchor="middle" fill="#e4e4e7" font-family="JetBrains Mono, monospace" font-size="10">18.8–20.2 kHz @ 0.009</text>
+            <text x="530" y="104" text-anchor="middle" fill="#a1a1aa" font-family="JetBrains Mono, monospace" font-size="9.5">inaudible · estabiliza SBC</text>
+          </svg>
+        </div>
+        <figcaption class="diagram-cap">
+          El piso de confort solo se activa en dispositivos Bluetooth de Windows cuando no hay ruido
+          de fondo; parlantes y audífonos por cable quedan bit a bit intactos.
+        </figcaption>
+      </figure>
+
       <p>
         En lugar de contaminar el audio por cable o USB con dither global, Resona consulta en modo
         solo lectura la propiedad <code>DEVPKEY_Device_EnumeratorName</code> del dispositivo activo.
@@ -343,7 +661,7 @@ impl Ramp {
         auriculares por cable quedan bit a bit intactos.
       </p>
 
-      <h2>3. Por qué los acumuladores <code>f32</code> fallan en rampas DSP de 2 minutos</h2>
+      <h2 id="es-f64">3. Por qué los acumuladores <code>f32</code> fallan en rampas DSP de 2 minutos</h2>
       <p>
         El núcleo DSP (<code>resona-audio-core</code>) corre sin asignaciones ni locks en el hilo de
         audio usando rampas lineales muestra a muestra para transiciones sin clics. En la v1.2 se
@@ -357,38 +675,74 @@ impl Ramp {
         <code>200.0_f32 + 8.68e-7_f32 == 200.0_f32</code> en cada muestra. La frecuencia quedaría
         congelada 119.999 segundos y saltaría bruscamente en la última muestra.
       </p>
-      <pre><code>struct Ramp {
-    value: f64,
-    target: f64,
-    step: f64,
-    left: u32,
+
+      <figure class="diagram-card">
+        <div class="diagram-head">
+          <span>FIG 03 · RAMPA DE FRECUENCIA DE 120 s (200 Hz → 205 Hz A 48 kHz)</span>
+          <span>f32 vs f64</span>
+        </div>
+        <div class="diagram-body">
+          <svg viewBox="0 0 680 185" role="img" aria-label="Gráfica comparando la rampa f32 congelada en 200 Hz que salta al final frente a la pendiente exacta de f64">
+            <line x1="72" y1="24" x2="72" y2="146" stroke="#3f3f46" />
+            <line x1="72" y1="146" x2="646" y2="146" stroke="#3f3f46" />
+            <line x1="72" y1="36" x2="646" y2="36" stroke="#222228" stroke-dasharray="3 4" />
+            <line x1="72" y1="91" x2="646" y2="91" stroke="#222228" stroke-dasharray="3 4" />
+
+            <text x="62" y="40" text-anchor="end" fill="#a1a1aa" font-family="JetBrains Mono, monospace" font-size="10">205 Hz</text>
+            <text x="62" y="149" text-anchor="end" fill="#a1a1aa" font-family="JetBrains Mono, monospace" font-size="10">200 Hz</text>
+            <text x="72" y="166" fill="#71717a" font-family="JetBrains Mono, monospace" font-size="10">0 s</text>
+            <text x="355" y="166" text-anchor="middle" fill="#71717a" font-family="JetBrains Mono, monospace" font-size="10">60 s (2.88M muestras)</text>
+            <text x="646" y="166" text-anchor="end" fill="#71717a" font-family="JetBrains Mono, monospace" font-size="10">120 s</text>
+
+            <polyline points="72,144 636,144 638,36" fill="none" stroke="#d4a373" stroke-width="2" stroke-dasharray="5 4" />
+            <text x="626" y="134" text-anchor="end" fill="#d4a373" font-family="JetBrains Mono, monospace" font-size="10">f32: congelada (paso &lt; ULP) → salta al final</text>
+
+            <line x1="72" y1="144" x2="638" y2="36" stroke="#fafafa" stroke-width="2.2" />
+            <circle cx="72" cy="144" r="3.5" fill="#fafafa" />
+            <circle cx="638" cy="36" r="3.5" fill="#fafafa" />
+            <text x="235" y="66" fill="#fafafa" font-family="JetBrains Mono, monospace" font-size="10.5">f64: rampa monotónica exacta</text>
+          </svg>
+        </div>
+      </figure>
+
+      <div class="code-card">
+        <div class="code-head">
+          <span>src-tauri/audio-core/src/dsp.rs</span>
+          <button type="button" class="code-copy" data-copy-code>Copiar</button>
+        </div>
+        <pre><code><span class="tok-kw">struct</span> <span class="tok-ty">Ramp</span> {
+    value: <span class="tok-ty">f64</span>,
+    target: <span class="tok-ty">f64</span>,
+    step: <span class="tok-ty">f64</span>,
+    left: <span class="tok-ty">u32</span>,
 }
 
-impl Ramp {
-    fn set(&amp;mut self, target: f32, samples: u32) {
-        let t = target as f64;
-        if self.target == t { return; }
-        self.target = t;
-        self.left = samples.max(1);
-        self.step = (t - self.value) / self.left as f64;
+<span class="tok-kw">impl</span> <span class="tok-ty">Ramp</span> {
+    <span class="tok-kw">fn</span> <span class="tok-fn">set</span>(&amp;<span class="tok-kw">mut</span> <span class="tok-kw">self</span>, target: <span class="tok-ty">f32</span>, samples: <span class="tok-ty">u32</span>) {
+        <span class="tok-kw">let</span> t = target <span class="tok-kw">as</span> <span class="tok-ty">f64</span>;
+        <span class="tok-kw">if</span> <span class="tok-kw">self</span>.target == t { <span class="tok-kw">return</span>; }
+        <span class="tok-kw">self</span>.target = t;
+        <span class="tok-kw">self</span>.left = samples.max(<span class="tok-num">1</span>);
+        <span class="tok-kw">self</span>.step = (t - <span class="tok-kw">self</span>.value) / <span class="tok-kw">self</span>.left <span class="tok-kw">as</span> <span class="tok-ty">f64</span>;
     }
 
-    #[inline]
-    fn next(&amp;mut self) -&gt; f32 {
-        if self.left &gt; 0 {
-            self.left -= 1;
-            self.value = if self.left == 0 { self.target } else { self.value + self.step };
+    <span class="tok-attr">#[inline]</span>
+    <span class="tok-kw">fn</span> <span class="tok-fn">next</span>(&amp;<span class="tok-kw">mut</span> <span class="tok-kw">self</span>) -&gt; <span class="tok-ty">f32</span> {
+        <span class="tok-kw">if</span> <span class="tok-kw">self</span>.left &gt; <span class="tok-num">0</span> {
+            <span class="tok-kw">self</span>.left -= <span class="tok-num">1</span>;
+            <span class="tok-kw">self</span>.value = <span class="tok-kw">if</span> <span class="tok-kw">self</span>.left == <span class="tok-num">0</span> { <span class="tok-kw">self</span>.target } <span class="tok-kw">else</span> { <span class="tok-kw">self</span>.value + <span class="tok-kw">self</span>.step };
         }
-        self.value as f32
+        <span class="tok-kw">self</span>.value <span class="tok-kw">as</span> <span class="tok-ty">f32</span>
     }
 }</code></pre>
+      </div>
       <p>
         Subir el estado interno de <code>Ramp</code> a <code>f64</code> mantiene las rampas de 120
         segundos monotónicas y exactas incluso a 192 kHz (<code>23M</code> muestras) sin sobrecosto
         en estado estacionario.
       </p>
 
-      <h2>4. Compras integradas duraderas de Microsoft Store sin deadlocks en Tauri v2</h2>
+      <h2 id="es-iap">4. Compras integradas duraderas de Microsoft Store sin deadlocks en Tauri v2</h2>
       <p>
         Pasar Resona v1.2 a núcleo Gratis para siempre + desbloqueo opcional único
         <code>Resona Pro</code> implicó integrar <code>Windows.Services.Store.StoreContext</code> en
@@ -406,6 +760,44 @@ impl Ramp {
           puede quedar en deadlock esperando el marshaling de vuelta.
         </li>
       </ul>
+
+      <figure class="diagram-card">
+        <div class="diagram-head">
+          <span>FIG 04 · FLUJO WINRT NO BLOQUEANTE EN 3 ETAPAS</span>
+          <span>TAURI v2</span>
+        </div>
+        <div class="diagram-body">
+          <svg viewBox="0 0 680 156" role="img" aria-label="Arquitectura StoreContext en 3 etapas: consulta en hilo MTA, disparo no bloqueante en hilo UI STA en menos de 1 ms y caché de licencia offline">
+            <rect x="12" y="18" width="194" height="118" rx="8" fill="#121216" stroke="#27272a" />
+            <text x="26" y="40" fill="#a1a1aa" font-family="JetBrains Mono, monospace" font-size="10">01 · FONDO MTA</text>
+            <text x="26" y="64" fill="#fafafa" font-family="Plus Jakarta Sans, sans-serif" font-size="12.5" font-weight="600">Resolver producto</text>
+            <text x="26" y="86" fill="#a1a1aa" font-family="JetBrains Mono, monospace" font-size="9.5">GetAssociatedStore</text>
+            <text x="26" y="100" fill="#a1a1aa" font-family="JetBrains Mono, monospace" font-size="9.5">ProductsAsync()</text>
+            <text x="26" y="122" fill="#71717a" font-family="JetBrains Mono, monospace" font-size="9.5">→ StoreId + precio real</text>
+
+            <line x1="208" y1="77" x2="238" y2="77" stroke="#71717a" stroke-width="1.5" />
+            <polygon points="236,72 245,77 236,82" fill="#a1a1aa" />
+
+            <rect x="245" y="18" width="198" height="118" rx="8" fill="#15151a" stroke="#52525b" />
+            <text x="259" y="40" fill="#fafafa" font-family="JetBrains Mono, monospace" font-size="10">02 · UI STA (&lt;1 ms)</text>
+            <text x="259" y="64" fill="#fafafa" font-family="Plus Jakarta Sans, sans-serif" font-size="12.5" font-weight="600">Enlazar HWND + Pago</text>
+            <text x="259" y="86" fill="#d4d4d8" font-family="JetBrains Mono, monospace" font-size="9.5">IInitializeWithWindow</text>
+            <text x="259" y="100" fill="#d4d4d8" font-family="JetBrains Mono, monospace" font-size="9.5">RequestPurchaseAsync</text>
+            <text x="259" y="122" fill="#a1a1aa" font-family="JetBrains Mono, monospace" font-size="9.5">callback async · sin .get()</text>
+
+            <line x1="445" y1="77" x2="474" y2="77" stroke="#71717a" stroke-width="1.5" />
+            <polygon points="472,72 481,77 472,82" fill="#a1a1aa" />
+
+            <rect x="481" y="18" width="187" height="118" rx="8" fill="#121216" stroke="#27272a" />
+            <text x="495" y="40" fill="#a1a1aa" font-family="JetBrains Mono, monospace" font-size="10">03 · CACHÉ OFFLINE</text>
+            <text x="495" y="64" fill="#fafafa" font-family="Plus Jakarta Sans, sans-serif" font-size="12.5" font-weight="600">Validar licencia</text>
+            <text x="495" y="86" fill="#a1a1aa" font-family="JetBrains Mono, monospace" font-size="9.5">GetAppLicenseAsync()</text>
+            <text x="495" y="100" fill="#a1a1aa" font-family="JetBrains Mono, monospace" font-size="9.5">.AddOnLicenses()</text>
+            <text x="495" y="122" fill="#71717a" font-family="JetBrains Mono, monospace" font-size="9.5">→ 100 % offline firmada</text>
+          </svg>
+        </div>
+      </figure>
+
       <p>
         El patrón limpio en Tauri v2 separa el flujo en tres pasos: consultar el
         <code>StoreId</code> y precio localizado en un hilo MTA de fondo con
@@ -418,23 +810,34 @@ impl Ramp {
         <code>GetAppLicenseAsync().AddOnLicenses()</code> (usando la caché local firmada de Windows).
       </p>
 
-      <h2>Prueba el resultado final</h2>
-      <p>
-        El núcleo de Resona (ondas binaurales, tonos isocrónicos, ruido Blanco/Rosa/Marrón, sesiones
-        sin límite de tiempo, temporizador y bandeja del sistema) es gratis para siempre en Windows,
-        sin anuncios ni cuentas.
-      </p>
-      <p>
-        <a
-          class="btn btn-primary"
-          href="https://apps.microsoft.com/detail/9PF4B525NNM7"
-          target="_blank"
-          rel="noopener"
-          >Descargar Resona gratis en Microsoft Store</a
-        >
-        &nbsp;
-        <a class="btn btn-secondary" href="index.html?lang=es#preview">Probar audio en el navegador</a>
-      </p>
+      <section class="eng-outro-card">
+        <div>
+          <h2>Prueba el resultado final</h2>
+          <p>
+            El núcleo de Resona (ondas binaurales, tonos isocrónicos, ruido Blanco/Rosa/Marrón,
+            sesiones sin límite de tiempo, temporizador y bandeja del sistema) es gratis para
+            siempre en Windows, sin anuncios ni cuentas.
+          </p>
+          <div class="eng-outro-actions">
+            <a
+              class="btn btn-primary btn-sm"
+              href="https://apps.microsoft.com/detail/9PF4B525NNM7"
+              target="_blank"
+              rel="noopener"
+              >Descargar gratis en Store</a
+            >
+            <a class="btn btn-secondary btn-sm" href="es/#preview">Probar en el navegador</a>
+          </div>
+        </div>
+        <div class="eng-outro-thumb">
+          <img
+            src="assets/es-controls.png"
+            alt="Interfaz del sintetizador de audio Resona en Windows 11"
+            width="1920"
+            height="1080"
+          />
+        </div>
+      </section>
     </main>
 
     <footer class="site-footer">
@@ -470,6 +873,8 @@ impl Ramp {
             cta: 'Get Free on Store',
             home: 'Home',
             privacy: 'Privacy Policy',
+            copy: 'Copy',
+            copied: 'Copied',
           },
           es: {
             title: 'Cómo construí un sintetizador de audio offline de <10 MB en Rust y Tauri v2 — Resona',
@@ -477,6 +882,8 @@ impl Ramp {
             cta: 'Descargar gratis',
             home: 'Inicio',
             privacy: 'Política de privacidad',
+            copy: 'Copiar',
+            copied: 'Copiado',
           },
         };
         const params = new URLSearchParams(window.location.search);
@@ -503,20 +910,48 @@ impl Ramp {
           document.title = ui[lang].title;
           document.getElementById('article-en').hidden = lang !== 'en';
           document.getElementById('article-es').hidden = lang !== 'es';
+          const homeHref = lang === 'es' ? 'es/' : 'index.html?lang=en';
           document.getElementById('nav-back').textContent = ui[lang].back;
-          document.getElementById('nav-back').href = `index.html?lang=${lang}`;
-          document.getElementById('brand-home').href = `index.html?lang=${lang}`;
+          document.getElementById('nav-back').href = homeHref;
+          document.getElementById('brand-home').href = homeHref;
           document.getElementById('nav-cta').textContent = ui[lang].cta;
           document.getElementById('foot-home').textContent = ui[lang].home;
-          document.getElementById('foot-home').href = `index.html?lang=${lang}`;
+          document.getElementById('foot-home').href = homeHref;
           document.getElementById('foot-privacy').textContent = ui[lang].privacy;
           document.getElementById('foot-privacy').href = `privacy.html?lang=${lang}`;
           const langSelect = document.getElementById('lang-select');
           if (langSelect) langSelect.value = lang;
         }
 
+        // Reading progress bar
+        const progressEl = document.getElementById('read-progress');
+        function updateProgress() {
+          if (!progressEl) return;
+          const doc = document.documentElement;
+          const maxScroll = Math.max(1, doc.scrollHeight - window.innerHeight);
+          const pct = Math.min(100, Math.max(0, (window.scrollY / maxScroll) * 100));
+          progressEl.style.width = `${pct.toFixed(1)}%`;
+        }
+        window.addEventListener('scroll', updateProgress, { passive: true });
+        window.addEventListener('resize', updateProgress, { passive: true });
+
+        // Copy Rust code block
+        document.querySelectorAll('[data-copy-code]').forEach((btn) => {
+          btn.addEventListener('click', async () => {
+            const code = btn.closest('.code-card')?.querySelector('code')?.textContent || '';
+            try {
+              await navigator.clipboard.writeText(code);
+              btn.textContent = ui[lang].copied;
+              setTimeout(() => {
+                btn.textContent = ui[lang].copy;
+              }, 1600);
+            } catch {}
+          });
+        });
+
         document.getElementById('lang-select')?.addEventListener('change', (e) => apply(e.target.value));
         apply(lang);
+        updateProgress();
       })();
     </script>
   </body>
