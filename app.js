@@ -12,11 +12,21 @@
       heroSub:
         'A minimalist Windows focus audio synthesizer built in Rust. No looped MP3s, no YouTube ads, no accounts, and no monthly subscriptions—free forever for daily sessions.',
       heroPrimaryCta: 'Download Free on Microsoft Store',
-      heroSecondaryCta: 'Try Live Audio Preview',
+      heroSecondaryCta: 'Try Live Audio',
       metaFree: 'Free forever core',
       metaOffline: 'Zero ads or tracking',
       copy: 'Copy',
       copied: 'Copied',
+      heroPlayIdle: 'Listen live: Beta 15 Hz + Pink Noise',
+      heroPlayActive: (name) => `Playing: ${name} · Click to stop`,
+      heroPlaySub: 'Synthesized in your browser · works on speakers',
+      heroMorePresets: '4 modes ↓',
+      trust1: 'Live synthesis, zero MP3 loops',
+      trust2Val: 'Native WASAPI',
+      trust2: 'Bluetooth & speaker ready',
+      trust3: 'Zero Electron runtime bloat',
+      trust4Val: '100% Offline',
+      trust4: 'No account, ads, or tracking',
       previewKicker: 'LIVE BROWSER SYNTHESIS',
       previewTitle: 'Hear Resona before you install',
       previewDesc:
@@ -149,11 +159,21 @@
       heroSub:
         'Un sintetizador minimalista de audio en Rust para concentración y estudio en Windows. Sin MP3 en bucle, sin anuncios de YouTube, sin cuentas ni suscripciones: gratis para siempre.',
       heroPrimaryCta: 'Descargar gratis en Microsoft Store',
-      heroSecondaryCta: 'Probar audio en vivo aquí',
+      heroSecondaryCta: 'Probar en vivo',
       metaFree: 'Núcleo gratis para siempre',
       metaOffline: 'Sin anuncios ni rastreo',
       copy: 'Copiar',
       copied: 'Copiado',
+      heroPlayIdle: 'Escuchar en vivo: Beta 15 Hz + Ruido Rosa',
+      heroPlayActive: (name) => `Sonando: ${name} · Clic para detener`,
+      heroPlaySub: 'Sintetizado en tu navegador · suena en parlantes',
+      heroMorePresets: '4 modos ↓',
+      trust1: 'Síntesis en vivo, sin MP3 en bucle',
+      trust2Val: 'WASAPI nativo',
+      trust2: 'Optimizado para Bluetooth y parlantes',
+      trust3: 'Sin el peso de Electron',
+      trust4Val: '100 % Offline',
+      trust4: 'Sin cuenta, anuncios ni rastreo',
       previewKicker: 'SÍNTESIS EN VIVO EN EL NAVEGADOR',
       previewTitle: 'Escucha Resona antes de instalar',
       previewDesc:
@@ -341,6 +361,10 @@
     if (img) {
       img.src = `${basePath}/assets/${lang}-${activeShot}.png`;
     }
+    const heroImg = document.getElementById('hero-app-img');
+    if (heroImg) {
+      heroImg.src = `${basePath}/assets/${lang}-controls.png`;
+    }
     document.querySelectorAll('.tab-btn').forEach((btn) => {
       btn.setAttribute('aria-selected', String(btn.dataset.shot === activeShot));
     });
@@ -350,16 +374,31 @@
     const statusEl = document.getElementById('synth-status');
     const dotEl = document.getElementById('live-dot');
     const stopBtn = document.getElementById('synth-stop');
+    const heroBar = document.getElementById('hero-player-bar');
+    const heroPlayBtn = document.getElementById('hero-play-btn');
+    const heroPlayLabel = document.getElementById('hero-play-label');
+    const heroIconPlay = document.getElementById('hero-icon-play');
+    const heroIconStop = document.getElementById('hero-icon-stop');
     const dict = I18N[lang];
     if (activePreset) {
       const label = dict[presetLabelKey[activePreset]];
       statusEl.textContent = dict.synthPlaying(label);
       dotEl.classList.add('playing');
       stopBtn.disabled = false;
+      heroBar?.classList.add('is-playing');
+      heroPlayBtn?.setAttribute('aria-pressed', 'true');
+      if (heroPlayLabel) heroPlayLabel.textContent = dict.heroPlayActive(label);
+      if (heroIconPlay) heroIconPlay.hidden = true;
+      if (heroIconStop) heroIconStop.hidden = false;
     } else {
       statusEl.textContent = dict.synthIdle;
       dotEl.classList.remove('playing');
       stopBtn.disabled = true;
+      heroBar?.classList.remove('is-playing');
+      heroPlayBtn?.setAttribute('aria-pressed', 'false');
+      if (heroPlayLabel) heroPlayLabel.textContent = dict.heroPlayIdle;
+      if (heroIconPlay) heroIconPlay.hidden = false;
+      if (heroIconStop) heroIconStop.hidden = true;
     }
     document.querySelectorAll('.preset-btn').forEach((btn) => {
       btn.setAttribute('aria-pressed', String(btn.dataset.preset === activePreset));
@@ -603,6 +642,16 @@
 
   document.querySelectorAll('.preset-btn').forEach((btn) => {
     btn.addEventListener('click', () => playPreset(btn.dataset.preset));
+  });
+
+  document.getElementById('hero-play-btn')?.addEventListener('click', () => {
+    if (activePreset) {
+      stopCurrent();
+      activePreset = null;
+      updateSynthStatus();
+    } else {
+      playPreset('focus-mix');
+    }
   });
 
   document.getElementById('synth-stop')?.addEventListener('click', () => {
