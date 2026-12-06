@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Privacy Policy — Resona</title>
+    <meta
+      name="description"
+      content="Resona Privacy Policy (English & Spanish). 100% offline audio synthesizer with zero accounts, zero telemetry, and zero personal data collection."
+    />
+    <link rel="canonical" href="https://resona.alanvgi.dev/privacy.html" />
+    <link rel="icon" type="image/svg+xml" href="assets/icon.svg" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" id="brand-home" href="index.html" aria-label="Resona home">
+          <img class="brand-icon" src="assets/icon.svg" alt="" />
+          <img class="brand-wordmark" src="assets/wordmark.svg" alt="Resona" />
+        </a>
+        <div class="header-actions">
+          <a class="btn btn-secondary btn-sm" id="nav-back" href="index.html">Back to Resona</a>
+          <a
+            class="btn btn-primary btn-sm"
+            href="https://apps.microsoft.com/detail/9PF4B525NNM7"
+            target="_blank"
+            rel="noopener"
+            >Microsoft Store</a
+          >
+        </div>
+      </div>
+    </header>
+
+    <main class="container container-narrow prose">
+      <p class="section-kicker">PRIVACY POLICY · POLÍTICA DE PRIVACIDAD</p>
+      <h1>Resona Privacy Policy</h1>
+      <p class="prose-meta">Publisher: Demi Urgus · Product: Resona · Last updated: December 2026</p>
+
+      <h2>English</h2>
+      <p>
+        <strong>Resona does not collect, store, transmit, or sell any personal data.</strong> The
+        application is designed to work 100% offline on your device without user accounts, cloud
+        synchronization, advertising SDKs, or analytics telemetry.
+      </p>
+      <ul>
+        <li>
+          <strong>Local Storage Only:</strong> Your routines, audio preferences, and optional local
+          focus statistics are saved exclusively in a JSON file inside your local Windows user
+          AppData folder. You can export, import, or delete this data at any time.
+        </li>
+        <li>
+          <strong>Audio &amp; System APIs:</strong> Resona accesses your Windows audio output
+          (WASAPI) solely to synthesize binaural beats, isochronic tones, and colored noise in real
+          time. It never records microphone input. On first launch, it performs a read-only check of
+          your OS display language to select English or Spanish.
+        </li>
+        <li>
+          <strong>Optional In-App Upgrade (Resona Pro):</strong> If you choose to purchase the
+          optional one-time <em>Resona Pro</em> durable add-on, the transaction and license
+          verification are handled directly by the Microsoft Store platform
+          (<code>Windows.Services.Store</code>). Demi Urgus never receives your payment card,
+          billing address, or personal Microsoft account credentials.
+        </li>
+      </ul>
+
+      <h2>Español</h2>
+      <p>
+        <strong>Resona no recopila, almacena, transmite ni vende datos personales.</strong> La
+        aplicación está diseñada para funcionar 100 % offline en tu dispositivo, sin cuentas de
+        usuario, sin sincronización en la nube, sin publicidad y sin telemetría.
+      </p>
+      <ul>
+        <li>
+          <strong>Almacenamiento únicamente local:</strong> Tus rutinas, preferencias de audio y
+          estadísticas locales de enfoque se guardan exclusivamente en archivos locales dentro de la
+          carpeta AppData de tu usuario en Windows.
+        </li>
+        <li>
+          <strong>Audio y sistema:</strong> Resona accede a tu salida de audio de Windows (WASAPI)
+          únicamente para sintetizar tonos y ruido en tiempo real. Nunca graba ni accede al
+          micrófono. En el primer inicio consulta en modo solo lectura el idioma del sistema para
+          elegir español o inglés.
+        </li>
+        <li>
+          <strong>Mejora opcional (Resona Pro):</strong> Si decides adquirir el complemento único
+          <em>Resona Pro</em>, el pago y la validación de licencia son gestionados directamente por
+          Microsoft Store (<code>Windows.Services.Store</code>). Demi Urgus nunca recibe datos
+          bancarios ni credenciales personales.
+        </li>
+      </ul>
+
+      <h2>Contact</h2>
+      <p>
+        For privacy inquiries regarding Resona, contact the publisher (Demi Urgus) via the support
+        listing on the
+        <a
+          href="https://apps.microsoft.com/detail/9PF4B525NNM7"
+          target="_blank"
+          rel="noopener"
+          style="text-decoration: underline"
+          >Microsoft Store product page</a
+        >.
+      </p>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <span>© 2026 Demi Urgus · Resona</span>
+        <div class="footer-links">
+          <a id="foot-home" href="index.html">Home</a>
+          <a id="foot-eng" href="engineering.html">Engineering Notes</a>
+          <a href="https://apps.microsoft.com/detail/9PF4B525NNM7" target="_blank" rel="noopener"
+            >Microsoft Store</a
+          >
+        </div>
+      </div>
+    </footer>
+    <script>
+      (() => {
+        const p = new URLSearchParams(window.location.search).get('lang');
+        let s = null;
+        try {
+          s = localStorage.getItem('resona_site_lang');
+        } catch {}
+        const lang =
+          p === 'es' || p === 'en'
+            ? p
+            : s === 'es' || s === 'en'
+              ? s
+              : navigator.language?.toLowerCase().startsWith('es')
+                ? 'es'
+                : 'en';
+        document.documentElement.lang = lang;
+        document.getElementById('brand-home').href = `index.html?lang=${lang}`;
+        document.getElementById('nav-back').href = `index.html?lang=${lang}`;
+        document.getElementById('foot-home').href = `index.html?lang=${lang}`;
+        document.getElementById('foot-eng').href = `engineering.html?lang=${lang}`;
+        if (lang === 'es') {
+          document.title = 'Política de privacidad — Resona';
+          document.getElementById('nav-back').textContent = 'Volver a Resona';
+          document.getElementById('foot-home').textContent = 'Inicio';
+          document.getElementById('foot-eng').textContent = 'Notas técnicas';
+        }
+      })();
+    </script>
+  </body>
+</html>

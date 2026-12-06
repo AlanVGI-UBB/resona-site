@@ -1,0 +1,480 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>
+      Building a 3 MB Offline Audio Synthesizer in Rust &amp; Tauri v2 — Resona Engineering
+    </title>
+    <meta
+      name="description"
+      content="Real-world lessons shipping a ~3 MB real-time Rust audio app to the Microsoft Store: replacing cpal with native WASAPI Push, Bluetooth SBC subband starvation, f64 DSP ramps, and deadlock-free StoreContext IAP."
+    />
+    <link rel="canonical" href="https://resona.alanvgi.dev/engineering.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://resona.alanvgi.dev/engineering.html" />
+    <meta property="og:title" content="Building a 3 MB Offline Audio Synthesizer in Rust & Tauri v2" />
+    <meta
+      property="og:description"
+      content="Replacing cpal with native WASAPI Push, diagnosing Windows Bluetooth SBC crackles on pure sine waves, f64 ramp precision, and StoreContext IAP in Rust."
+    />
+    <meta property="og:image" content="https://resona.alanvgi.dev/assets/og-image.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Building a 3 MB Offline Audio Synthesizer in Rust & Tauri v2" />
+    <meta
+      name="twitter:description"
+      content="Replacing cpal with native WASAPI Push, Windows Bluetooth SBC subband starvation on pure sine waves, f64 DSP ramps, and StoreContext IAP."
+    />
+    <meta name="twitter:image" content="https://resona.alanvgi.dev/assets/og-image.png" />
+    <link rel="icon" type="image/svg+xml" href="assets/icon.svg" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" id="brand-home" href="index.html" aria-label="Resona home">
+          <img class="brand-icon" src="assets/icon.svg" alt="" />
+          <img class="brand-wordmark" src="assets/wordmark.svg" alt="Resona" />
+        </a>
+        <div class="header-actions">
+          <div class="lang-toggle" role="group" aria-label="Language">
+            <button type="button" class="lang-btn" data-lang="en" aria-pressed="true">EN</button>
+            <button type="button" class="lang-btn" data-lang="es" aria-pressed="false">ES</button>
+          </div>
+          <a class="btn btn-secondary btn-sm" id="nav-back" href="index.html">Product Page</a>
+          <a
+            class="btn btn-primary btn-sm"
+            id="nav-cta"
+            href="https://apps.microsoft.com/detail/9PF4B525NNM7"
+            target="_blank"
+            rel="noopener"
+            >Get Free on Store</a
+          >
+        </div>
+      </div>
+    </header>
+
+    <!-- ENGLISH ARTICLE -->
+    <main id="article-en" class="container container-narrow prose">
+      <p class="section-kicker">ENGINEERING NOTES</p>
+      <h1>Building a 3 MB Offline Audio Synthesizer for Windows in Rust &amp; Tauri v2</h1>
+      <p class="prose-meta">
+        By Demi Urgus · Rust · WASAPI · Real-Time DSP · Tauri v2 · Microsoft Store MSIX
+      </p>
+
+      <p>
+        I built <a href="index.html?lang=en" style="text-decoration: underline">Resona</a> because I
+        wanted a distraction-free Windows focus tool that synthesizes binaural beats, isochronic
+        tones, and colored noise in real time—without YouTube ads, monthly subscriptions, or a 300
+        MB Electron runtime. The shipped x64 MSIX package ended up at <strong>2.88 MB</strong>, runs
+        100% offline, and passed Microsoft Store certification on the first try across v1.0, v1.1,
+        and v1.2.
+      </p>
+      <p>
+        Along the way I hit four surprisingly subtle Windows + Rust audio/platform issues that rarely
+        show up in tutorials. Here is what actually happened and how each one was solved.
+      </p>
+
+      <h2>1. Replacing <code>cpal</code> with Native WASAPI Shared-Mode Push</h2>
+      <p>
+        <code>cpal</code> worked immediately on wired Realtek speakers, but on Bluetooth earbuds
+        pure tones produced occasional faint crackles. Inspecting <code>cpal 0.15</code>'s Windows
+        WASAPI path surfaced four compounding issues:
+      </p>
+      <ul>
+        <li>
+          <code>BufferSize::Default</code> initializes <code>IAudioClient</code> with
+          <code>hnsBufferDuration = 0</code> (~10 ms), leaving very little cushion for 20–40 ms
+          Bluetooth A2DP radio bursts.
+        </li>
+        <li>
+          Hardcoded <code>AUDCLNT_STREAMFLAGS_EVENTCALLBACK</code> coupled with starting the stream
+          without pre-filling the shared ring buffer caused initial jitter.
+        </li>
+        <li>
+          A thread-priority quirk in <code>cpal 0.15.3</code> passes
+          <code>GetCurrentThreadId()</code> (a thread ID) instead of
+          <code>GetCurrentThread()</code> (a handle) to <code>SetThreadPriority</code>.
+        </li>
+        <li>
+          Channel masks defaulted to <code>KSAUDIO_SPEAKER_DIRECTOUT</code> rather than passing
+          Windows' exact <code>GetMixFormat()</code> back verbatim.
+        </li>
+      </ul>
+      <p>
+        Writing a compact ~250-line native Windows WASAPI Shared-Mode Push backend directly with the
+        <code>windows</code> crate solved all four: pass <code>GetMixFormat()</code> verbatim,
+        request a 150 ms shared ring buffer (<code>flags = 0</code>, no event callback), pre-fill
+        the buffer before calling <code>Start()</code>, push frames on a 15 ms cadence (~135 ms
+        headroom), and elevate the audio thread with real
+        <code>SetThreadPriority(GetCurrentThread(), THREAD_PRIORITY_TIME_CRITICAL)</code> plus
+        Windows MMCSS <code>"Pro Audio"</code> (<code>AvSetMmThreadCharacteristicsW</code>).
+      </p>
+
+      <h2>2. The Weird One: Bluetooth SBC Subband Starvation on Pure Sine Waves</h2>
+      <p>
+        Even with zero buffer underruns on native WASAPI Push, budget Bluetooth earbuds still
+        clicked occasionally on <em>pure tones with zero background noise</em>—yet played noise-only
+        or tone+pink-noise completely cleanly. Generating a static <code>.wav</code> of a pure
+        200/215 Hz binaural sine and playing it in Windows Media Player reproduced the exact same
+        crackles on Bluetooth while playing 100% cleanly on wired speakers.
+      </p>
+      <div class="callout">
+        <strong>Root cause:</strong> Windows' Bluetooth SBC Joint-Stereo encoder allocates bits
+        dynamically across 8 frequency subbands. A completely stationary, narrowband pure sine wave
+        concentrates 100% of energy in a single low subband, triggering quantization/scale-factor
+        artifacts in some SBC decoder firmware when upper subbands stay identically zero.
+      </div>
+      <p>
+        Rather than polluting studio/wired/USB audio with global dither, Resona queries the active
+        audio endpoint's read-only <code>DEVPKEY_Device_EnumeratorName</code> property. Only when
+        Windows reports a Bluetooth enumerator (<code>BTHENUM</code> / <code>BTHHFENUM</code>)
+        <strong>and</strong> the user is playing a pure tone with zero background noise, the Windows
+        output layer gently fades in an empirically calibrated, imperceptible band-limited comfort
+        floor (<code>18.8–20.2 kHz</code> at <code>0.009</code> amplitude, 50 ms ramp). Wired, USB,
+        and speaker outputs stay bit-exact untouched.
+      </p>
+
+      <h2>3. Why <code>f32</code> Ramp Accumulators Break on 2-Minute DSP Glides</h2>
+      <p>
+        Resona's DSP core (<code>resona-audio-core</code>) runs with zero allocations and zero locks
+        on the audio thread, using per-sample linear ramps for click-free frequency and gain
+        transitions. In v1.2, users requested gradual 30 s, 60 s, and 120 s stage transition ramps
+        (for example gliding slowly from 15 Hz Beta down to 10 Hz Alpha).
+      </p>
+      <p>
+        With an <code>f32</code> accumulator, a 5 Hz shift over 120 seconds at 48 kHz
+        (<code>5,760,000</code> samples) has a per-sample step of <code>8.68e-7</code>. At
+        <code>200.0 Hz</code>, the ULP of <code>f32</code> is <code>1.52e-5</code>—meaning
+        <code>200.0_f32 + 8.68e-7_f32 == 200.0_f32</code> on every single sample! The frequency
+        would sit frozen for 119.999 seconds and then snap abruptly on the final sample.
+      </p>
+      <pre><code>struct Ramp {
+    value: f64,
+    target: f64,
+    step: f64,
+    left: u32,
+}
+
+impl Ramp {
+    fn set(&amp;mut self, target: f32, samples: u32) {
+        let t = target as f64;
+        if self.target == t { return; }
+        self.target = t;
+        self.left = samples.max(1);
+        self.step = (t - self.value) / self.left as f64;
+    }
+
+    #[inline]
+    fn next(&amp;mut self) -&gt; f32 {
+        if self.left &gt; 0 {
+            self.left -= 1;
+            self.value = if self.left == 0 { self.target } else { self.value + self.step };
+        }
+        self.value as f32
+    }
+}</code></pre>
+      <p>
+        Upgrading the internal ramp state to <code>f64</code> keeps 120-second glides monotonic and
+        exact even at 192 kHz (<code>23M</code> samples) with zero overhead in steady state.
+      </p>
+
+      <h2>4. Deadlock-Free Microsoft Store Durable IAP in Tauri v2</h2>
+      <p>
+        Switching Resona v1.2 to a Free Forever core + optional one-time <code>Resona Pro</code>
+        durable add-on meant integrating <code>Windows.Services.Store.StoreContext</code> in Rust.
+        Two WinRT desktop rules are critical here:
+      </p>
+      <ul>
+        <li>
+          Desktop (<code>runFullTrust</code>) MSIX apps must bind <code>StoreContext</code> to their
+          main <code>HWND</code> via <code>windows::Win32::UI::Shell::IInitializeWithWindow</code>.
+        </li>
+        <li>
+          Never call <code>RequestPurchaseAsync(...).get()</code> synchronously from an STA thread
+          or a tokio blocking worker without a Win32 message pump—the native Store checkout dialog
+          can deadlock waiting to marshal back to the apartment.
+        </li>
+      </ul>
+      <p>
+        The clean Tauri v2 pattern splits the purchase into three stages: resolve the add-on
+        <code>StoreId</code> and localized price on a background MTA thread via
+        <code>GetAssociatedStoreProductsAsync(["Durable"])</code>; kick off
+        <code>StoreContext::GetDefault()</code> +
+        <code>IInitializeWithWindow::Initialize(hwnd)</code> + <code>RequestPurchaseAsync</code>
+        inside <code>window.run_on_main_thread(...)</code> using a non-blocking
+        <code>AsyncOperationCompletedHandler</code> that signals a channel and returns in &lt;1 ms;
+        and verify ownership offline via <code>GetAppLicenseAsync().AddOnLicenses()</code> (backed
+        by Windows' signed local Store license cache).
+      </p>
+
+      <h2>Try the Finished Build</h2>
+      <p>
+        Resona's core audio engine—binaural beats, isochronic tones, White/Pink/Brown noise,
+        unlimited session durations, sleep timer, and system tray—is free forever on Windows with
+        zero ads or accounts.
+      </p>
+      <p>
+        <a
+          class="btn btn-primary"
+          href="https://apps.microsoft.com/detail/9PF4B525NNM7"
+          target="_blank"
+          rel="noopener"
+          >Get Resona Free on Microsoft Store</a
+        >
+        &nbsp;
+        <a class="btn btn-secondary" href="index.html?lang=en#preview">Hear Live Browser Preview</a>
+      </p>
+    </main>
+
+    <!-- SPANISH ARTICLE -->
+    <main id="article-es" class="container container-narrow prose" hidden>
+      <p class="section-kicker">NOTAS DE INGENIERÍA</p>
+      <h1>Cómo construí un sintetizador de audio offline de 3 MB en Rust y Tauri v2 para Windows</h1>
+      <p class="prose-meta">
+        Por Demi Urgus · Rust · WASAPI · DSP en tiempo real · Tauri v2 · Microsoft Store MSIX
+      </p>
+
+      <p>
+        Construí <a href="index.html?lang=es" style="text-decoration: underline">Resona</a> porque
+        quería una herramienta de enfoque sin distracciones en Windows que sintetizara ondas
+        binaurales, tonos isocrónicos y ruido de color en tiempo real, sin anuncios de YouTube, sin
+        suscripciones mensuales ni un binario Electron de 300 MB. El paquete MSIX final x64 quedó en
+        <strong>2.88 MB</strong>, corre 100 % offline y pasó la certificación de Microsoft Store al
+        primer intento en las versiones 1.0, 1.1 y 1.2.
+      </p>
+      <p>
+        En el camino aparecieron cuatro problemas reales de audio en Windows y Rust que casi nunca
+        se ven en tutoriales. Aquí cuento exactamente qué pasó y cómo se resolvió cada uno.
+      </p>
+
+      <h2>1. Reemplazar <code>cpal</code> por salida nativa WASAPI en modo Push</h2>
+      <p>
+        <code>cpal</code> sonaba perfecto en parlantes cableados Realtek, pero en auriculares
+        Bluetooth los tonos puros producían pequeños chasquidos ocasionales. Al inspeccionar el
+        backend WASAPI de <code>cpal 0.15</code> aparecieron cuatro causas combinadas:
+      </p>
+      <ul>
+        <li>
+          <code>BufferSize::Default</code> inicializa <code>IAudioClient</code> con
+          <code>hnsBufferDuration = 0</code> (~10 ms), dejando muy poco margen para las ráfagas de
+          radio Bluetooth A2DP de 20–40 ms.
+        </li>
+        <li>
+          <code>AUDCLNT_STREAMFLAGS_EVENTCALLBACK</code> fijo combinado con iniciar el stream sin
+          prellenar el buffer circular causaba jitter inicial.
+        </li>
+        <li>
+          Un bug en <code>cpal 0.15.3</code> pasa <code>GetCurrentThreadId()</code> (un ID) en vez
+          de <code>GetCurrentThread()</code> (un handle) a <code>SetThreadPriority</code>.
+        </li>
+        <li>
+          Las máscaras de canales caían en <code>KSAUDIO_SPEAKER_DIRECTOUT</code> en lugar de pasar
+          exactamente el formato devuelto por <code>GetMixFormat()</code>.
+        </li>
+      </ul>
+      <p>
+        Escribir un backend WASAPI Shared-Mode Push propio (~250 líneas con el crate
+        <code>windows</code>) resolvió los cuatro puntos: pasar <code>GetMixFormat()</code> tal
+        cual, pedir un buffer compartido de 150 ms (<code>flags = 0</code>, sin callback de
+        eventos), prellenar el buffer antes de <code>Start()</code>, empujar bloques cada 15 ms
+        (~135 ms de colchón) y elevar el hilo con
+        <code>SetThreadPriority(GetCurrentThread(), THREAD_PRIORITY_TIME_CRITICAL)</code> más
+        Windows MMCSS <code>"Pro Audio"</code> (<code>AvSetMmThreadCharacteristicsW</code>).
+      </p>
+
+      <h2>2. El caso raro: subbandas Bluetooth SBC en ondas sinusoidales puras</h2>
+      <p>
+        Incluso con cero underruns en WASAPI Push, en auriculares Bluetooth económicos los
+        <em>tonos puros sin ruido de fondo</em> seguían haciendo un chasquido ocasional, mientras
+        que el ruido solo o tono + ruido rosa sonaban 100 % limpios. Al generar un <code>.wav</code>
+        estático de una sinusoide binaural pura (200/215 Hz) y reproducirlo en el Reproductor de
+        Windows aparecían exactamente los mismos chasquidos por Bluetooth, pero cero en parlantes.
+      </p>
+      <div class="callout">
+        <strong>Causa raíz:</strong> El codificador Bluetooth SBC Joint-Stereo de Windows reparte
+        bits dinámicamente entre 8 subbandas de frecuencia. Una sinusoide pura estacionaria
+        concentra el 100 % de la energía en una sola subbanda grave, provocando artefactos de
+        cuantización en algunos firmwares SBC cuando las subbandas superiores permanecen en cero
+        absoluto.
+      </div>
+      <p>
+        En lugar de contaminar el audio por cable o USB con dither global, Resona consulta en modo
+        solo lectura la propiedad <code>DEVPKEY_Device_EnumeratorName</code> del dispositivo activo.
+        Solo cuando Windows informa un enumerador Bluetooth (<code>BTHENUM</code> /
+        <code>BTHHFENUM</code>) <strong>y</strong> el usuario reproduce un tono puro sin ruido de
+        fondo, la capa de salida de Windows mezcla suavemente un piso imperceptible de banda alta
+        (<code>18.8–20.2 kHz</code> a amplitud <code>0.009</code>, rampa de 50 ms). Los parlantes y
+        auriculares por cable quedan bit a bit intactos.
+      </p>
+
+      <h2>3. Por qué los acumuladores <code>f32</code> fallan en rampas DSP de 2 minutos</h2>
+      <p>
+        El núcleo DSP (<code>resona-audio-core</code>) corre sin asignaciones ni locks en el hilo de
+        audio usando rampas lineales muestra a muestra para transiciones sin clics. En la v1.2 se
+        agregaron rampas graduales entre ciclos de 30 s, 60 s y 120 s (por ejemplo deslizar
+        lentamente de 15 Hz Beta hacia 10 Hz Alpha).
+      </p>
+      <p>
+        Con un acumulador <code>f32</code>, un cambio de 5 Hz en 120 segundos a 48 kHz
+        (<code>5.760.000</code> muestras) tiene un paso por muestra de <code>8.68e-7</code>. En
+        <code>200.0 Hz</code>, el ULP de <code>f32</code> es <code>1.52e-5</code>: es decir,
+        <code>200.0_f32 + 8.68e-7_f32 == 200.0_f32</code> en cada muestra. La frecuencia quedaría
+        congelada 119.999 segundos y saltaría bruscamente en la última muestra.
+      </p>
+      <pre><code>struct Ramp {
+    value: f64,
+    target: f64,
+    step: f64,
+    left: u32,
+}
+
+impl Ramp {
+    fn set(&amp;mut self, target: f32, samples: u32) {
+        let t = target as f64;
+        if self.target == t { return; }
+        self.target = t;
+        self.left = samples.max(1);
+        self.step = (t - self.value) / self.left as f64;
+    }
+
+    #[inline]
+    fn next(&amp;mut self) -&gt; f32 {
+        if self.left &gt; 0 {
+            self.left -= 1;
+            self.value = if self.left == 0 { self.target } else { self.value + self.step };
+        }
+        self.value as f32
+    }
+}</code></pre>
+      <p>
+        Subir el estado interno de <code>Ramp</code> a <code>f64</code> mantiene las rampas de 120
+        segundos monotónicas y exactas incluso a 192 kHz (<code>23M</code> muestras) sin sobrecosto
+        en estado estacionario.
+      </p>
+
+      <h2>4. Compras integradas duraderas de Microsoft Store sin deadlocks en Tauri v2</h2>
+      <p>
+        Pasar Resona v1.2 a núcleo Gratis para siempre + desbloqueo opcional único
+        <code>Resona Pro</code> implicó integrar <code>Windows.Services.Store.StoreContext</code> en
+        Rust. Aquí hay dos reglas críticas en escritorio WinRT:
+      </p>
+      <ul>
+        <li>
+          Las apps MSIX de escritorio (<code>runFullTrust</code>) deben enlazar
+          <code>StoreContext</code> al <code>HWND</code> principal mediante
+          <code>windows::Win32::UI::Shell::IInitializeWithWindow</code>.
+        </li>
+        <li>
+          Nunca llamar <code>RequestPurchaseAsync(...).get()</code> bloqueando en un hilo STA o en
+          un worker de Tokio sin bucle de mensajes Win32: el diálogo nativo de pago de la Store
+          puede quedar en deadlock esperando el marshaling de vuelta.
+        </li>
+      </ul>
+      <p>
+        El patrón limpio en Tauri v2 separa el flujo en tres pasos: consultar el
+        <code>StoreId</code> y precio localizado en un hilo MTA de fondo con
+        <code>GetAssociatedStoreProductsAsync(["Durable"])</code>; iniciar
+        <code>StoreContext::GetDefault()</code> +
+        <code>IInitializeWithWindow::Initialize(hwnd)</code> + <code>RequestPurchaseAsync</code>
+        dentro de <code>window.run_on_main_thread(...)</code> adjuntando un
+        <code>AsyncOperationCompletedHandler</code> no bloqueante que avisa por un canal y retorna
+        en &lt;1 ms; y validar la licencia offline al inicio mediante
+        <code>GetAppLicenseAsync().AddOnLicenses()</code> (usando la caché local firmada de Windows).
+      </p>
+
+      <h2>Prueba el resultado final</h2>
+      <p>
+        El núcleo de Resona (ondas binaurales, tonos isocrónicos, ruido Blanco/Rosa/Marrón, sesiones
+        sin límite de tiempo, temporizador y bandeja del sistema) es gratis para siempre en Windows,
+        sin anuncios ni cuentas.
+      </p>
+      <p>
+        <a
+          class="btn btn-primary"
+          href="https://apps.microsoft.com/detail/9PF4B525NNM7"
+          target="_blank"
+          rel="noopener"
+          >Descargar Resona gratis en Microsoft Store</a
+        >
+        &nbsp;
+        <a class="btn btn-secondary" href="index.html?lang=es#preview">Probar audio en el navegador</a>
+      </p>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <span>© 2026 Demi Urgus · Resona</span>
+        <div class="footer-links">
+          <a id="foot-home" href="index.html">Home</a>
+          <a id="foot-privacy" href="privacy.html">Privacy Policy</a>
+          <a href="https://apps.microsoft.com/detail/9PF4B525NNM7" target="_blank" rel="noopener"
+            >Microsoft Store</a
+          >
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      (() => {
+        const ui = {
+          en: {
+            title: 'Building a 3 MB Offline Audio Synthesizer in Rust & Tauri v2 — Resona Engineering',
+            back: 'Product Page',
+            cta: 'Get Free on Store',
+            home: 'Home',
+            privacy: 'Privacy Policy',
+          },
+          es: {
+            title: 'Cómo construí un sintetizador de audio offline de 3 MB en Rust y Tauri v2 — Resona',
+            back: 'Página principal',
+            cta: 'Descargar gratis',
+            home: 'Inicio',
+            privacy: 'Política de privacidad',
+          },
+        };
+        const params = new URLSearchParams(window.location.search);
+        const urlLang = params.get('lang');
+        let saved = null;
+        try {
+          saved = localStorage.getItem('resona_site_lang');
+        } catch {}
+        let lang =
+          urlLang === 'es' || urlLang === 'en'
+            ? urlLang
+            : saved === 'es' || saved === 'en'
+              ? saved
+              : navigator.language?.toLowerCase().startsWith('es')
+                ? 'es'
+                : 'en';
+
+        function apply(next) {
+          lang = next === 'es' ? 'es' : 'en';
+          document.documentElement.lang = lang;
+          try {
+            localStorage.setItem('resona_site_lang', lang);
+          } catch {}
+          document.title = ui[lang].title;
+          document.getElementById('article-en').hidden = lang !== 'en';
+          document.getElementById('article-es').hidden = lang !== 'es';
+          document.getElementById('nav-back').textContent = ui[lang].back;
+          document.getElementById('nav-back').href = `index.html?lang=${lang}`;
+          document.getElementById('brand-home').href = `index.html?lang=${lang}`;
+          document.getElementById('nav-cta').textContent = ui[lang].cta;
+          document.getElementById('foot-home').textContent = ui[lang].home;
+          document.getElementById('foot-home').href = `index.html?lang=${lang}`;
+          document.getElementById('foot-privacy').textContent = ui[lang].privacy;
+          document.getElementById('foot-privacy').href = `privacy.html?lang=${lang}`;
+          document.querySelectorAll('.lang-btn').forEach((b) => {
+            b.setAttribute('aria-pressed', String(b.dataset.lang === lang));
+          });
+        }
+
+        document.querySelectorAll('.lang-btn').forEach((b) => {
+          b.addEventListener('click', () => apply(b.dataset.lang));
+        });
+        apply(lang);
+      })();
+    </script>
+  </body>
+</html>

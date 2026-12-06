@@ -1,0 +1,441 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Resona — Free Offline Binaural Beats, Isochronic Tones &amp; Colored Noise for Windows</title>
+    <meta
+      name="description"
+      content="Minimalist, 100% offline binaural beats, isochronic tones, and colored noise synthesizer for Windows. Built in Rust (~3 MB), zero ads, zero subscriptions, free forever core."
+    />
+    <meta
+      name="keywords"
+      content="binaural beats windows, isochronic tones app, offline brown noise windows, pink noise focus app, brain.fm offline alternative, rust audio synthesizer"
+    />
+    <link rel="canonical" href="https://resona.alanvgi.dev/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://resona.alanvgi.dev/" />
+    <meta property="og:title" content="Resona — Free Offline Binaural Beats, Isochronic Tones & Colored Noise" />
+    <meta
+      property="og:description"
+      content="Real-time Rust audio synthesis for focus, studying, and calm relaxation on Windows. ~3 MB, 100% offline, zero ads, no subscriptions."
+    />
+    <meta property="og:image" content="https://resona.alanvgi.dev/assets/og-image.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Resona — Offline Binaural Beats & Isochronic Tones for Windows" />
+    <meta
+      name="twitter:description"
+      content="Synthesized live in Rust (~3 MB). Free forever core with binaural, isochronic, and colored noise—zero ads, zero subscriptions."
+    />
+    <meta name="twitter:image" content="https://resona.alanvgi.dev/assets/og-image.png" />
+    <link rel="icon" type="image/svg+xml" href="assets/icon.svg" />
+    <link rel="stylesheet" href="styles.css" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "Resona",
+        "url": "https://resona.alanvgi.dev/",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Windows 10, Windows 11",
+        "softwareVersion": "1.2.0",
+        "description": "Minimalist 100% offline binaural beats, isochronic tones, and colored noise audio synthesizer built in Rust for Windows.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "downloadUrl": "https://apps.microsoft.com/detail/9PF4B525NNM7",
+        "publisher": {
+          "@type": "Organization",
+          "name": "Demi Urgus"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="#top" aria-label="Resona">
+          <img class="brand-icon" src="assets/icon.svg" alt="" />
+          <img class="brand-wordmark" src="assets/wordmark.svg" alt="Resona" />
+        </a>
+        <nav class="nav-links" aria-label="Main navigation">
+          <a href="#preview" data-i18n="navPreview">Hear it live</a>
+          <a href="#screens" data-i18n="navScreens">Interface</a>
+          <a href="#pricing" data-i18n="navPricing">Free vs Pro</a>
+          <a href="engineering.html" data-i18n="navEngineering">Engineering</a>
+          <a href="#faq" data-i18n="navFaq">FAQ</a>
+        </nav>
+        <div class="header-actions">
+          <div class="lang-toggle" role="group" aria-label="Language">
+            <button type="button" class="lang-btn" data-lang="en" aria-pressed="true">EN</button>
+            <button type="button" class="lang-btn" data-lang="es" aria-pressed="false">ES</button>
+          </div>
+          <a
+            class="btn btn-primary btn-sm"
+            href="https://apps.microsoft.com/detail/9PF4B525NNM7"
+            target="_blank"
+            rel="noopener"
+            data-i18n="navCta"
+            >Get Free</a
+          >
+        </div>
+      </div>
+    </header>
+
+    <main id="top">
+      <section class="hero">
+        <div class="container">
+          <div class="eyebrow">
+            <span class="eyebrow-dot" aria-hidden="true"></span>
+            <span data-i18n="heroBadge">Windows 10 &amp; 11 · 2.9 MB · 100% Offline</span>
+          </div>
+          <h1 data-i18n="heroTitle">
+            Binaural beats, isochronic tones, and colored noise. Synthesized live.
+          </h1>
+          <p class="hero-sub" data-i18n="heroSub">
+            A minimalist Windows focus audio synthesizer built in Rust. No looped MP3s, no YouTube
+            ads, no accounts, and no monthly subscriptions—free forever for daily sessions.
+          </p>
+          <div class="hero-ctas">
+            <a
+              class="btn btn-primary"
+              href="https://apps.microsoft.com/detail/9PF4B525NNM7"
+              target="_blank"
+              rel="noopener"
+              data-i18n="heroPrimaryCta"
+              >Download Free on Microsoft Store</a
+            >
+            <a class="btn btn-secondary" href="#preview" data-i18n="heroSecondaryCta"
+              >Try Live Audio Preview</a
+            >
+          </div>
+          <div class="hero-meta">
+            <span data-i18n="metaFree">Free forever core</span>
+            <span>·</span>
+            <span data-i18n="metaOffline">Zero ads or tracking</span>
+            <span>·</span>
+            <button
+              type="button"
+              id="copy-winget"
+              class="winget-btn"
+              title="Copy winget command"
+            >
+              <span>winget install 9PF4B525NNM7</span>
+              <span id="winget-state" data-i18n="copy">Copy</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Interactive Live Audio Preview -->
+      <section id="preview">
+        <div class="container">
+          <div class="section-head">
+            <p class="section-kicker" data-i18n="previewKicker">LIVE BROWSER SYNTHESIS</p>
+            <h2 data-i18n="previewTitle">Hear Resona before you install</h2>
+            <p class="section-desc" data-i18n="previewDesc">
+              Click any mode below to synthesize clean audio live in your browser—no audio files or
+              MP3 loops. Use headphones for Binaural, or laptop speakers for Isochronic and Brown
+              noise.
+            </p>
+          </div>
+
+          <div class="synth-card">
+            <div class="synth-top">
+              <div class="synth-title-wrap">
+                <span id="live-dot" class="live-dot" aria-hidden="true"></span>
+                <span id="synth-status" class="synth-status" data-i18n="synthIdle"
+                  >Paused · Select a preset to listen</span
+                >
+              </div>
+              <div style="display: flex; align-items: center; gap: 12px">
+                <label class="synth-volume">
+                  <span data-i18n="volumeLabel">Volume</span>
+                  <input id="synth-vol" type="range" min="0" max="1" step="0.01" value="0.45" />
+                </label>
+                <button
+                  type="button"
+                  id="synth-stop"
+                  class="btn btn-secondary btn-sm"
+                  disabled
+                  data-i18n="stopBtn"
+                >
+                  Stop
+                </button>
+              </div>
+            </div>
+
+            <div class="synth-canvas-wrap">
+              <canvas id="synth-canvas" width="1000" height="112"></canvas>
+            </div>
+
+            <div class="synth-presets" role="group" aria-label="Audio presets">
+              <button type="button" class="preset-btn" data-preset="beta-iso" aria-pressed="false">
+                <span class="preset-name" data-i18n="preset1Name">BETA · Isochronic (15 Hz)</span>
+                <span class="preset-note" data-i18n="preset1Note"
+                  >Smooth rhythmic pulse · works on speakers</span
+                >
+              </button>
+              <button type="button" class="preset-btn" data-preset="alpha-bin" aria-pressed="false">
+                <span class="preset-name" data-i18n="preset2Name">ALPHA · Binaural (10 Hz)</span>
+                <span class="preset-note" data-i18n="preset2Note"
+                  >200 Hz L / 210 Hz R · use headphones</span
+                >
+              </button>
+              <button type="button" class="preset-btn" data-preset="brown" aria-pressed="false">
+                <span class="preset-name" data-i18n="preset3Name">Brown Noise</span>
+                <span class="preset-note" data-i18n="preset3Note"
+                  >Deep, warm real-time ambient masking</span
+                >
+              </button>
+              <button type="button" class="preset-btn" data-preset="focus-mix" aria-pressed="false">
+                <span class="preset-name" data-i18n="preset4Name">Focus Mix · Beta + Pink</span>
+                <span class="preset-note" data-i18n="preset4Note"
+                  >Isochronic Beta layered with soft pink noise</span
+                >
+              </button>
+            </div>
+
+            <div class="synth-foot">
+              <span data-i18n="synthFoot"
+                >Browser preview runs on Web Audio API. The native Windows app synthesizes on a
+                dedicated Rust + WASAPI engine with zero browser overhead.</span
+              >
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Screenshots -->
+      <section id="screens">
+        <div class="container">
+          <div class="section-head">
+            <p class="section-kicker" data-i18n="screensKicker">INTERFACE</p>
+            <h2 data-i18n="screensTitle">Monochrome calm, built to stay out of your way</h2>
+            <p class="section-desc" data-i18n="screensDesc">
+              Start a session in one click, collapse controls when you focus, or minimize cleanly to
+              the Windows System Tray.
+            </p>
+          </div>
+
+          <div class="tabs" role="tablist" aria-label="App screenshots">
+            <button type="button" class="tab-btn" role="tab" data-shot="controls" aria-selected="true" data-i18n="tabControls">
+              Cycle Controls
+            </button>
+            <button type="button" class="tab-btn" role="tab" data-shot="main" aria-selected="false" data-i18n="tabMain">
+              Main Sequencer
+            </button>
+            <button type="button" class="tab-btn" role="tab" data-shot="routines" aria-selected="false" data-i18n="tabRoutines">
+              Routines
+            </button>
+            <button type="button" class="tab-btn" role="tab" data-shot="settings" aria-selected="false" data-i18n="tabSettings">
+              Settings &amp; Sleep Timer
+            </button>
+          </div>
+
+          <div class="shot-frame">
+            <div class="shot-chrome">
+              <span>Resona · Windows 11</span>
+              <span>100% Offline · Rust DSP</span>
+            </div>
+            <img
+              id="showcase-img"
+              src="assets/en-controls.png"
+              alt="Resona Windows app interface showing Beta Isochronic mode and real-time noise controls"
+              width="1920"
+              height="1080"
+            />
+          </div>
+        </div>
+      </section>
+
+      <!-- Why Resona -->
+      <section>
+        <div class="container">
+          <div class="section-head">
+            <p class="section-kicker" data-i18n="whyKicker">WHY RESONA</p>
+            <h2 data-i18n="whyTitle">Engineered for unbroken focus</h2>
+          </div>
+
+          <div class="grid-3">
+            <article class="card">
+              <span class="card-tag">01 · REAL-TIME RUST DSP</span>
+              <h3 data-i18n="pillar1Title">Click-free transitions, never looped MP3s</h3>
+              <p data-i18n="pillar1Body">
+                Every tone and colored noise layer is generated sample by sample in Rust with smooth
+                f64 frequency and gain ramps—zero sudden jumps or audible clicks.
+              </p>
+            </article>
+            <article class="card">
+              <span class="card-tag">02 · HEADPHONES &amp; SPEAKERS</span>
+              <h3 data-i18n="pillar2Title">Binaural + Isochronic, tuned for Bluetooth</h3>
+              <p data-i18n="pillar2Body">
+                Switch live between Binaural beats for stereo headphones and Isochronic tones for
+                laptop speakers or one earbud. Native WASAPI Push prevents Bluetooth crackles.
+              </p>
+            </article>
+            <article class="card">
+              <span class="card-tag">03 · PRIVACY FIRST</span>
+              <h3 data-i18n="pillar3Title">2.9 MB MSIX, 100% offline forever</h3>
+              <p data-i18n="pillar3Body">
+                No login wall, no cloud telemetry, no ads, and no 300 MB Electron footprint. Your
+                routines and focus stats stay purely on your own PC.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Pricing -->
+      <section id="pricing">
+        <div class="container">
+          <div class="section-head">
+            <p class="section-kicker" data-i18n="pricingKicker">HONEST PRICING</p>
+            <h2 data-i18n="pricingTitle">Free forever for daily focus. Optional one-time Pro.</h2>
+            <p class="section-desc" data-i18n="pricingDesc">
+              No monthly subscriptions, no trial countdowns, and no session time caps. Keep using
+              the core app free forever, or unlock Pro once and own it permanently.
+            </p>
+          </div>
+
+          <div class="grid-2">
+            <div class="plan-card">
+              <div class="plan-head">
+                <h3 class="plan-name" data-i18n="freePlanName">Resona Free</h3>
+                <span class="plan-price" data-i18n="freePlanPrice">$0 · Forever</span>
+              </div>
+              <p class="plan-sub" data-i18n="freePlanSub">
+                Complete real-time audio quality with zero ads and unlimited listening time.
+              </p>
+              <ul class="check-list">
+                <li><span class="check-mark">✓</span><span data-i18n="freeItem1">Full 48 kHz Rust DSP + native Windows WASAPI engine</span></li>
+                <li><span class="check-mark">✓</span><span data-i18n="freeItem2">Both Binaural Beats and Isochronic Tones (live toggle)</span></li>
+                <li><span class="check-mark">✓</span><span data-i18n="freeItem3">All 5 brainwave bands (Delta, Theta, Alpha, Beta, Gamma)</span></li>
+                <li><span class="check-mark">✓</span><span data-i18n="freeItem4">White, Pink, and Brown noise with independent volume</span></li>
+                <li><span class="check-mark">✓</span><span data-i18n="freeItem5">Unlimited durations (incl. Indefinite), sleep timer &amp; System Tray</span></li>
+                <li><span class="check-mark">✓</span><span data-i18n="freeItem6">4 built-in routines (incl. Pomodoro demo) + editable 1-cycle sessions</span></li>
+              </ul>
+              <a
+                class="btn btn-secondary"
+                href="https://apps.microsoft.com/detail/9PF4B525NNM7"
+                target="_blank"
+                rel="noopener"
+                data-i18n="freeCta"
+                >Download Free on Microsoft Store</a
+              >
+            </div>
+
+            <div class="plan-card pro">
+              <div class="plan-head">
+                <h3 class="plan-name">Resona Pro</h3>
+                <span class="plan-price" data-i18n="proPlanPrice">$4.99 · One-time</span>
+              </div>
+              <p class="plan-sub" data-i18n="proPlanSub">
+                Introductory launch price (no recurring fees). Unlocked directly inside the app via
+                Microsoft Store.
+              </p>
+              <ul class="check-list">
+                <li><span class="check-mark">✓</span><span data-i18n="proItem1">Everything in Free, forever offline after purchase</span></li>
+                <li><span class="check-mark">✓</span><span data-i18n="proItem2">Unlimited custom routines &amp; multi-cycle sequencer (add, edit, reorder)</span></li>
+                <li><span class="check-mark">✓</span><span data-i18n="proItem3">Gradual stage transition ramps (30 s, 1 min, or 2 min glides)</span></li>
+                <li><span class="check-mark">✓</span><span data-i18n="proItem4">Custom beat/pulse Hz (0.5–60 Hz) with auto brainwave band detection</span></li>
+                <li><span class="check-mark">✓</span><span data-i18n="proItem5">Musical presets (432 Hz, C4, A4…) &amp; custom carrier Hz + Blue &amp; Violet noise</span></li>
+                <li><span class="check-mark">✓</span><span data-i18n="proItem6">Local JSON routine backup/import &amp; focus history (Today / 7 days / Streak)</span></li>
+              </ul>
+              <a
+                class="btn btn-primary"
+                href="https://apps.microsoft.com/detail/9PF4B525NNM7"
+                target="_blank"
+                rel="noopener"
+                data-i18n="proCta"
+                >Install Free &amp; Upgrade Inside App</a
+              >
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Engineering Banner -->
+      <section>
+        <div class="container">
+          <div class="eng-banner">
+            <div>
+              <p class="section-kicker" style="margin-bottom: 6px" data-i18n="engKicker">
+                UNDER THE HOOD
+              </p>
+              <h3 data-i18n="engTitle">Curious how a 2.9 MB Rust audio app avoids Bluetooth crackles?</h3>
+              <p data-i18n="engDesc">
+                Read the technical breakdown: replacing cpal with native WASAPI Push, diagnosing
+                Windows Bluetooth SBC subband starvation on pure sine waves, f64 DSP ramp precision,
+                and deadlock-free StoreContext IAP in Tauri v2.
+              </p>
+            </div>
+            <a class="btn btn-secondary" href="engineering.html" data-i18n="engBtn"
+              >Read Engineering Notes</a
+            >
+          </div>
+        </div>
+      </section>
+
+      <!-- FAQ -->
+      <section id="faq">
+        <div class="container container-narrow">
+          <div class="section-head">
+            <p class="section-kicker">FAQ</p>
+            <h2 data-i18n="faqTitle">Common questions</h2>
+          </div>
+          <div class="faq-list">
+            <details class="faq-item">
+              <summary data-i18n="faq1Q">Do I need headphones to use Resona?</summary>
+              <p data-i18n="faq1A">
+                Only for Binaural Beats (which send slightly different frequencies to each ear).
+                Isochronic Tones and all Colored Noise layers work directly on laptop speakers,
+                desktop monitors, or a single earbud—and you can switch modes live while playing.
+              </p>
+            </details>
+            <details class="faq-item">
+              <summary data-i18n="faq2Q">Is Resona Pro a subscription?</summary>
+              <p data-i18n="faq2A">
+                No. Resona Pro is a single one-time purchase handled securely by the Microsoft
+                Store. There are no recurring monthly or yearly charges, and your license stays
+                cached locally on Windows for 100% offline use.
+              </p>
+            </details>
+            <details class="faq-item">
+              <summary data-i18n="faq3Q">Does Resona require an internet connection or account?</summary>
+              <p data-i18n="faq3A">
+                Never during use. Once installed from the Microsoft Store, Resona works 100%
+                offline with zero accounts, zero cloud sync, and zero telemetry.
+              </p>
+            </details>
+            <details class="faq-item">
+              <summary data-i18n="faq4Q">Is Resona a medical device?</summary>
+              <p data-i18n="faq4A">
+                No. Resona is an acoustic focus, study, and relaxation sound synthesizer, not a
+                medical or therapeutic device. Keep volume at a comfortable level and avoid
+                relaxation waves while driving or operating machinery.
+              </p>
+            </details>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <span>© 2026 Demi Urgus · Resona</span>
+        <div class="footer-links">
+          <a href="engineering.html" data-i18n="navEngineering">Engineering</a>
+          <a href="privacy.html" data-i18n="footerPrivacy">Privacy Policy</a>
+          <a href="https://apps.microsoft.com/detail/9PF4B525NNM7" target="_blank" rel="noopener"
+            >Microsoft Store</a
+          >
+        </div>
+      </div>
+    </footer>
+
+    <script src="app.js"></script>
+  </body>
+</html>
